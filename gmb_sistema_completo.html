@@ -2865,34 +2865,20 @@ selPlan('avanzado');recalc();calcAudit();
     <div class="dash-pad">
       <div style="margin-bottom:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
         <div><h2 style="font-size:20px;font-weight:800;color:var(--text);margin-bottom:4px">Seguimiento mensual</h2>
-        <p style="font-size:13px;color:var(--text-3)">Evolución de métricas · <span id="seg-lbl" style="color:var(--brand)">Selecciona un cliente</span></p></div>
-        <div style="display:flex;gap:8px;align-items:center">
+        <p style="font-size:13px;color:var(--text-3)">Evolución mes a mes · <span id="seg-lbl" style="color:var(--text-3)">Selecciona un cliente</span></p></div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
           <select id="seg-sel" onchange="onSegCliente()" style="padding:8px 12px;background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:9px;font-size:12px;cursor:pointer;font-family:inherit">
             <option value="">— Seleccionar cliente —</option>
             <option value="patitas">Clínica Veterinaria Patitas</option>
             <option value="gourmet">Restaurante El Gourmet</option>
             <option value="dental">Centro Dental Sonrisa</option>
           </select>
-          <button class="btn btn-primary btn-sm" onclick="window.print()">⬇ Exportar</button>
-          <button class="btn btn-ghost btn-sm" onclick="descargarSeguimientoHTML()">⬇ HTML</button>
-          <button class="btn btn-ghost btn-sm" onclick="window.print()">🖨 PDF</button>
-          <button class="btn btn-ghost btn-sm" onclick="copiarInformeSeguimiento()">📋 Copiar texto</button>
-        </div>
-      </div>
-      
-
-      <!-- Selector de período -->
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px">
-        <div>
-          <h2 style="font-size:20px;font-weight:800;color:var(--text);margin-bottom:4px">Tablero de seguimiento</h2>
-          <p style="font-size:13px;color:var(--text3)">Evolución mes a mes de los indicadores clave · <span style="color:var(--accent)">Clínica Veterinaria Patitas</span></p>
-        </div>
-        <div style="display:flex;gap:8px;align-items:center">
-          <div style="display:flex;background:var(--surface2);border-radius:9px;padding:3px;gap:2px">
-            <button class="btn btn-ghost btn-sm active" onclick="setPeriodo('3m',this)" style="background:var(--surface);color:var(--text)">3 meses</button>
-            <button class="btn btn-ghost btn-sm" onclick="setPeriodo('6m',this)">6 meses</button>
-            <button class="btn btn-ghost btn-sm" onclick="setPeriodo('12m',this)">12 meses</button>
+          <div style="display:flex;background:var(--surface-3);border-radius:9px;padding:3px;gap:2px;border:1px solid var(--border)">
+            <button class="btn btn-ghost btn-sm" onclick="setPeriodo('3m',this)" style="background:var(--surface);color:var(--text)">3m</button>
+            <button class="btn btn-ghost btn-sm" onclick="setPeriodo('6m',this)">6m</button>
+            <button class="btn btn-ghost btn-sm" onclick="setPeriodo('12m',this)">12m</button>
           </div>
+          <button class="btn btn-ghost btn-sm" onclick="descargarSeguimientoHTML()">Exportar</button>
         </div>
       </div>
 
@@ -3076,23 +3062,9 @@ selPlan('avanzado');recalc();calcAudit();
       <div style="margin-bottom:24px;display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px">
         <div><h2 style="font-size:20px;font-weight:800;color:var(--text);margin-bottom:4px">Competencia local</h2>
         <p style="font-size:13px;color:var(--text-3)">Top 5 competidores en Google Maps · análisis de brechas</p></div>
-        <div style="display:flex;gap:8px">
+        <div style="display:flex;gap:8px;align-items:center">
           <input id="comp-keyword" placeholder="veterinaria chapinero bogotá" style="padding:8px 12px;background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:9px;font-size:12px;width:220px;font-family:inherit">
-          <button class="btn btn-primary" onclick="analizarCompetencia()">🔍 Analizar</button>
-        </div>
-      </div>
-      
-
-      <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:24px">
-        <div>
-          <h2 style="font-size:20px;font-weight:800;color:var(--text);margin-bottom:4px">Análisis de competencia local</h2>
-          <p style="font-size:13px;color:var(--text3)">Top 5 competidores en Google Maps · <span style="color:var(--accent)">veterinaria Bogotá Chapinero</span></p>
-        </div>
-        <div style="display:flex;gap:8px">
-          <div style="display:flex;gap:8px;align-items:center">
-            <input class="input" id="comp-keyword" placeholder="veterinaria chapinero bogotá" style="width:250px">
-            <button class="btn btn-primary" onclick="analizarCompetencia()">🔍 Analizar</button>
-          </div>
+          <button class="btn btn-primary" onclick="analizarCompetencia()">Analizar</button>
         </div>
       </div>
 
@@ -3220,13 +3192,7 @@ selPlan('avanzado');recalc();calcAudit();
   <div id="sec-roi" class="sv">
     <div class="dash-pad">
       <div style="margin-bottom:24px"><h2 style="font-size:20px;font-weight:800;color:var(--text);margin-bottom:4px">Calculadora ROI</h2>
-      <p style="font-size:13px;color:var(--text-3)">Demuestra el valor del servicio en pesos reales</p></div>
-      
-
-      <div style="margin-bottom:24px">
-        <h2 style="font-size:20px;font-weight:800;color:var(--text);margin-bottom:4px">Calculadora de ROI</h2>
-        <p style="font-size:13px;color:var(--text3)">Demuestra al cliente cuánto vale aparecer primero en Google Maps — convierte el servicio en inversión con número claro</p>
-      </div>
+      <p style="font-size:13px;color:var(--text-3)">Demuestra al cliente cuánto vale aparecer primero en Google Maps</p></div>
 
       <div class="grid-2" style="margin-bottom:20px">
 
