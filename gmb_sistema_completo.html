@@ -20,7 +20,7 @@ body{height:100%;overflow:hidden;font-family:'Inter',system-ui,sans-serif;displa
   --text:#0f172a;--text-2:#334155;--text-3:#64748b;--text-4:#94a3b8;
   --sidebar-bg:#0f172a;--sidebar-border:rgba(255,255,255,.08);
   --r-sm:8px;--r-md:10px;--r-lg:14px;--r-xl:18px;
-  --sidebar-w:240px;--topbar-h:56px;
+  --sidebar-w:240px;
   --shadow-sm:0 1px 3px rgba(0,0,0,.06);--shadow-md:0 4px 16px rgba(0,0,0,.08);--shadow-lg:0 10px 40px rgba(0,0,0,.1);
 }
 ::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:var(--border-2);border-radius:4px}
@@ -42,18 +42,12 @@ body{height:100%;overflow:hidden;font-family:'Inter',system-ui,sans-serif;displa
 .sidebar-footer{margin-top:auto;padding:10px 8px;border-top:1px solid var(--sidebar-border)}
 .sidebar-footer-btn{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:var(--r-sm);font-size:12px;font-weight:500;color:rgba(255,255,255,.35);cursor:pointer;transition:all .15s}
 .sidebar-footer-btn:hover{background:rgba(255,255,255,.07);color:rgba(255,255,255,.6)}
-/* TOPBAR */
+/* MAIN */
 .main-col{flex:1;display:flex;flex-direction:column;min-width:0;height:100vh;overflow:hidden}
-.topbar{height:var(--topbar-h);flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:var(--surface);border-bottom:1px solid var(--border);box-shadow:var(--shadow-sm)}
-.topbar-title{font-size:14px;font-weight:700;color:var(--text)}
-.topbar-sub{font-size:11px;color:var(--text-3);margin-top:2px}
-.topbar-status{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-3);padding:5px 12px;background:var(--surface-3);border-radius:20px;border:1px solid var(--border);font-weight:500}
-.topbar-status-dot{width:6px;height:6px;border-radius:50%;background:var(--brand);animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
 /* VIEWS */
-.sv{display:none;height:calc(100vh - var(--topbar-h));overflow-y:auto;background:var(--bg)}
+.sv{display:none;height:100vh;overflow-y:auto;background:var(--bg)}
 .sv.active{display:block}
-#sec-app{display:none;height:calc(100vh - var(--topbar-h));overflow-y:auto;background:var(--bg)}
+#sec-app{display:none;height:100vh;overflow-y:auto;background:var(--bg)}
 #sec-app.active{display:block}
 .dash-pad{padding:28px 32px}
 /* CARDS */
@@ -1113,13 +1107,6 @@ body{background:var(--bg)!important;color:var(--text)!important;font-size:13.5px
 .sidebar-footer-btn:hover{transform:translateX(2px)!important}
 .sidebar-footer-btn:hover svg{opacity:.8!important}
 
-/* ── TOPBAR MINIMAL ── */
-.topbar{background:var(--surface)!important;border-bottom:1px solid var(--border)!important;box-shadow:none!important;height:52px!important}
-.topbar-title{font-size:14px!important;font-weight:700!important;letter-spacing:-.3px!important}
-.topbar-sub{font-size:11px!important;color:var(--text-4)!important}
-.topbar-status{background:transparent!important;border:1px solid var(--border)!important;border-radius:var(--r-sm)!important;font-size:11px!important}
-.topbar-status-dot{background:#10b981!important;width:5px!important;height:5px!important}
-
 /* ── CARDS — BENTO STYLE ── */
 .card{background:var(--surface)!important;border:1px solid var(--border)!important;border-radius:var(--r-lg)!important;padding:22px!important;box-shadow:var(--shadow-sm)!important;transition:all .25s var(--ease)!important;position:relative!important;overflow:hidden!important}
 .card:hover{box-shadow:var(--shadow-md)!important;border-color:var(--border-2)!important;transform:translateY(-1px)!important}
@@ -1311,6 +1298,8 @@ tbody tr:hover td{background:var(--surface-2)!important}
 .kpi-icon{display:none!important}
 .hdr div[style*="font-size:32px"],.hdr div[style*="font-size:36px"]{display:none!important}
 #ext_import_banner div[style*="font-size:28px"]{filter:grayscale(1)!important;opacity:.4!important}
+/* Competencia: medallas del ranking + iconos de brechas/oportunidades a monocromo */
+#sec-competencia span[style*="font-size:20px"]{filter:grayscale(1)!important;opacity:.55!important}
 /* Suppress emoji rendering globally for a cleaner look */
 .card-title,.sec-title,.section-title,.prio-h3,.rec-t,.inf-sec h3,.seo-gauge-lbl,.gauge-lbl{
   font-variant-emoji:text!important;
@@ -1458,9 +1447,6 @@ body{
 .b-wa,.gmb-btn{background:#09090b!important;color:#fff!important}
 .b-wa:hover,.gmb-btn:hover{background:#27272a!important}
 
-/* Topbar status dot */
-.topbar-status-dot{background:var(--text-3)!important;animation:none!important}
-
 /* ── 3. DARK SECTION HEADERS (.hdr) — unified ── */
 .hdr{background:#09090b!important;border-radius:var(--r-lg)!important;border:none!important;padding:20px 24px!important}
 .hdr h1,.hdr-l h1{color:#fafafa!important;font-size:16px!important;font-weight:700!important;letter-spacing:-.3px!important}
@@ -1527,7 +1513,6 @@ input:focus,select:focus,textarea:focus{
 @media(max-width:640px){
   :root{--sidebar-w:0px}
   .sidebar{display:none!important}
-  .topbar{padding:0 16px!important}
   .dash-pad{padding:16px!important}
   .kpi-grid{grid-template-columns:1fr!important;gap:10px!important}
   .card{padding:16px!important;border-radius:12px!important}
@@ -1549,9 +1534,6 @@ input:focus,select:focus,textarea:focus{
 }
 
 @media(max-width:400px){
-  .topbar-title{font-size:12px!important}
-  .topbar-sub{display:none!important}
-  .topbar-status{display:none!important}
   .kpi-val{font-size:22px!important}
   .card{padding:14px!important}
 }
@@ -1574,7 +1556,6 @@ input:focus,select:focus,textarea:focus{
     <div class="nav-sub" data-tab="seo"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg><span>SEO On-Page</span></div>
     <div class="nav-sub" data-tab="geo"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>GEO</span></div>
     <div class="nav-sub" data-tab="ia"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg><span>IA</span></div>
-    <div class="nav-sub" data-tab="agencia"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg><span>Agencia</span></div>
   </div>
   <div class="sidebar-section">Análisis</div>
   <div class="nav-item" id="nav-seguimiento" onclick="goTo('seguimiento')"><span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></span><span>Seguimiento</span></div>
@@ -1586,10 +1567,11 @@ input:focus,select:focus,textarea:focus{
   <div class="sidebar-section">Marketing</div>
   <div class="nav-item" id="nav-qr" onclick="goTo('qr')"><span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></svg></span><span>Generador QR</span></div>
   <div class="nav-item" id="nav-mensajes" onclick="goTo('mensajes')"><span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span><span>Mensajes Pro</span></div>
+  <div class="sidebar-section">Sistema</div>
+  <div class="nav-item" id="nav-agencia" onclick="goTo('agencia')"><span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg></span><span>Mi Agencia</span></div>
+  <div class="nav-item" id="nav-mcp" onclick="goTo('mcp')"><span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><line x1="12" x2="12" y1="15" y2="17"/></svg></span><span>MCP</span></div>
+  <div class="nav-item" id="nav-docs" onclick="goTo('docs')"><span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/><line x1="10" x2="8" y1="9" y2="9"/></svg></span><span>Documentación</span></div>
   <div class="sidebar-footer">
-    <div class="sidebar-footer-btn" onclick="goTo('app');setTimeout(function(){masterSwitchTab&&masterSwitchTab('agencia')},200)">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><span>Mi Agencia</span>
-    </div>
     <div style="padding:6px 12px;font-size:10px;color:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:space-between">
       <span>v4.0 · AI Pro</span><span style="width:5px;height:5px;border-radius:50%;background:#10b981;display:inline-block"></span>
     </div>
@@ -1601,15 +1583,6 @@ input:focus,select:focus,textarea:focus{
 
 <!-- ══ MAIN ══ -->
 <div class="main-col">
-  <div class="topbar">
-    <div>
-      <div class="topbar-title" id="tb-title">🔍 App Principal</div>
-      <div class="topbar-sub" id="tb-sub">Prospección · Auditoría GMB · SEO · GEO · IA · Reputación</div>
-    </div>
-    <div style="display:flex;align-items:center;gap:8px">
-      <div class="topbar-status"><div class="topbar-status-dot"></div><span>Sistema activo</span></div>
-    </div>
-  </div>
 
   <!-- APP PRINCIPAL -->
   <div id="sec-app" class="sv active">
@@ -2068,273 +2041,6 @@ input:focus,select:focus,textarea:focus{
   </div>
 </div>
 </div>
-
-<!-- ═══════════════════════════════════════════════════════════
-     PANE AGENCIA — Configuración de la empresa / agencia
-═══════════════════════════════════════════════════════════ -->
-<div class="tab-pane" id="pane-agencia">
-
-<div class="hdr" style="background:#1a1a18">
-  <div class="hdr-l">
-    <h1>Configuración de la agencia</h1>
-    <p>Personaliza todos los informes con tu marca, logo, contacto y colores</p>
-  </div>
-  <div id="agency_logo_preview_hdr" style="width:56px;height:56px;border-radius:10px;background:#2c2c2a;display:flex;align-items:center;justify-content:center;font-size:22px;overflow:hidden;flex-shrink:0">🏢</div>
-</div>
-
-<!-- ALERTA GUARDADO -->
-<div id="agency_saved_alert" style="display:none;background:#e1f5ee;border:1px solid #9fe1cb;border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:12px;color:#085041;font-weight:600">
-  ✅ Configuración guardada — todos los informes usarán estos datos
-</div>
-
-<div style="display:grid;grid-template-columns:1fr 360px;gap:18px;align-items:start">
-
-<!-- COLUMNA IZQUIERDA — FORMULARIO -->
-<div>
-
-<!-- IDENTIDAD DE LA AGENCIA -->
-<div class="seo-cat">
-  <div class="seo-cat-hdr">
-    <div class="seo-cat-icon" style="background:#eeedfe">🏢</div>
-    <div class="seo-cat-title">Identidad de la agencia</div>
-  </div>
-
-  <div class="field">
-    <label>Nombre de la agencia / empresa *</label>
-    <input type="text" class="seo-input" id="ag_nombre" placeholder="LocalWeb Pro" oninput="agencyLivePreview()">
-  </div>
-
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-    <div class="field">
-      <label>Slogan / tagline</label>
-      <input type="text" class="seo-input" id="ag_slogan" placeholder="Presencia digital para negocios locales" oninput="agencyLivePreview()">
-    </div>
-    <div class="field">
-      <label>Sitio web</label>
-      <input type="url" class="seo-input" id="ag_web" placeholder="https://localwebpro.co" oninput="agencyLivePreview()">
-    </div>
-  </div>
-
-  <div class="field">
-    <label>URL del logo (PNG/SVG, fondo transparente recomendado)</label>
-    <div style="display:flex;gap:8px">
-      <input type="url" class="seo-input" id="ag_logo" placeholder="https://tudominio.com/logo.png" style="flex:1" oninput="agencyLogoPreview()">
-      <button class="btn b-cp btn-sm" onclick="document.getElementById('ag_logo_file').click()">📁 Subir</button>
-      <input type="file" id="ag_logo_file" accept="image/*" style="display:none" onchange="handleLogoFile(event)">
-    </div>
-    <p style="font-size:11px;color:#b4b2a9;margin-top:3px">Sube el logo a Imgur o usa una URL existente. También puedes subir desde tu dispositivo.</p>
-    <div id="ag_logo_preview_wrap" style="display:none;margin-top:8px">
-      <img id="ag_logo_preview_img" style="max-height:52px;max-width:200px;object-fit:contain;border-radius:6px;border:1px solid #e8e6e0;padding:6px;background:#fff" alt="Logo preview">
-    </div>
-  </div>
-</div>
-
-<!-- CONTACTO -->
-<div class="seo-cat">
-  <div class="seo-cat-hdr">
-    <div class="seo-cat-icon" style="background:#e1f5ee">📞</div>
-    <div class="seo-cat-title">Datos de contacto</div>
-  </div>
-
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-    <div class="field">
-      <label>Email principal *</label>
-      <input type="email" class="seo-input" id="ag_email" placeholder="hola@agencia.com" oninput="agencyLivePreview()">
-    </div>
-    <div class="field">
-      <label>Email de ventas / prospección</label>
-      <input type="email" class="seo-input" id="ag_email_ventas" placeholder="ventas@agencia.com" oninput="agencyLivePreview()">
-    </div>
-    <div class="field">
-      <label>Teléfono / WhatsApp *</label>
-      <input type="text" class="seo-input" id="ag_telefono" placeholder="573001234567" oninput="agencyLivePreview()">
-      <p style="font-size:10px;color:#b4b2a9;margin-top:2px">Formato internacional (sin + ni espacios)</p>
-    </div>
-    <div class="field">
-      <label>Teléfono adicional</label>
-      <input type="text" class="seo-input" id="ag_telefono2" placeholder="6012345678" oninput="agencyLivePreview()">
-    </div>
-    <div class="field">
-      <label>Ciudad / País</label>
-      <input type="text" class="seo-input" id="ag_ciudad" placeholder="Medellín, Colombia" oninput="agencyLivePreview()">
-    </div>
-    <div class="field">
-      <label>NIT / Identificación fiscal</label>
-      <input type="text" class="seo-input" id="ag_nit" placeholder="900.123.456-7" oninput="agencyLivePreview()">
-    </div>
-  </div>
-
-  <div class="field">
-    <label>Dirección física (opcional)</label>
-    <input type="text" class="seo-input" id="ag_direccion" placeholder="Cra 43A #1-50, El Poblado, Medellín" oninput="agencyLivePreview()">
-  </div>
-</div>
-
-<!-- REDES SOCIALES -->
-<div class="seo-cat">
-  <div class="seo-cat-hdr">
-    <div class="seo-cat-icon" style="background:#faeeda">📱</div>
-    <div class="seo-cat-title">Redes sociales</div>
-  </div>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-    <div class="field"><label>Instagram</label><input type="text" class="seo-input" id="ag_instagram" placeholder="@miagencia" oninput="agencyLivePreview()"></div>
-    <div class="field"><label>Facebook</label><input type="text" class="seo-input" id="ag_facebook" placeholder="facebook.com/miagencia" oninput="agencyLivePreview()"></div>
-    <div class="field"><label>LinkedIn</label><input type="text" class="seo-input" id="ag_linkedin" placeholder="linkedin.com/company/miagencia" oninput="agencyLivePreview()"></div>
-    <div class="field"><label>TikTok</label><input type="text" class="seo-input" id="ag_tiktok" placeholder="@miagencia" oninput="agencyLivePreview()"></div>
-  </div>
-</div>
-
-<!-- APARIENCIA DE INFORMES -->
-<div class="seo-cat">
-  <div class="seo-cat-hdr">
-    <div class="seo-cat-icon" style="background:#fcebeb">🎨</div>
-    <div class="seo-cat-title">Apariencia de los informes</div>
-  </div>
-
-  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:14px">
-    <div class="field">
-      <label>Color primario</label>
-      <div style="display:flex;gap:6px;align-items:center">
-        <input type="color" id="ag_color1_picker" value="#1a1a18" style="width:40px;height:34px;padding:2px;border:1.5px solid #e8e6e0;border-radius:7px;cursor:pointer" oninput="syncAgColor('1')">
-        <input type="text" class="seo-input" id="ag_color1" value="#1a1a18" maxlength="7" style="flex:1" oninput="syncAgColor('1');agencyLivePreview()">
-      </div>
-    </div>
-    <div class="field">
-      <label>Color de acento</label>
-      <div style="display:flex;gap:6px;align-items:center">
-        <input type="color" id="ag_color2_picker" value="#1d9e75" style="width:40px;height:34px;padding:2px;border:1.5px solid #e8e6e0;border-radius:7px;cursor:pointer" oninput="syncAgColor('2')">
-        <input type="text" class="seo-input" id="ag_color2" value="#1d9e75" maxlength="7" style="flex:1" oninput="syncAgColor('2');agencyLivePreview()">
-      </div>
-    </div>
-    <div class="field">
-      <label>Color de fondo</label>
-      <div style="display:flex;gap:6px;align-items:center">
-        <input type="color" id="ag_color3_picker" value="#f4f3ef" style="width:40px;height:34px;padding:2px;border:1.5px solid #e8e6e0;border-radius:7px;cursor:pointer" oninput="syncAgColor('3')">
-        <input type="text" class="seo-input" id="ag_color3" value="#f4f3ef" maxlength="7" style="flex:1" oninput="syncAgColor('3');agencyLivePreview()">
-      </div>
-    </div>
-  </div>
-
-  <!-- Paletas predefinidas -->
-  <div style="margin-bottom:14px">
-    <p style="font-size:11px;font-weight:600;color:#888780;text-transform:uppercase;letter-spacing:.3px;margin-bottom:7px">Paletas rápidas</p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-      ${[
-        {name:'Oscuro', c1:'#1a1a18', c2:'#1d9e75', c3:'#f4f3ef'},
-        {name:'Azul', c1:'#0c447c', c2:'#378add', c3:'#f0f7ff'},
-        {name:'Morado', c1:'#26215c', c2:'#534ab7', c3:'#f0effe'},
-        {name:'Verde', c1:'#085041', c2:'#1d9e75', c3:'#f0faf6'},
-        {name:'Naranja', c1:'#3d1800', c2:'#d85a30', c3:'#fff8f4'},
-        {name:'Negro', c1:'#000000', c2:'#fac775', c3:'#fafafa'},
-      ].map(p => `
-        <button onclick="applyAgPalette('${p.c1}','${p.c2}','${p.c3}')"
-          style="display:flex;align-items:center;gap:5px;padding:5px 11px;border-radius:8px;border:1.5px solid #e8e6e0;background:#fafaf8;cursor:pointer;font-family:inherit;font-size:11px;font-weight:600;transition:all .15s"
-          onmouseover="this.style.borderColor='#534ab7'" onmouseout="this.style.borderColor='#e8e6e0'">
-          <span style="display:flex;gap:2px">
-            <span style="width:10px;height:10px;border-radius:3px;background:${p.c1}"></span>
-            <span style="width:10px;height:10px;border-radius:3px;background:${p.c2}"></span>
-            <span style="width:10px;height:10px;border-radius:3px;background:${p.c3}"></span>
-          </span>
-          ${p.name}
-        </button>`).join('')}
-    </div>
-  </div>
-
-  <div class="field">
-    <label>Mensaje de pie de página en informes</label>
-    <input type="text" class="seo-input" id="ag_footer" placeholder="Informe generado por [Agencia] · Confidencial · Solo para uso interno" oninput="agencyLivePreview()">
-  </div>
-
-  <div class="field">
-    <label>Texto legal / disclaimer (opcional)</label>
-    <textarea class="seo-input" id="ag_legal" rows="2" placeholder="Este informe es de carácter confidencial. Los datos presentados corresponden al análisis realizado en la fecha indicada..." oninput="agencyLivePreview()"></textarea>
-  </div>
-</div>
-
-<!-- ACCIONES -->
-<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px">
-  <button class="btn b-pr" style="flex:1;min-width:160px" onclick="guardarAgencia()">💾 Guardar configuración</button>
-  <button class="btn b-cp" onclick="previsualizarInforme()">👁 Previsualizar informe</button>
-  <button class="btn b-cp btn-sm" onclick="resetAgencia()">🗑 Limpiar</button>
-</div>
-<p style="font-size:11px;color:#b4b2a9;margin-top:8px">La configuración se guarda en tu navegador. Exporta una copia de seguridad si vas a cambiar de dispositivo.</p>
-<div style="margin-top:8px">
-  <button class="btn b-cp btn-sm" onclick="exportarConfigAgencia()">⬇ Exportar config (JSON)</button>
-  <button class="btn b-cp btn-sm" style="margin-left:6px" onclick="importarConfigAgencia()">📁 Importar config</button>
-  <input type="file" id="ag_import_file" accept=".json" style="display:none" onchange="handleImportAgencia(event)">
-</div>
-
-</div><!-- /columna izquierda -->
-
-<!-- COLUMNA DERECHA — PREVIEW -->
-<div style="position:sticky;top:20px">
-  <div class="seo-cat" style="padding:0;overflow:hidden">
-    <div style="background:#1a1a18;padding:12px 16px;display:flex;align-items:center;justify-content:space-between">
-      <span style="font-size:12px;font-weight:700;color:#fff">Vista previa del encabezado</span>
-      <span style="font-size:10px;color:#888780">Se aplica a todos los informes</span>
-    </div>
-
-    <!-- Preview del header del informe -->
-    <div id="agency_report_preview" style="padding:0">
-      <div id="prev_report_header" style="padding:20px 22px;display:flex;align-items:flex-start;justify-content:space-between;border-bottom:3px solid #1d9e75;background:#fff">
-        <div style="flex:1">
-          <div id="prev_logo_area" style="margin-bottom:10px">
-            <div id="prev_logo_img_wrap" style="display:none"><img id="prev_logo_report" style="max-height:44px;max-width:160px;object-fit:contain" alt="Logo"></div>
-            <div id="prev_logo_text" style="font-size:18px;font-weight:800;color:#1a1a18" id="prev_ag_nombre_rpt">Mi Agencia</div>
-          </div>
-          <div style="font-size:11px;color:#888780" id="prev_ag_slogan_rpt">Presencia digital para negocios locales</div>
-        </div>
-        <div style="text-align:right;font-size:11px;color:#444441;line-height:1.8">
-          <div id="prev_ag_web_rpt" style="color:#378add;font-weight:600">agencia.com</div>
-          <div id="prev_ag_email_rpt"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="98f0f7f4f9d8f9fffdf6fbf1f9b6fbf7f5">[email&#160;protected]</a></div>
-          <div id="prev_ag_tel_rpt">300 123 4567</div>
-          <div id="prev_ag_ciudad_rpt" style="color:#888780">Ciudad, País</div>
-        </div>
-      </div>
-
-      <!-- Preview del contenido del informe -->
-      <div style="padding:16px 22px;background:#f4f3ef" id="prev_report_body">
-        <div style="font-size:10px;color:#888780;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">EJEMPLO DE INFORME</div>
-        <div style="font-size:16px;font-weight:700;color:#1a1a18;margin-bottom:4px" id="prev_titulo_informe">Auditoría GMB — [Nombre del negocio]</div>
-        <div style="font-size:11px;color:#888780">Generado el 06 de abril de 2026</div>
-
-        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px">
-          <div style="background:#fff;border-radius:8px;padding:10px;text-align:center;border-top:3px solid #1d9e75" id="prev_kpi1">
-            <div style="font-size:20px;font-weight:700;color:#1d9e75">72</div>
-            <div style="font-size:9px;color:#888780;text-transform:uppercase;letter-spacing:.3px;margin-top:2px">Score GMB</div>
-          </div>
-          <div style="background:#fff;border-radius:8px;padding:10px;text-align:center;border-top:3px solid #e24b4a">
-            <div style="font-size:20px;font-weight:700;color:#e24b4a">3</div>
-            <div style="font-size:9px;color:#888780;text-transform:uppercase;letter-spacing:.3px;margin-top:2px">Errores críticos</div>
-          </div>
-          <div style="background:#fff;border-radius:8px;padding:10px;text-align:center;border-top:3px solid #ba7517">
-            <div style="font-size:20px;font-weight:700;color:#ba7517">5</div>
-            <div style="font-size:9px;color:#888780;text-transform:uppercase;letter-spacing:.3px;margin-top:2px">A mejorar</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Preview del pie de página -->
-      <div style="padding:10px 22px;background:#fff;border-top:1px solid #e8e6e0;display:flex;align-items:center;justify-content:space-between">
-        <div style="font-size:10px;color:#888780" id="prev_footer_rpt">Informe confidencial · Mi Agencia</div>
-        <div id="prev_redes_rpt" style="display:flex;gap:8px;font-size:10px;color:#888780"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Info sobre dónde se aplica -->
-  <div style="background:#f4f3ef;border-radius:10px;padding:12px 14px;margin-top:10px;font-size:11px;color:#6e6d67;line-height:1.7">
-    <strong style="color:#1a1a18;display:block;margin-bottom:5px">Se aplica automáticamente en:</strong>
-    📊 Informe GMB (Tab Informe)<br>
-    🔎 Informe SEO On-Page<br>
-    🌐 Informe GEO<br>
-    📡 Informe de píxeles y campañas<br>
-    💬 Mensajes de WhatsApp (firma)
-  </div>
-</div>
-
-</div><!-- /grid -->
-</div><!-- /pane-agencia -->
 
 
 
@@ -2923,7 +2629,7 @@ selPlan('avanzado');recalc();calcAudit();
           </div>
           <!-- Barras de rating por mes -->
           <div style="margin-bottom:12px">
-            <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text3);margin-bottom:6px">
+            <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text-3);margin-bottom:6px">
               <span>Rating mensual</span>
               <span>Meta: 4.5 ⭐</span>
             </div>
@@ -2933,7 +2639,7 @@ selPlan('avanzado');recalc();calcAudit();
           </div>
           <div class="divider" style="margin:14px 0"></div>
           <!-- Reseñas acumuladas -->
-          <div style="font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.4px;margin-bottom:10px">Reseñas nuevas por mes</div>
+          <div style="font-size:11px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.4px;margin-bottom:10px">Reseñas nuevas por mes</div>
           <div style="display:flex;gap:8px;flex-wrap:wrap" id="resenas-mes">
             <!-- JS -->
           </div>
@@ -2948,23 +2654,23 @@ selPlan('avanzado');recalc();calcAudit();
             <div style="display:flex;align-items:center;gap:16px">
               <div style="position:relative;width:80px;height:80px;flex-shrink:0">
                 <svg width="80" height="80" class="gauge-svg">
-                  <circle cx="40" cy="40" r="30" fill="none" stroke="var(--surface2)" stroke-width="8"/>
+                  <circle cx="40" cy="40" r="30" fill="none" stroke="var(--surface-2)" stroke-width="8"/>
                   <circle cx="40" cy="40" r="30" fill="none" stroke="var(--accent)" stroke-width="8"
                     stroke-dasharray="188.4" stroke-dashoffset="48" stroke-linecap="round"/>
                 </svg>
                 <div class="gauge-text">
                   <div style="font-size:16px;font-weight:800;color:var(--text)">74</div>
-                  <div style="font-size:9px;color:var(--text3)">/ 100</div>
+                  <div style="font-size:9px;color:var(--text-3)">/ 100</div>
                 </div>
               </div>
               <div style="flex:1">
-                <div style="font-size:11px;color:var(--text3);margin-bottom:8px">Antes: <strong style="color:#f87171">56</strong> → Ahora: <strong style="color:#6ee7b7">74</strong></div>
-                <div style="font-size:11px;color:var(--text3);margin-bottom:4px">Fotos</div>
-                <div class="progress-wrap"><div class="progress-bar" style="width:85%;background:var(--accent2)"></div></div>
-                <div style="font-size:11px;color:var(--text3);margin:6px 0 4px">Descripción</div>
+                <div style="font-size:11px;color:var(--text-3);margin-bottom:8px">Antes: <strong style="color:#f87171">56</strong> → Ahora: <strong style="color:#6ee7b7">74</strong></div>
+                <div style="font-size:11px;color:var(--text-3);margin-bottom:4px">Fotos</div>
+                <div class="progress-wrap"><div class="progress-bar" style="width:85%;background:var(--success)"></div></div>
+                <div style="font-size:11px;color:var(--text-3);margin:6px 0 4px">Descripción</div>
                 <div class="progress-wrap"><div class="progress-bar" style="width:100%;background:var(--accent)"></div></div>
-                <div style="font-size:11px;color:var(--text3);margin:6px 0 4px">Reseñas</div>
-                <div class="progress-wrap"><div class="progress-bar" style="width:60%;background:var(--accent3)"></div></div>
+                <div style="font-size:11px;color:var(--text-3);margin:6px 0 4px">Reseñas</div>
+                <div class="progress-wrap"><div class="progress-bar" style="width:60%;background:var(--warning)"></div></div>
               </div>
             </div>
           </div>
@@ -2973,13 +2679,13 @@ selPlan('avanzado');recalc();calcAudit();
           <div class="card card-sm">
             <div class="card-title" style="margin-bottom:12px;font-size:13px">📍 Posición en Maps</div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-              <div style="text-align:center;background:var(--surface2);border-radius:10px;padding:12px">
-                <div style="font-size:10px;color:var(--text3);margin-bottom:4px">Antes</div>
+              <div style="text-align:center;background:var(--surface-2);border-radius:10px;padding:12px">
+                <div style="font-size:10px;color:var(--text-3);margin-bottom:4px">Antes</div>
                 <div style="font-size:24px;font-weight:800;color:#f87171">#8</div>
-                <div style="font-size:10px;color:var(--text3)">veterinaria bogotá</div>
+                <div style="font-size:10px;color:var(--text-3)">veterinaria bogotá</div>
               </div>
               <div style="text-align:center;background:rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.2);border-radius:10px;padding:12px">
-                <div style="font-size:10px;color:var(--text3);margin-bottom:4px">Ahora</div>
+                <div style="font-size:10px;color:var(--text-3);margin-bottom:4px">Ahora</div>
                 <div style="font-size:24px;font-weight:800;color:#818cf8">#3</div>
                 <div style="font-size:10px;color:var(--accent)">↑ +5 posiciones</div>
               </div>
@@ -3175,9 +2881,9 @@ selPlan('avanzado');recalc();calcAudit();
             <div class="card-subtitle">Rating vs Volumen de reseñas — tamaño del círculo = visibilidad estimada</div>
           </div>
         </div>
-        <div id="mapa-posicionamiento" style="position:relative;height:240px;background:var(--surface2);border-radius:12px;overflow:hidden">
-          <div style="position:absolute;bottom:10px;left:10px;font-size:10px;color:var(--text3)">Rating →</div>
-          <div style="position:absolute;top:10px;left:10px;font-size:10px;color:var(--text3);writing-mode:vertical-lr;transform:rotate(180deg)">Reseñas ↑</div>
+        <div id="mapa-posicionamiento" style="position:relative;height:240px;background:var(--surface-2);border-radius:12px;overflow:hidden">
+          <div style="position:absolute;bottom:10px;left:10px;font-size:10px;color:var(--text-3)">Rating →</div>
+          <div style="position:absolute;top:10px;left:10px;font-size:10px;color:var(--text-3);writing-mode:vertical-lr;transform:rotate(180deg)">Reseñas ↑</div>
           <!-- Burbujas JS -->
         </div>
         <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px" id="mapa-legend"></div>
@@ -3233,14 +2939,14 @@ selPlan('avanzado');recalc();calcAudit();
 
           <div class="field">
             <label class="label" style="display:flex;justify-content:space-between">
-              Posición actual en Maps <span style="color:var(--accent3)" id="roi-pos-val">#8</span>
+              Posición actual en Maps <span style="color:var(--danger)" id="roi-pos-val">#8</span>
             </label>
             <input type="range" id="roi-posicion" min="1" max="20" value="8" oninput="document.getElementById('roi-pos-val').textContent='#'+this.value;actualizarROI()">
           </div>
 
           <div class="field">
             <label class="label" style="display:flex;justify-content:space-between">
-              Posición objetivo (con el servicio) <span style="color:var(--accent2)" id="roi-pos-obj-val">#3</span>
+              Posición objetivo (con el servicio) <span style="color:var(--success)" id="roi-pos-obj-val">#3</span>
             </label>
             <input type="range" id="roi-posicion-obj" min="1" max="10" value="3" oninput="document.getElementById('roi-pos-obj-val').textContent='#'+this.value;actualizarROI()">
           </div>
@@ -3255,7 +2961,7 @@ selPlan('avanzado');recalc();calcAudit();
           <div class="field" style="margin:0">
             <label class="label">Inversión mensual en el servicio ($ COP)</label>
             <input type="number" class="input" id="roi-inversion" value="165000" oninput="actualizarROI()" min="0">
-            <div style="font-size:10px;color:var(--text3);margin-top:4px">Equivale a ~$55 USD/mes (Plan Avanzado)</div>
+            <div style="font-size:10px;color:var(--text-3);margin-top:4px">Equivale a ~$55 USD/mes (Plan Avanzado)</div>
           </div>
         </div>
 
@@ -3265,9 +2971,9 @@ selPlan('avanzado');recalc();calcAudit();
           <!-- ROI Principal -->
           <div class="card" style="background:linear-gradient(135deg,rgba(99,102,241,.15),rgba(16,185,129,.08));border-color:rgba(99,102,241,.3)">
             <div style="text-align:center;padding:8px 0">
-              <div style="font-size:12px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">ROI mensual estimado</div>
-              <div style="font-size:52px;font-weight:900;color:var(--accent2);line-height:1" id="roi-pct">847%</div>
-              <div style="font-size:13px;color:var(--text3);margin-top:8px" id="roi-desc">Por cada $1 invertido, el negocio recupera $8.47</div>
+              <div style="font-size:12px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">ROI mensual estimado</div>
+              <div style="font-size:52px;font-weight:900;color:var(--success);line-height:1" id="roi-pct">847%</div>
+              <div style="font-size:13px;color:var(--text-3);margin-top:8px" id="roi-desc">Por cada $1 invertido, el negocio recupera $8.47</div>
             </div>
           </div>
 
@@ -3276,34 +2982,34 @@ selPlan('avanzado');recalc();calcAudit();
             <div class="card-title" style="margin-bottom:14px;font-size:13px">💵 Desglose financiero mensual</div>
             <div style="display:flex;flex-direction:column;gap:10px">
               <div style="display:flex;justify-content:space-between;align-items:center">
-                <span style="font-size:12px;color:var(--text3)">Búsquedas Maps estimadas/mes</span>
+                <span style="font-size:12px;color:var(--text-3)">Búsquedas Maps estimadas/mes</span>
                 <span style="font-size:13px;font-weight:700;color:var(--text)" id="roi-busquedas">—</span>
               </div>
               <div style="display:flex;justify-content:space-between;align-items:center">
-                <span style="font-size:12px;color:var(--text3)">Clics en posición actual</span>
+                <span style="font-size:12px;color:var(--text-3)">Clics en posición actual</span>
                 <span style="font-size:13px;font-weight:700;color:#f87171" id="roi-clics-actual">—</span>
               </div>
               <div style="display:flex;justify-content:space-between;align-items:center">
-                <span style="font-size:12px;color:var(--text3)">Clics en posición objetivo</span>
+                <span style="font-size:12px;color:var(--text-3)">Clics en posición objetivo</span>
                 <span style="font-size:13px;font-weight:700;color:#6ee7b7" id="roi-clics-obj">—</span>
               </div>
               <div class="divider" style="margin:4px 0"></div>
               <div style="display:flex;justify-content:space-between;align-items:center">
-                <span style="font-size:12px;color:var(--text3)">Clientes adicionales/mes</span>
+                <span style="font-size:12px;color:var(--text-3)">Clientes adicionales/mes</span>
                 <span style="font-size:14px;font-weight:800;color:var(--accent)" id="roi-clientes-extra">—</span>
               </div>
               <div style="display:flex;justify-content:space-between;align-items:center">
-                <span style="font-size:12px;color:var(--text3)">Ingresos adicionales estimados</span>
-                <span style="font-size:14px;font-weight:800;color:var(--accent2)" id="roi-ingresos">—</span>
+                <span style="font-size:12px;color:var(--text-3)">Ingresos adicionales estimados</span>
+                <span style="font-size:14px;font-weight:800;color:var(--success)" id="roi-ingresos">—</span>
               </div>
               <div style="display:flex;justify-content:space-between;align-items:center">
-                <span style="font-size:12px;color:var(--text3)">Menos inversión en el servicio</span>
+                <span style="font-size:12px;color:var(--text-3)">Menos inversión en el servicio</span>
                 <span style="font-size:13px;font-weight:600;color:#f87171" id="roi-inversion-show">—</span>
               </div>
               <div class="divider" style="margin:4px 0"></div>
               <div style="display:flex;justify-content:space-between;align-items:center;background:rgba(16,185,129,.1);border-radius:8px;padding:10px">
-                <span style="font-size:13px;font-weight:700;color:var(--text2)">Beneficio neto mensual</span>
-                <span style="font-size:16px;font-weight:900;color:var(--accent2)" id="roi-neto">—</span>
+                <span style="font-size:13px;font-weight:700;color:var(--text-2)">Beneficio neto mensual</span>
+                <span style="font-size:16px;font-weight:900;color:var(--success)" id="roi-neto">—</span>
               </div>
             </div>
           </div>
@@ -3312,13 +3018,13 @@ selPlan('avanzado');recalc();calcAudit();
           <div class="card card-sm">
             <div class="card-title" style="margin-bottom:12px;font-size:13px">⏱ Período de recuperación</div>
             <div style="display:flex;gap:10px">
-              <div style="flex:1;text-align:center;background:var(--surface2);border-radius:10px;padding:12px">
-                <div style="font-size:22px;font-weight:800;color:var(--accent3)" id="roi-payback">15</div>
-                <div style="font-size:10px;color:var(--text3);margin-top:3px">días para ROI positivo</div>
+              <div style="flex:1;text-align:center;background:var(--surface-2);border-radius:10px;padding:12px">
+                <div style="font-size:22px;font-weight:800;color:var(--brand)" id="roi-payback">15</div>
+                <div style="font-size:10px;color:var(--text-3);margin-top:3px">días para ROI positivo</div>
               </div>
-              <div style="flex:1;text-align:center;background:var(--surface2);border-radius:10px;padding:12px">
+              <div style="flex:1;text-align:center;background:var(--surface-2);border-radius:10px;padding:12px">
                 <div style="font-size:22px;font-weight:800;color:var(--accent)" id="roi-anual">—</div>
-                <div style="font-size:10px;color:var(--text3);margin-top:3px">beneficio año 1</div>
+                <div style="font-size:10px;color:var(--text-3);margin-top:3px">beneficio año 1</div>
               </div>
             </div>
           </div>
@@ -3352,7 +3058,7 @@ selPlan('avanzado');recalc();calcAudit();
           <button class="btn btn-ghost btn-sm" onclick="descargarROIHTML()">⬇ HTML</button>
           <button class="btn btn-ghost btn-sm" onclick="window.print()">🖨 PDF</button>
         </div>
-        <div id="propuesta-texto" style="background:var(--surface2);border-radius:10px;padding:16px;font-size:12px;color:var(--text2);line-height:1.9;white-space:pre-wrap;font-family:'Inter',sans-serif;border:1px solid var(--border)">
+        <div id="propuesta-texto" style="background:var(--surface-2);border-radius:10px;padding:16px;font-size:12px;color:var(--text-2);line-height:1.9;white-space:pre-wrap;font-family:'Inter',sans-serif;border:1px solid var(--border)">
           Calculando...
         </div>
       </div>
@@ -4609,6 +4315,410 @@ document.addEventListener('DOMContentLoaded', () => {
             <button class="btn btn-ghost btn-sm" onclick="syncGMB()">↺ Sync desde App</button>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MI AGENCIA — módulo independiente -->
+  <div id="sec-agencia" class="sv">
+    <div class="dash-pad">
+      <div style="margin-bottom:24px;display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px">
+        <div><h2 style="font-size:20px;font-weight:800;color:var(--text);margin-bottom:4px">Mi Agencia</h2>
+        <p style="font-size:13px;color:var(--text-3)">Personaliza todos los informes con tu marca, logo, contacto y colores</p></div>
+      </div>
+
+      <!-- ALERTA GUARDADO -->
+      <div id="agency_saved_alert" style="display:none;background:var(--brand-dim);border:1px solid var(--brand);border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:12px;color:var(--brand-dark);font-weight:600">
+        ✅ Configuración guardada — todos los informes usarán estos datos
+      </div>
+
+      <div class="grid-2-1" style="align-items:start">
+
+      <!-- COLUMNA IZQUIERDA — FORMULARIO -->
+      <div>
+
+      <!-- IDENTIDAD DE LA AGENCIA -->
+      <div class="card" style="margin-bottom:14px">
+        <div class="card-header"><div class="card-title">🏢 Identidad de la agencia</div></div>
+
+        <div class="field">
+          <label class="label">Nombre de la agencia / empresa *</label>
+          <input type="text" class="input" id="ag_nombre" placeholder="LocalWeb Pro" oninput="agencyLivePreview()">
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div class="field">
+            <label class="label">Slogan / tagline</label>
+            <input type="text" class="input" id="ag_slogan" placeholder="Presencia digital para negocios locales" oninput="agencyLivePreview()">
+          </div>
+          <div class="field">
+            <label class="label">Sitio web</label>
+            <input type="url" class="input" id="ag_web" placeholder="https://localwebpro.co" oninput="agencyLivePreview()">
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom:0">
+          <label class="label">URL del logo (PNG/SVG, fondo transparente recomendado)</label>
+          <div style="display:flex;gap:8px">
+            <input type="url" class="input" id="ag_logo" placeholder="https://tudominio.com/logo.png" style="flex:1" oninput="agencyLogoPreview()">
+            <button class="btn btn-ghost btn-sm" onclick="document.getElementById('ag_logo_file').click()">📁 Subir</button>
+            <input type="file" id="ag_logo_file" accept="image/*" style="display:none" onchange="handleLogoFile(event)">
+          </div>
+          <p style="font-size:11px;color:var(--text-3);margin-top:6px">Sube el logo a Imgur o usa una URL existente. También puedes subir desde tu dispositivo.</p>
+          <div id="ag_logo_preview_wrap" style="display:none;margin-top:8px">
+            <img id="ag_logo_preview_img" style="max-height:52px;max-width:200px;object-fit:contain;border-radius:6px;border:1px solid var(--border);padding:6px;background:#fff" alt="Logo preview">
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTACTO -->
+      <div class="card" style="margin-bottom:14px">
+        <div class="card-header"><div class="card-title">📞 Datos de contacto</div></div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div class="field">
+            <label class="label">Email principal *</label>
+            <input type="email" class="input" id="ag_email" placeholder="hola@agencia.com" oninput="agencyLivePreview()">
+          </div>
+          <div class="field">
+            <label class="label">Email de ventas / prospección</label>
+            <input type="email" class="input" id="ag_email_ventas" placeholder="ventas@agencia.com" oninput="agencyLivePreview()">
+          </div>
+          <div class="field">
+            <label class="label">Teléfono / WhatsApp *</label>
+            <input type="text" class="input" id="ag_telefono" placeholder="573001234567" oninput="agencyLivePreview()">
+            <p style="font-size:10px;color:var(--text-3);margin-top:4px">Formato internacional (sin + ni espacios)</p>
+          </div>
+          <div class="field">
+            <label class="label">Teléfono adicional</label>
+            <input type="text" class="input" id="ag_telefono2" placeholder="6012345678" oninput="agencyLivePreview()">
+          </div>
+          <div class="field">
+            <label class="label">Ciudad / País</label>
+            <input type="text" class="input" id="ag_ciudad" placeholder="Medellín, Colombia" oninput="agencyLivePreview()">
+          </div>
+          <div class="field">
+            <label class="label">NIT / Identificación fiscal</label>
+            <input type="text" class="input" id="ag_nit" placeholder="900.123.456-7" oninput="agencyLivePreview()">
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom:0">
+          <label class="label">Dirección física (opcional)</label>
+          <input type="text" class="input" id="ag_direccion" placeholder="Cra 43A #1-50, El Poblado, Medellín" oninput="agencyLivePreview()">
+        </div>
+      </div>
+
+      <!-- REDES SOCIALES -->
+      <div class="card" style="margin-bottom:14px">
+        <div class="card-header"><div class="card-title">📱 Redes sociales</div></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div class="field" style="margin-bottom:0"><label class="label">Instagram</label><input type="text" class="input" id="ag_instagram" placeholder="@miagencia" oninput="agencyLivePreview()"></div>
+          <div class="field" style="margin-bottom:0"><label class="label">Facebook</label><input type="text" class="input" id="ag_facebook" placeholder="facebook.com/miagencia" oninput="agencyLivePreview()"></div>
+          <div class="field" style="margin-bottom:0"><label class="label">LinkedIn</label><input type="text" class="input" id="ag_linkedin" placeholder="linkedin.com/company/miagencia" oninput="agencyLivePreview()"></div>
+          <div class="field" style="margin-bottom:0"><label class="label">TikTok</label><input type="text" class="input" id="ag_tiktok" placeholder="@miagencia" oninput="agencyLivePreview()"></div>
+        </div>
+      </div>
+
+      <!-- APARIENCIA DE INFORMES -->
+      <div class="card" style="margin-bottom:14px">
+        <div class="card-header"><div class="card-title">🎨 Apariencia de los informes</div></div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:14px">
+          <div class="field" style="margin-bottom:0">
+            <label class="label">Color primario</label>
+            <div style="display:flex;gap:6px;align-items:center">
+              <input type="color" id="ag_color1_picker" value="#1a1a18" style="width:40px;height:34px;padding:2px;border:1.5px solid var(--border);border-radius:7px;cursor:pointer" oninput="syncAgColor('1')">
+              <input type="text" class="input" id="ag_color1" value="#1a1a18" maxlength="7" style="flex:1" oninput="syncAgColor('1');agencyLivePreview()">
+            </div>
+          </div>
+          <div class="field" style="margin-bottom:0">
+            <label class="label">Color de acento</label>
+            <div style="display:flex;gap:6px;align-items:center">
+              <input type="color" id="ag_color2_picker" value="#1d9e75" style="width:40px;height:34px;padding:2px;border:1.5px solid var(--border);border-radius:7px;cursor:pointer" oninput="syncAgColor('2')">
+              <input type="text" class="input" id="ag_color2" value="#1d9e75" maxlength="7" style="flex:1" oninput="syncAgColor('2');agencyLivePreview()">
+            </div>
+          </div>
+          <div class="field" style="margin-bottom:0">
+            <label class="label">Color de fondo</label>
+            <div style="display:flex;gap:6px;align-items:center">
+              <input type="color" id="ag_color3_picker" value="#f4f3ef" style="width:40px;height:34px;padding:2px;border:1.5px solid var(--border);border-radius:7px;cursor:pointer" oninput="syncAgColor('3')">
+              <input type="text" class="input" id="ag_color3" value="#f4f3ef" maxlength="7" style="flex:1" oninput="syncAgColor('3');agencyLivePreview()">
+            </div>
+          </div>
+        </div>
+
+        <!-- Paletas predefinidas -->
+        <div style="margin-bottom:14px" id="ag_palettes_wrap">
+          <p class="label" style="margin-bottom:8px">Paletas rápidas</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap" id="ag_palettes"></div>
+        </div>
+
+        <div class="field">
+          <label class="label">Mensaje de pie de página en informes</label>
+          <input type="text" class="input" id="ag_footer" placeholder="Informe generado por [Agencia] · Confidencial · Solo para uso interno" oninput="agencyLivePreview()">
+        </div>
+
+        <div class="field" style="margin-bottom:0">
+          <label class="label">Texto legal / disclaimer (opcional)</label>
+          <textarea class="input" id="ag_legal" rows="2" placeholder="Este informe es de carácter confidencial. Los datos presentados corresponden al análisis realizado en la fecha indicada..." oninput="agencyLivePreview()"></textarea>
+        </div>
+      </div>
+
+      <!-- ACCIONES -->
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px">
+        <button class="btn btn-primary" style="flex:1;min-width:160px" onclick="guardarAgencia()">💾 Guardar configuración</button>
+        <button class="btn btn-ghost" onclick="previsualizarInforme()">👁 Previsualizar informe</button>
+        <button class="btn btn-ghost btn-sm" onclick="resetAgencia()">🗑 Limpiar</button>
+      </div>
+      <p style="font-size:11px;color:var(--text-3);margin-top:8px">La configuración se guarda en tu navegador. Exporta una copia de seguridad si vas a cambiar de dispositivo.</p>
+      <div style="margin-top:8px">
+        <button class="btn btn-ghost btn-sm" onclick="exportarConfigAgencia()">⬇ Exportar config (JSON)</button>
+        <button class="btn btn-ghost btn-sm" style="margin-left:6px" onclick="importarConfigAgencia()">📁 Importar config</button>
+        <input type="file" id="ag_import_file" accept=".json" style="display:none" onchange="handleImportAgencia(event)">
+      </div>
+
+      </div><!-- /columna izquierda -->
+
+      <!-- COLUMNA DERECHA — PREVIEW -->
+      <div style="position:sticky;top:20px">
+        <div class="card" style="padding:0;overflow:hidden">
+          <div style="background:var(--text);padding:12px 16px;display:flex;align-items:center;justify-content:space-between">
+            <span style="font-size:12px;font-weight:700;color:#fff">Vista previa del encabezado</span>
+            <span style="font-size:10px;color:rgba(255,255,255,.5)">Se aplica a todos los informes</span>
+          </div>
+
+          <!-- Preview del header del informe -->
+          <div id="agency_report_preview" style="padding:0">
+            <div id="prev_report_header" style="padding:20px 22px;display:flex;align-items:flex-start;justify-content:space-between;border-bottom:3px solid #1d9e75;background:#fff">
+              <div style="flex:1">
+                <div id="prev_logo_area" style="margin-bottom:10px">
+                  <div id="prev_logo_img_wrap" style="display:none"><img id="prev_logo_report" style="max-height:44px;max-width:160px;object-fit:contain" alt="Logo"></div>
+                  <div id="prev_logo_text" style="font-size:18px;font-weight:800;color:#1a1a18" id="prev_ag_nombre_rpt">Mi Agencia</div>
+                </div>
+                <div style="font-size:11px;color:#888780" id="prev_ag_slogan_rpt">Presencia digital para negocios locales</div>
+              </div>
+              <div style="text-align:right;font-size:11px;color:#444441;line-height:1.8">
+                <div id="prev_ag_web_rpt" style="color:#378add;font-weight:600">agencia.com</div>
+                <div id="prev_ag_email_rpt">hola@agencia.com</div>
+                <div id="prev_ag_tel_rpt">300 123 4567</div>
+                <div id="prev_ag_ciudad_rpt" style="color:#888780">Ciudad, País</div>
+              </div>
+            </div>
+
+            <!-- Preview del contenido del informe -->
+            <div style="padding:16px 22px;background:#f4f3ef" id="prev_report_body">
+              <div style="font-size:10px;color:#888780;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">EJEMPLO DE INFORME</div>
+              <div style="font-size:16px;font-weight:700;color:#1a1a18;margin-bottom:4px" id="prev_titulo_informe">Auditoría GMB — [Nombre del negocio]</div>
+              <div style="font-size:11px;color:#888780">Generado el 06 de abril de 2026</div>
+
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px">
+                <div style="background:#fff;border-radius:8px;padding:10px;text-align:center;border-top:3px solid #1d9e75" id="prev_kpi1">
+                  <div style="font-size:20px;font-weight:700;color:#1d9e75">72</div>
+                  <div style="font-size:9px;color:#888780;text-transform:uppercase;letter-spacing:.3px;margin-top:2px">Score GMB</div>
+                </div>
+                <div style="background:#fff;border-radius:8px;padding:10px;text-align:center;border-top:3px solid #e24b4a">
+                  <div style="font-size:20px;font-weight:700;color:#e24b4a">3</div>
+                  <div style="font-size:9px;color:#888780;text-transform:uppercase;letter-spacing:.3px;margin-top:2px">Errores críticos</div>
+                </div>
+                <div style="background:#fff;border-radius:8px;padding:10px;text-align:center;border-top:3px solid #ba7517">
+                  <div style="font-size:20px;font-weight:700;color:#ba7517">5</div>
+                  <div style="font-size:9px;color:#888780;text-transform:uppercase;letter-spacing:.3px;margin-top:2px">A mejorar</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Preview del pie de página -->
+            <div style="padding:10px 22px;background:#fff;border-top:1px solid #e8e6e0;display:flex;align-items:center;justify-content:space-between">
+              <div style="font-size:10px;color:#888780" id="prev_footer_rpt">Informe confidencial · Mi Agencia</div>
+              <div id="prev_redes_rpt" style="display:flex;gap:8px;font-size:10px;color:#888780"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Info sobre dónde se aplica -->
+        <div style="background:var(--surface-2);border-radius:10px;padding:12px 14px;margin-top:10px;font-size:11px;color:var(--text-2);line-height:1.7">
+          <strong style="color:var(--text);display:block;margin-bottom:5px">Se aplica automáticamente en:</strong>
+          📊 Informe GMB (Tab Informe)<br>
+          🔎 Informe SEO On-Page<br>
+          🌐 Informe GEO<br>
+          📡 Informe de píxeles y campañas<br>
+          💬 Mensajes de WhatsApp (firma)
+        </div>
+      </div>
+
+      </div><!-- /grid -->
+    </div>
+  </div>
+
+  <!-- MCP — módulo independiente -->
+  <div id="sec-mcp" class="sv">
+    <div class="dash-pad">
+      <div style="margin-bottom:24px;display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px">
+        <div><h2 style="font-size:20px;font-weight:800;color:var(--text);margin-bottom:4px">MCP · Model Context Protocol</h2>
+        <p style="font-size:13px;color:var(--text-3)">Administra los servidores MCP que conectan esta app con herramientas externas de IA</p></div>
+        <button class="btn btn-primary" onclick="openMcpModal()">+ Agregar servidor</button>
+      </div>
+
+      <div class="grid-2-1" style="align-items:start">
+
+        <!-- COLUMNA IZQUIERDA — LISTA DE SERVIDORES -->
+        <div>
+
+          <div class="card" style="margin-bottom:14px">
+            <div class="card-header">
+              <div>
+                <div class="card-title">🖥️ Servidores configurados</div>
+                <div class="card-subtitle">Se guardan localmente en este navegador</div>
+              </div>
+              <span class="badge badge-brand" id="mcp-count-badge">0 servidores</span>
+            </div>
+            <div id="mcp-server-list" style="display:flex;flex-direction:column;gap:10px">
+              <!-- JS -->
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><div class="card-title">📦 Exportar configuración</div></div>
+            <p style="font-size:12px;color:var(--text-3);line-height:1.6;margin-bottom:12px">Genera el archivo <code style="background:var(--surface-2);padding:1px 5px;border-radius:4px;font-size:11px">mcp.json</code> con el formato estándar para usar en Kiro, Claude Desktop u otros clientes MCP.</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-ghost btn-sm" onclick="copiarMcpConfig()">📋 Copiar JSON</button>
+              <button class="btn btn-ghost btn-sm" onclick="descargarMcpConfig()">⬇ Descargar mcp.json</button>
+              <button class="btn btn-ghost btn-sm" onclick="document.getElementById('mcp_import_file').click()">📁 Importar mcp.json</button>
+              <input type="file" id="mcp_import_file" accept=".json" style="display:none" onchange="importarMcpConfig(event)">
+            </div>
+            <textarea id="mcp-json-preview" readonly rows="6" style="width:100%;margin-top:12px;font-family:monospace;font-size:11px;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:10px;color:var(--text-2);resize:vertical"></textarea>
+          </div>
+
+        </div>
+
+        <!-- COLUMNA DERECHA — INFO -->
+        <div style="position:sticky;top:20px">
+          <div class="card" style="margin-bottom:14px">
+            <div class="card-header"><div class="card-title">ℹ️ ¿Qué es MCP?</div></div>
+            <p style="font-size:12px;color:var(--text-2);line-height:1.7">El <strong>Model Context Protocol</strong> es un estándar abierto que permite conectar modelos de IA con herramientas, datos y servicios externos de forma uniforme. Cada servidor MCP expone un conjunto de herramientas (tools) que un asistente de IA puede invocar.</p>
+          </div>
+          <div class="card" style="margin-bottom:14px">
+            <div class="card-header"><div class="card-title">🔌 Tipos de transporte</div></div>
+            <ul style="font-size:12px;color:var(--text-2);line-height:1.9;padding-left:18px">
+              <li><strong>stdio</strong> — ejecuta un comando local (ej. <code style="font-size:10.5px">uvx</code>, <code style="font-size:10.5px">npx</code>) y se comunica por entrada/salida estándar.</li>
+              <li><strong>SSE / HTTP</strong> — se conecta a un servidor remoto vía URL, útil para servicios alojados en la nube.</li>
+            </ul>
+          </div>
+          <div style="background:var(--surface-2);border-radius:10px;padding:12px 14px;font-size:11px;color:var(--text-2);line-height:1.7">
+            <strong style="color:var(--text);display:block;margin-bottom:5px">Nota</strong>
+            Este panel gestiona la <em>configuración</em> de servidores MCP (guardada en tu navegador). La ejecución real de los servidores ocurre en el cliente MCP (Kiro, Claude Desktop, etc.) que lea el archivo exportado.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- DOCUMENTACIÓN — módulo independiente -->
+  <div id="sec-docs" class="sv">
+    <div class="dash-pad">
+      <div style="margin-bottom:24px">
+        <h2 style="font-size:20px;font-weight:800;color:var(--text);margin-bottom:4px">Documentación</h2>
+        <p style="font-size:13px;color:var(--text-3)">Guía rápida de uso de GMB Prospector AI · Módulo por módulo</p>
+      </div>
+
+      <div class="grid-2-1" style="align-items:start">
+
+        <!-- COLUMNA IZQUIERDA — CONTENIDO -->
+        <div style="display:flex;flex-direction:column;gap:14px" id="docs-content">
+
+          <div class="card" id="docs-intro">
+            <div class="card-header"><div class="card-title">👋 Bienvenido a GMB Prospector AI</div></div>
+            <p style="font-size:12.5px;color:var(--text-2);line-height:1.7">GMB Prospector AI es un sistema todo-en-uno para prospectar, auditar y dar seguimiento a negocios locales en Google Maps. Cada módulo del menú lateral corresponde a una etapa del flujo de trabajo: desde calificar un prospecto hasta generar informes y mensajes de venta.</p>
+          </div>
+
+          <div class="card" id="docs-app">
+            <div class="card-header"><div class="card-title">🔍 App Principal</div></div>
+            <p style="font-size:12.5px;color:var(--text-2);line-height:1.7;margin-bottom:10px">El flujo principal de prospección, organizado en sub-pasos dentro del mismo módulo:</p>
+            <ul style="font-size:12px;color:var(--text-2);line-height:1.9;padding-left:18px">
+              <li><strong>Calificación</strong> — captura los datos del negocio y calcula un score de prospecto.</li>
+              <li><strong>Auditoría GMB</strong> — evalúa el perfil de Google Maps punto por punto.</li>
+              <li><strong>Informe</strong> — genera el informe visual con los resultados de la auditoría.</li>
+              <li><strong>WhatsApp</strong> — redacta el mensaje de prospección con base en el análisis.</li>
+              <li><strong>SEO On-Page / GEO</strong> — analiza el sitio web y la visibilidad ante IA.</li>
+              <li><strong>IA</strong> — conecta un proveedor de IA para generar contenido y copys.</li>
+            </ul>
+          </div>
+
+          <div class="card" id="docs-analisis">
+            <div class="card-header"><div class="card-title">📊 Análisis</div></div>
+            <ul style="font-size:12px;color:var(--text-2);line-height:1.9;padding-left:18px">
+              <li><strong>Seguimiento</strong> — evolución mensual de métricas por cliente activo.</li>
+              <li><strong>Competencia</strong> — comparativa contra los negocios mejor posicionados del sector.</li>
+              <li><strong>Calculadora ROI</strong> — estima el retorno de inversión del servicio para el cliente.</li>
+            </ul>
+          </div>
+
+          <div class="card" id="docs-reputacion">
+            <div class="card-header"><div class="card-title">⭐ Reputación</div></div>
+            <ul style="font-size:12px;color:var(--text-2);line-height:1.9;padding-left:18px">
+              <li><strong>Reputación</strong> — simula reseñas, sugiere respuestas con IA y define estrategia de rating.</li>
+              <li><strong>Reseñas</strong> — formulario de control que filtra reseñas negativas antes de publicarlas.</li>
+            </ul>
+          </div>
+
+          <div class="card" id="docs-marketing">
+            <div class="card-header"><div class="card-title">📣 Marketing</div></div>
+            <ul style="font-size:12px;color:var(--text-2);line-height:1.9;padding-left:18px">
+              <li><strong>Generador QR</strong> — crea códigos QR para auditorías, informes y formularios.</li>
+              <li><strong>Mensajes Pro</strong> — templates listos para prospección, referidos y reactivación.</li>
+            </ul>
+          </div>
+
+          <div class="card" id="docs-sistema">
+            <div class="card-header"><div class="card-title">⚙️ Sistema</div></div>
+            <ul style="font-size:12px;color:var(--text-2);line-height:1.9;padding-left:18px">
+              <li><strong>Mi Agencia</strong> — configura marca, logo, contacto y colores aplicados a todos los informes generados.</li>
+              <li><strong>Documentación</strong> — esta guía de referencia rápida.</li>
+            </ul>
+          </div>
+
+          <div class="card" id="docs-faq">
+            <div class="card-header"><div class="card-title">❓ Preguntas frecuentes</div></div>
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <div>
+                <div style="font-size:12.5px;font-weight:700;color:var(--text);margin-bottom:3px">¿Dónde se guardan mis datos?</div>
+                <div style="font-size:12px;color:var(--text-3);line-height:1.6">Todo se guarda localmente en el navegador (localStorage). No se envía a ningún servidor externo salvo que uses un proveedor de IA configurado por ti.</div>
+              </div>
+              <div>
+                <div style="font-size:12.5px;font-weight:700;color:var(--text);margin-bottom:3px">¿Cómo cambio la marca de los informes?</div>
+                <div style="font-size:12px;color:var(--text-3);line-height:1.6">Ve al módulo <strong>Mi Agencia</strong> y completa nombre, logo, contacto y colores. Se aplica automáticamente a todos los informes descargados.</div>
+              </div>
+              <div>
+                <div style="font-size:12.5px;font-weight:700;color:var(--text);margin-bottom:3px">¿Puedo respaldar mi configuración?</div>
+                <div style="font-size:12px;color:var(--text-3);line-height:1.6">Sí, en Mi Agencia usa "Exportar config (JSON)" para descargar un respaldo e "Importar config" para restaurarlo en otro navegador o dispositivo.</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- COLUMNA DERECHA — ÍNDICE RÁPIDO -->
+        <div style="position:sticky;top:20px">
+          <div class="card">
+            <div class="card-header"><div class="card-title">📑 Índice</div></div>
+            <div style="display:flex;flex-direction:column;gap:4px">
+              <a href="#docs-intro" style="font-size:12px;color:var(--text-2);text-decoration:none;padding:6px 8px;border-radius:6px;transition:background .15s" onmouseover="this.style.background='var(--surface-2)'" onmouseout="this.style.background='transparent'">Bienvenida</a>
+              <a href="#docs-app" style="font-size:12px;color:var(--text-2);text-decoration:none;padding:6px 8px;border-radius:6px;transition:background .15s" onmouseover="this.style.background='var(--surface-2)'" onmouseout="this.style.background='transparent'">App Principal</a>
+              <a href="#docs-analisis" style="font-size:12px;color:var(--text-2);text-decoration:none;padding:6px 8px;border-radius:6px;transition:background .15s" onmouseover="this.style.background='var(--surface-2)'" onmouseout="this.style.background='transparent'">Análisis</a>
+              <a href="#docs-reputacion" style="font-size:12px;color:var(--text-2);text-decoration:none;padding:6px 8px;border-radius:6px;transition:background .15s" onmouseover="this.style.background='var(--surface-2)'" onmouseout="this.style.background='transparent'">Reputación</a>
+              <a href="#docs-marketing" style="font-size:12px;color:var(--text-2);text-decoration:none;padding:6px 8px;border-radius:6px;transition:background .15s" onmouseover="this.style.background='var(--surface-2)'" onmouseout="this.style.background='transparent'">Marketing</a>
+              <a href="#docs-sistema" style="font-size:12px;color:var(--text-2);text-decoration:none;padding:6px 8px;border-radius:6px;transition:background .15s" onmouseover="this.style.background='var(--surface-2)'" onmouseout="this.style.background='transparent'">Sistema</a>
+              <a href="#docs-faq" style="font-size:12px;color:var(--text-2);text-decoration:none;padding:6px 8px;border-radius:6px;transition:background .15s" onmouseover="this.style.background='var(--surface-2)'" onmouseout="this.style.background='transparent'">Preguntas frecuentes</a>
+            </div>
+          </div>
+          <div style="background:var(--surface-2);border-radius:10px;padding:12px 14px;margin-top:10px;font-size:11px;color:var(--text-2);line-height:1.7">
+            <strong style="color:var(--text);display:block;margin-bottom:5px">Soporte</strong>
+            Diseñado por <a href="https://localrank.com.co" target="_blank" rel="noopener" style="color:var(--text);font-weight:600">localrank.com.co</a>
+          </div>
+        </div>
+
       </div>
     </div>
   </div>
@@ -9275,6 +9385,32 @@ function applyAgPalette(c1, c2, c3) {
   agencyLivePreview();
 }
 
+// ─── PALETAS RÁPIDAS (render dinámico) ───
+const AG_PALETTES = [
+  {name:'Oscuro', c1:'#1a1a18', c2:'#1d9e75', c3:'#f4f3ef'},
+  {name:'Azul', c1:'#0c447c', c2:'#378add', c3:'#f0f7ff'},
+  {name:'Morado', c1:'#26215c', c2:'#534ab7', c3:'#f0effe'},
+  {name:'Verde', c1:'#085041', c2:'#1d9e75', c3:'#f0faf6'},
+  {name:'Naranja', c1:'#3d1800', c2:'#d85a30', c3:'#fff8f4'},
+  {name:'Negro', c1:'#000000', c2:'#fac775', c3:'#fafafa'},
+];
+function renderAgPalettes() {
+  const el = document.getElementById('ag_palettes');
+  if (!el) return;
+  el.innerHTML = AG_PALETTES.map(p => `
+    <button onclick="applyAgPalette('${p.c1}','${p.c2}','${p.c3}')"
+      style="display:flex;align-items:center;gap:5px;padding:5px 11px;border-radius:8px;border:1.5px solid var(--border);background:var(--surface-2);cursor:pointer;font-family:inherit;font-size:11px;font-weight:600;transition:all .15s;color:var(--text-2)"
+      onmouseover="this.style.borderColor='var(--text-3)'" onmouseout="this.style.borderColor='var(--border)'">
+      <span style="display:flex;gap:2px">
+        <span style="width:10px;height:10px;border-radius:3px;background:${p.c1}"></span>
+        <span style="width:10px;height:10px;border-radius:3px;background:${p.c2}"></span>
+        <span style="width:10px;height:10px;border-radius:3px;background:${p.c3}"></span>
+      </span>
+      ${p.name}
+    </button>`).join('');
+}
+document.addEventListener('DOMContentLoaded', renderAgPalettes);
+
 // ─── LOGO UPLOAD ───
 function handleLogoFile(e) {
   const file = e.target.files[0];
@@ -11075,7 +11211,7 @@ function renderRatingChart(d) {
   const el = document.getElementById('rating-chart');
   if (!el) return;
   const max = 5;
-  const colors = d.rating.map(r => r >= 4.3 ? 'var(--accent2)' : r >= 4.0 ? 'var(--accent)' : 'var(--accent3)');
+  const colors = d.rating.map(r => r >= 4.3 ? 'var(--success)' : r >= 4.0 ? 'var(--accent)' : 'var(--danger)');
   el.innerHTML = d.rating.map((r, i) => `
     <div class="chart-bar-wrap">
       <div style="font-size:11px;color:${colors[i]};font-weight:700;margin-bottom:3px">${r}</div>
@@ -11102,7 +11238,7 @@ function renderResenasMes(d) {
         <div class="spark-bar" style="height:${pct}%;background:var(--accent);width:18px;border-radius:4px 4px 0 0"></div>
       </div>
       <div style="font-size:12px;font-weight:700;color:var(--text)">${r}</div>
-      <div style="font-size:10px;color:var(--text3)">${d.meses[i]}</div>
+      <div style="font-size:10px;color:var(--text-3)">${d.meses[i]}</div>
     </div>`;
   }).join('');
 }
@@ -11155,7 +11291,7 @@ function renderHistorial(d) {
       <td>
         <div style="display:flex;align-items:center;gap:8px">
           <span style="font-weight:600;color:var(--text)">${d.resenas_mes.slice(0,i+1).reduce((a,b)=>a+b,0)}</span>
-          <span style="font-size:10px;color:var(--accent2)">+${d.resenas_mes[i]}</span>
+          <span style="font-size:10px;color:var(--success)">+${d.resenas_mes[i]}</span>
         </div>
       </td>
       <td>
@@ -11166,7 +11302,7 @@ function renderHistorial(d) {
       </td>
       <td>
         <div style="display:flex;align-items:center;gap:8px;min-width:100px">
-          <div class="progress-wrap" style="flex:1"><div class="progress-bar" style="width:${d.seo_score[i]}%;background:var(--accent3)"></div></div>
+          <div class="progress-wrap" style="flex:1"><div class="progress-bar" style="width:${d.seo_score[i]}%;background:var(--warning)"></div></div>
           <span style="font-weight:700;color:var(--text);min-width:28px">${d.seo_score[i]}</span>
         </div>
       </td>
@@ -11202,13 +11338,13 @@ function renderRanking() {
   if (!el) return;
   const medals = ['🥇','🥈','🥉','4️⃣','5️⃣'];
   el.innerHTML = COMPETIDORES.map((c, i) => `
-    <div style="display:flex;align-items:center;gap:12px;padding:10px 12px;background:${c.nosotros?'rgba(245,158,11,.08)':'var(--surface2)'};border-radius:10px;border:1px solid ${c.nosotros?'rgba(245,158,11,.3)':'var(--border)'}">
+    <div style="display:flex;align-items:center;gap:12px;padding:10px 12px;background:${c.nosotros?'rgba(245,158,11,.08)':'var(--surface-2)'};border-radius:10px;border:1px solid ${c.nosotros?'rgba(245,158,11,.3)':'var(--border)'}">
       <span style="font-size:20px;width:28px;text-align:center">${medals[i]}</span>
       <div style="flex:1">
         <div style="font-size:12px;font-weight:700;color:${c.nosotros?'#fbbf24':'var(--text)'}">${c.nombre}</div>
         <div style="display:flex;gap:10px;margin-top:3px">
           <span style="font-size:11px;color:#fbbf24">★ ${c.rating}</span>
-          <span style="font-size:11px;color:var(--text3)">${c.resenas} reseñas</span>
+          <span style="font-size:11px;color:var(--text-3)">${c.resenas} reseñas</span>
         </div>
       </div>
       <div class="progress-wrap" style="width:60px">
@@ -11223,7 +11359,7 @@ function renderCompTable() {
   if (!tbody) return;
   tbody.innerHTML = COMPETIDORES.map(c => `
     <tr style="${c.nosotros?'background:rgba(245,158,11,.05)':''}">
-      <td style="font-weight:${c.nosotros?'700':'500'};color:${c.nosotros?'#fbbf24':'var(--text2)'}">
+      <td style="font-weight:${c.nosotros?'700':'500'};color:${c.nosotros?'#fbbf24':'var(--text-2)'}">
         ${c.nosotros?'⭐ ':''} ${c.nombre.replace(' ← tú','')}
       </td>
       <td>
@@ -11234,7 +11370,7 @@ function renderCompTable() {
       </td>
       <td style="font-weight:600;color:var(--text)">${c.resenas}</td>
       <td>${c.web ? '<span style="color:#6ee7b7">✓ Sí</span>' : '<span style="color:#f87171">✗ No</span>'}</td>
-      <td style="color:var(--text2)">${c.fotos}</td>
+      <td style="color:var(--text-2)">${c.fotos}</td>
       <td><span class="chip" style="font-size:10px">${c.fortaleza}</span></td>
     </tr>
   `).join('');
@@ -11249,11 +11385,11 @@ function renderBrechas() {
     { icon:'📸', titulo:'Volumen de fotos', desc:'Competidor #1 tiene 42 fotos · Tú tienes 18 · Faltan 24', impacto:'Medio', color:'#fb923c' },
   ];
   el.innerHTML = brechas.map(b => `
-    <div style="display:flex;gap:12px;padding:12px;background:var(--surface2);border-radius:10px;border:1px solid var(--border);border-left:3px solid ${b.color}">
+    <div style="display:flex;gap:12px;padding:12px;background:var(--surface-2);border-radius:10px;border:1px solid var(--border);border-left:3px solid ${b.color}">
       <span style="font-size:20px;flex-shrink:0">${b.icon}</span>
       <div style="flex:1">
         <div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:3px">${b.titulo}</div>
-        <div style="font-size:11px;color:var(--text3);margin-bottom:6px;line-height:1.4">${b.desc}</div>
+        <div style="font-size:11px;color:var(--text-3);margin-bottom:6px;line-height:1.4">${b.desc}</div>
         <span class="card-badge ${b.impacto==='Muy alto'?'badge-red':b.impacto==='Alto'?'badge-yellow':'badge-blue'}" style="font-size:9px">Impacto ${b.impacto}</span>
       </div>
     </div>
@@ -11264,16 +11400,16 @@ function renderOportunidades() {
   const el = document.getElementById('oportunidades-list');
   if (!el) return;
   const ops = [
-    { icon:'🌐', titulo:'Sitio web propio', desc:'Solo 3 de 5 competidores tienen web — diferenciación disponible', color:'var(--accent2)' },
+    { icon:'🌐', titulo:'Sitio web propio', desc:'Solo 3 de 5 competidores tienen web — diferenciación disponible', color:'var(--success)' },
     { icon:'🤖', titulo:'Visibilidad en IA (GEO)', desc:'Ningún competidor tiene Schema FAQ — oportunidad GEO disponible', color:'var(--accent)' },
-    { icon:'📱', titulo:'WhatsApp activo', desc:'Solo tú y el #1 tienen botón WA — mantener esta ventaja', color:'var(--accent3)' },
+    { icon:'📱', titulo:'WhatsApp activo', desc:'Solo tú y el #1 tienen botón WA — mantener esta ventaja', color:'var(--brand)' },
   ];
   el.innerHTML = ops.map(o => `
-    <div style="display:flex;gap:12px;padding:12px;background:var(--surface2);border-radius:10px;border:1px solid var(--border);border-left:3px solid ${o.color}">
+    <div style="display:flex;gap:12px;padding:12px;background:var(--surface-2);border-radius:10px;border:1px solid var(--border);border-left:3px solid ${o.color}">
       <span style="font-size:20px;flex-shrink:0">${o.icon}</span>
       <div>
         <div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:3px">${o.titulo}</div>
-        <div style="font-size:11px;color:var(--text3);line-height:1.4">${o.desc}</div>
+        <div style="font-size:11px;color:var(--text-3);line-height:1.4">${o.desc}</div>
       </div>
     </div>
   `).join('');
@@ -11315,7 +11451,7 @@ function renderMapaPosicionamiento() {
     legendEl.innerHTML = COMPETIDORES.map(c => `
       <div style="display:flex;align-items:center;gap:6px">
         <div style="width:10px;height:10px;border-radius:50%;background:${c.color}"></div>
-        <span style="font-size:11px;color:var(--text3)">${c.nombre.replace(' ← tú','')}</span>
+        <span style="font-size:11px;color:var(--text-3)">${c.nombre.replace(' ← tú','')}</span>
       </div>
     `).join('');
   }
@@ -11383,15 +11519,15 @@ function renderCTRBars(posAct, posObj) {
     const pct = (ctr/maxCTR)*100;
     const isAct = p === posAct;
     const isObj = p === posObj;
-    const color = isObj ? 'var(--accent2)' : isAct ? 'var(--accent4)' : 'var(--surface3)';
+    const color = isObj ? 'var(--success)' : isAct ? 'var(--accent4)' : 'var(--surface3)';
     return `<div style="flex:1;text-align:center">
-      <div style="font-size:9px;color:${isObj?'#6ee7b7':isAct?'#f87171':'var(--text3)'};margin-bottom:4px;font-weight:700">
+      <div style="font-size:9px;color:${isObj?'#6ee7b7':isAct?'#f87171':'var(--text-3)'};margin-bottom:4px;font-weight:700">
         ${isObj?'🎯':isAct?'📍':''}${Math.round(ctr*100)}%
       </div>
       <div style="height:80px;display:flex;align-items:flex-end;justify-content:center">
         <div style="width:${Math.max(14,32)}px;height:${pct}%;background:${color};border-radius:4px 4px 0 0;min-height:4px;transition:height .5s;${isObj||isAct?'box-shadow:0 0 10px '+color+';':''}" data-tip="#${p}: ${Math.round(ctr*100)}% CTR"></div>
       </div>
-      <div style="font-size:10px;color:${isObj?'#6ee7b7':isAct?'#f87171':'var(--text3)'};margin-top:5px;font-weight:${isObj||isAct?700:400}">#${p}</div>
+      <div style="font-size:10px;color:${isObj?'#6ee7b7':isAct?'#f87171':'var(--text-3)'};margin-top:5px;font-weight:${isObj||isAct?700:400}">#${p}</div>
     </div>`;
   }).join('');
 }
@@ -11782,7 +11918,7 @@ function abrirFormularioResenas() {
 
 function exportarPDF() { window.print(); }
 function setPeriodo(p, btn) {
-  document.querySelectorAll('[onclick^="setPeriodo"]').forEach(b => { b.style.background='transparent'; b.style.color='var(--text3)'; });
+  document.querySelectorAll('[onclick^="setPeriodo"]').forEach(b => { b.style.background='transparent'; b.style.color='var(--text-3)'; });
   btn.style.background='var(--surface)'; btn.style.color='var(--text)';
 }
 
@@ -11797,6 +11933,191 @@ document.addEventListener('DOMContentLoaded', () => {
 
 function closeModal() { document.querySelectorAll('div[data-modal]').forEach(function(m){m.remove()}); }
 
+// ═══════════════════════════════════════
+// MCP — Model Context Protocol servers
+// ═══════════════════════════════════════
+function getMcpServers() {
+  try { return JSON.parse(localStorage.getItem('gpp_mcp_servers') || '[]'); }
+  catch(e) { return []; }
+}
+function saveMcpServers(list) {
+  localStorage.setItem('gpp_mcp_servers', JSON.stringify(list));
+  renderMcpServers();
+}
+
+function initMcpModule() {
+  if (!getMcpServers().length) {
+    // Servidor de ejemplo para que el usuario vea el formato al entrar por primera vez
+    saveMcpServers([
+      { name:'aws-docs', command:'uvx', args:'awslabs.aws-documentation-mcp-server@latest', env:'FASTMCP_LOG_LEVEL=ERROR', disabled:false }
+    ]);
+  } else {
+    renderMcpServers();
+  }
+}
+
+function renderMcpServers() {
+  const list = getMcpServers();
+  const el = document.getElementById('mcp-server-list');
+  const badge = document.getElementById('mcp-count-badge');
+  if (badge) badge.textContent = list.length + (list.length===1 ? ' servidor' : ' servidores');
+  if (!el) return;
+
+  if (!list.length) {
+    el.innerHTML = '<div style="text-align:center;padding:24px 12px;color:var(--text-3)"><div style="font-size:32px;margin-bottom:8px">🖥️</div><div style="font-size:12px">Aún no has agregado servidores MCP</div></div>';
+  } else {
+    el.innerHTML = list.map((s, i) => `
+      <div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--surface-2);border-radius:10px;border:1px solid var(--border)">
+        <div style="width:8px;height:8px;border-radius:50%;background:${s.disabled ? 'var(--text-4)' : 'var(--brand)'};flex-shrink:0"></div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:12.5px;font-weight:700;color:var(--text)">${escMcp(s.name)}</div>
+          <div style="font-size:11px;color:var(--text-3);font-family:monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escMcp(s.command)} ${escMcp(s.args||'')}</div>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="toggleMcpServer(${i})">${s.disabled ? 'Activar' : 'Desactivar'}</button>
+        <button class="btn btn-ghost btn-sm" onclick="openMcpModal(${i})">✏️</button>
+        <button class="btn btn-ghost btn-sm" onclick="deleteMcpServer(${i})">🗑</button>
+      </div>
+    `).join('');
+  }
+  updateMcpJsonPreview();
+}
+
+function escMcp(s) { return String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function toggleMcpServer(i) {
+  const list = getMcpServers();
+  if (!list[i]) return;
+  list[i].disabled = !list[i].disabled;
+  saveMcpServers(list);
+  showToast(list[i].disabled ? '⏸ Servidor desactivado' : '▶ Servidor activado');
+}
+
+function deleteMcpServer(i) {
+  const list = getMcpServers();
+  if (!list[i]) return;
+  if (!confirm('¿Eliminar el servidor "' + list[i].name + '"?')) return;
+  list.splice(i, 1);
+  saveMcpServers(list);
+  showToast('🗑 Servidor eliminado');
+}
+
+function openMcpModal(editIndex) {
+  const list = getMcpServers();
+  const editing = typeof editIndex === 'number' && list[editIndex];
+  const s = editing || { name:'', command:'', args:'', env:'', disabled:false };
+
+  const modal = document.createElement('div');
+  modal.setAttribute('data-modal','1');
+  modal.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px';
+  modal.innerHTML = `
+    <div style="background:#fff;border-radius:16px;padding:24px;width:100%;max-width:480px;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2)">
+      <h3 style="font-size:15px;font-weight:700;margin-bottom:4px;color:#0f172a">${editing ? '✏️ Editar servidor MCP' : '+ Agregar servidor MCP'}</h3>
+      <p style="font-size:12px;color:#64748b;margin-bottom:16px">Define el comando que ejecuta el servidor (formato estándar mcp.json)</p>
+
+      <div style="margin-bottom:12px">
+        <label style="display:block;font-size:10.5px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.4px;margin-bottom:5px">Nombre del servidor *</label>
+        <input type="text" id="mcp_f_name" value="${escMcp(s.name)}" placeholder="aws-docs" style="width:100%;padding:9px 12px;border:1px solid #e2e8f0;border-radius:8px;font-size:12.5px;font-family:inherit">
+      </div>
+      <div style="margin-bottom:12px">
+        <label style="display:block;font-size:10.5px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.4px;margin-bottom:5px">Comando *</label>
+        <input type="text" id="mcp_f_command" value="${escMcp(s.command)}" placeholder="uvx" style="width:100%;padding:9px 12px;border:1px solid #e2e8f0;border-radius:8px;font-size:12.5px;font-family:inherit">
+      </div>
+      <div style="margin-bottom:12px">
+        <label style="display:block;font-size:10.5px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.4px;margin-bottom:5px">Argumentos (separados por espacio)</label>
+        <input type="text" id="mcp_f_args" value="${escMcp(s.args)}" placeholder="awslabs.aws-documentation-mcp-server@latest" style="width:100%;padding:9px 12px;border:1px solid #e2e8f0;border-radius:8px;font-size:12.5px;font-family:inherit">
+      </div>
+      <div style="margin-bottom:16px">
+        <label style="display:block;font-size:10.5px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.4px;margin-bottom:5px">Variables de entorno (KEY=valor, una por línea)</label>
+        <textarea id="mcp_f_env" rows="2" placeholder="FASTMCP_LOG_LEVEL=ERROR" style="width:100%;padding:9px 12px;border:1px solid #e2e8f0;border-radius:8px;font-size:12px;font-family:monospace;resize:vertical">${escMcp(s.env)}</textarea>
+      </div>
+
+      <div style="display:flex;gap:8px">
+        <button id="mcp_save_btn" style="flex:1;padding:10px;background:#00856c;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer">💾 Guardar</button>
+        <button onclick="closeModal()" style="padding:10px 16px;background:#f1f5f9;border:none;border-radius:8px;font-size:13px;cursor:pointer">Cancelar</button>
+      </div>
+    </div>`;
+  document.body.appendChild(modal);
+  modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+
+  document.getElementById('mcp_save_btn').onclick = function() {
+    const name = document.getElementById('mcp_f_name').value.trim();
+    const command = document.getElementById('mcp_f_command').value.trim();
+    const args = document.getElementById('mcp_f_args').value.trim();
+    const env = document.getElementById('mcp_f_env').value.trim();
+    if (!name || !command) { showToast('⚠ Nombre y comando son obligatorios'); return; }
+
+    const list2 = getMcpServers();
+    const entry = { name, command, args, env, disabled: s.disabled||false };
+    if (editing) list2[editIndex] = entry; else list2.push(entry);
+    saveMcpServers(list2);
+    closeModal();
+    showToast(editing ? '✓ Servidor actualizado' : '✓ Servidor agregado');
+  };
+}
+
+function mcpListToConfigObject() {
+  const list = getMcpServers();
+  const mcpServers = {};
+  list.forEach(s => {
+    const envObj = {};
+    (s.env||'').split('\n').map(l=>l.trim()).filter(Boolean).forEach(line => {
+      const idx = line.indexOf('=');
+      if (idx > -1) envObj[line.slice(0,idx).trim()] = line.slice(idx+1).trim();
+    });
+    mcpServers[s.name] = {
+      command: s.command,
+      args: (s.args||'').split(/\s+/).filter(Boolean),
+      env: envObj,
+      disabled: !!s.disabled
+    };
+  });
+  return { mcpServers };
+}
+
+function updateMcpJsonPreview() {
+  const el = document.getElementById('mcp-json-preview');
+  if (el) el.value = JSON.stringify(mcpListToConfigObject(), null, 2);
+}
+
+function copiarMcpConfig() {
+  navigator.clipboard.writeText(JSON.stringify(mcpListToConfigObject(), null, 2))
+    .then(() => showToast('✓ mcp.json copiado al portapapeles'));
+}
+
+function descargarMcpConfig() {
+  const blob = new Blob([JSON.stringify(mcpListToConfigObject(), null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'mcp.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast('⬇ mcp.json descargado');
+}
+
+function importarMcpConfig(evt) {
+  const file = evt.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const json = JSON.parse(e.target.result);
+      const servers = json.mcpServers || {};
+      const list = Object.keys(servers).map(name => {
+        const s = servers[name];
+        const envLines = Object.entries(s.env||{}).map(([k,v]) => `${k}=${v}`).join('\n');
+        return { name, command: s.command||'', args: (s.args||[]).join(' '), env: envLines, disabled: !!s.disabled };
+      });
+      if (!list.length) { showToast('⚠ El archivo no contiene servidores MCP'); return; }
+      saveMcpServers(list);
+      showToast('✓ ' + list.length + ' servidor(es) importado(s)');
+    } catch(err) {
+      showToast('❌ Archivo inválido. Usa un mcp.json válido.');
+    }
+  };
+  reader.readAsText(file);
+  evt.target.value = '';
+}
+
 
 // Event delegation for dynamically created buttons
 document.addEventListener('click', function(e) {
@@ -11810,17 +12131,6 @@ document.addEventListener('click', function(e) {
 
 <!-- SHELL NAVIGATION -->
 <script>
-var NAV_META = {
-  app:['App Principal','Prospección · Auditoría GMB · SEO · GEO · IA · Reputación'],
-  seguimiento:['Seguimiento Mensual','Evolución de métricas del cliente mes a mes'],
-  competencia:['Competencia Local','Top 5 competidores · Análisis de brechas'],
-  roi:['Calculadora ROI','Retorno real del servicio en pesos colombianos'],
-  reputacion:['Gestión de Reputación','Simulación · Respuestas con IA · Plan de acción'],
-  resenas:['Sistema de Reseñas','Formulario inteligente · Redirige positivas a Google'],
-  qr:['Generador de QR','QR para informes, auditorías y formularios'],
-  mensajes:['Mensajes Pro','Templates de prospección y seguimiento'],
-};
-
 window.goTo = function(id) {
   document.querySelectorAll('.sv').forEach(function(s){s.classList.remove('active');});
   document.querySelectorAll('.nav-item').forEach(function(n){n.classList.remove('active');});
@@ -11828,15 +12138,14 @@ window.goTo = function(id) {
   if (el) el.classList.add('active');
   var nav = document.getElementById('nav-'+id);
   if (nav) nav.classList.add('active');
-  var meta = NAV_META[id]||NAV_META.app;
-  document.getElementById('tb-title').textContent = meta[0];
-  document.getElementById('tb-sub').textContent   = meta[1];
   var sub = document.getElementById('app-subnav');
   if (sub) sub.classList.toggle('open', id==='app');
   if (id==='seguimiento' && typeof renderSeguimiento==='function') setTimeout(renderSeguimiento,50);
   if (id==='competencia' && typeof renderCompetencia==='function') setTimeout(renderCompetencia,50);
   if (id==='roi' && typeof actualizarROI==='function') setTimeout(actualizarROI,50);
   if (id==='mensajes') syncGMB();
+  if (id==='agencia' && typeof cargarAgencia==='function') { cargarAgencia(); typeof agencyLivePreview==='function' && agencyLivePreview(); }
+  if (id==='mcp' && typeof initMcpModule==='function') initMcpModule();
 };
 
 window.onSegCliente = function() {
