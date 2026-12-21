@@ -4384,6 +4384,7 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap">
             <button class="btn btn-ghost btn-sm" onclick="syncLandingKit()">↺ Sync prospecto</button>
+            <button class="btn btn-ghost btn-sm" onclick="copiarHTMLUniversalLanding()">💻 Copiar HTML universal</button>
             <button class="btn btn-primary btn-sm" onclick="copiarKitLandingPrompt()">📋 Copiar Kit / Prompt</button>
           </div>
         </div>
@@ -13314,6 +13315,51 @@ function switchTabGEO() { masterSwitchTab('geo'); }
     ].join('\n');
     await navigator.clipboard.writeText(prompt);
     if (typeof showToast === 'function') showToast('🚀 Kit / Prompt Landing copiado');
+  };
+
+  window.copiarHTMLUniversalLanding = async function() {
+    window.updateLandingKit();
+    const escH = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const nombre = (document.getElementById('mp-nombre')?.value || document.getElementById('nombre')?.value || 'Tu Negocio').trim();
+    const useFade = !!document.getElementById('lk-fx-fade')?.checked;
+    const useHover = !!document.getElementById('lk-fx-hover')?.checked;
+    const useFaqFx = !!document.getElementById('lk-fx-faq')?.checked;
+    const useWaPulse = !!document.getElementById('lk-fx-wa')?.checked;
+    const waUrl = document.getElementById('lk-wa-url')?.value || '';
+    const rawFaqs = (document.getElementById('lk-faqs')?.value || '').trim().split(/\n\s*\n/).filter(Boolean);
+    const faqHtml = rawFaqs.map((block) => {
+      const lines = block.split('\n').map((l) => l.trim()).filter(Boolean);
+      const q = lines[0] || '';
+      const a = lines.slice(1).join(' ') || '';
+      if (!q) return '';
+      return `<details class="lr-faq-item"><summary>${escH(q)}</summary><p>${escH(a)}</p></details>`;
+    }).filter(Boolean).join('\n  ');
+    const prods = (document.getElementById('lk-productos')?.value || '').split('\n').map((l) => l.trim()).filter(Boolean);
+    const prodHtml = prods.length
+      ? `<section class="lr-block${useFade ? ' lr-fade' : ''}">\n  <h2>Productos y Servicios</h2>\n  <ul class="lr-grid">\n    ${prods.map((p) => `<li class="lr-card">${escH(p)}</li>`).join('\n    ')}\n  </ul>\n</section>`
+      : '';
+    const snippet = `<!-- KIT UNIVERSAL PARA CUALQUIER WEB (HTML / WordPress / Elementor / GEO / Landing) -->
+<style>
+  .lr-block{max-width:960px;margin:32px auto;padding:0 16px;font-family:system-ui,Arial,sans-serif;color:#0f172a}
+  .lr-grid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .lr-card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:14px;${useHover ? 'transition:transform .2s ease,box-shadow .2s ease;' : ''}}
+  ${useHover ? '.lr-card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(15,23,42,.08)}' : ''}
+  .lr-faq-item{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:12px 14px;margin-bottom:8px;${useFaqFx ? 'transition:border-color .2s ease,box-shadow .2s ease;' : ''}}
+  .lr-faq-item summary{cursor:pointer;font-weight:700;list-style:none}
+  .lr-faq-item p{margin:8px 0 0;color:#334155;line-height:1.5}
+  ${useFade ? '.lr-fade{opacity:0;transform:translateY(16px);transition:opacity .45s ease,transform .45s ease}.lr-fade.lr-in{opacity:1;transform:none}' : ''}
+  .lr-wa-float{position:fixed;right:20px;bottom:20px;background:#16a34a;color:#fff;text-decoration:none;font-weight:700;padding:13px 18px;border-radius:999px;box-shadow:0 8px 24px rgba(22,163,74,.35);z-index:9999;${useHover ? 'transition:transform .2s ease;' : ''}${useWaPulse ? 'animation:lrPulse 2.2s infinite;' : ''}}
+  .lr-wa-float:hover{transform:scale(1.05)}
+  ${useWaPulse ? '@keyframes lrPulse{0%,100%{box-shadow:0 0 0 0 rgba(22,163,74,.45)}70%{box-shadow:0 0 0 14px rgba(22,163,74,0)}}' : ''}
+  @media(prefers-reduced-motion:reduce){.lr-fade,.lr-card,.lr-wa-float{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}}
+</style>
+${prodHtml}
+${faqHtml ? `<section class="lr-block${useFade ? ' lr-fade' : ''}">\n  <h2>Preguntas Frecuentes</h2>\n  ${faqHtml}\n</section>` : ''}
+${window.__lkIframe ? `<section class="lr-block${useFade ? ' lr-fade' : ''}">\n  <h2>Ubicación de ${escH(nombre)}</h2>\n  ${window.__lkIframe}\n</section>` : ''}
+${waUrl ? `<a class="lr-wa-float" href="${escH(waUrl)}" target="_blank" rel="noopener">WhatsApp</a>` : ''}
+${useFade ? `<script>(function(){var els=document.querySelectorAll('.lr-fade');if(!('IntersectionObserver'in window)){els.forEach(function(e){e.classList.add('lr-in')});return;}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('lr-in');io.unobserve(e.target);}})},{threshold:.12});els.forEach(function(e){io.observe(e)});})();</script>` : ''}`;
+    await navigator.clipboard.writeText(snippet);
+    if (typeof showToast === 'function') showToast('💻 Código HTML universal copiado');
   };
 
   window.__updateProdStatus = function(hasItems, list) {
