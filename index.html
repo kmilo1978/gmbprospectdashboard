@@ -1429,7 +1429,11 @@ body{
 
 /* KPI numbers - keep readable but muted palette */
 .kpi-n.g,.kpi-n.b,.kpi-n.a,.kpi-n.r{color:var(--text)!important}
-.g,.b,.a,.r{color:var(--text)!important}
+.g:not(.si2-v),.b:not(.si2-v),.a:not(.si2-v),.r:not(.si2-v){color:var(--text)!important}
+#sec-app .sum .si2-v.g,.sum .si2-v.g{color:#34d399!important}
+#sec-app .sum .si2-v.a,.sum .si2-v.a{color:#fbbf24!important}
+#sec-app .sum .si2-v.r,.sum .si2-v.r{color:#f87171!important}
+#sec-app .sum .si2-v,.sum .si2-v{color:#f8fafc!important}
 
 /* Score displays */
 .score-n{color:var(--text)!important;font-weight:800!important}
