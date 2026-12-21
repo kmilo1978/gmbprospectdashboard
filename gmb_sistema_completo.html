@@ -7031,9 +7031,15 @@ function procesarJSONExtension(raw) {
     }
   }
 
+  // Detectar si es un JSON independiente de Página Web (SEO/GEO)
+  if (gmb.type === 'pagina_web_seo' || gmb.fuente === 'pagina_web') {
+    aplicarJSONWeb(gmb);
+    return;
+  }
+
   // Validar que tiene la estructura esperada de GMB Prospector (incluye formato GEO / landing)
   if (!gmb.business_identity && !gmb.business && !gmb.nombre && !gmb.name) {
-    mostrarEstadoImport('error', '❌ El JSON no parece ser de GMB Prospector. Verifica que copiaste "Copiar JSON completo", "Copiar GMB" o "Copiar JSON GEO".');
+    mostrarEstadoImport('error', '❌ El JSON no parece ser de GMB Prospector. Verifica que copiaste "JSON Ficha", "JSON Web" o "JSON GEO".');
     return;
   }
 
@@ -7083,6 +7089,44 @@ function procesarJSONExtension(raw) {
 // NORMALIZADOR — convierte cualquier versión
 // del JSON de la extensión a estructura interna
 // ═══════════════════════════════════════
+function aplicarJSONWeb(w) {
+  const escHtml = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const seoUrlEl = document.getElementById('seo_url');
+  if (seoUrlEl && w.url) seoUrlEl.value = w.url;
+
+  const extractedEl = document.getElementById('seo_extracted');
+  if (extractedEl) {
+    extractedEl.style.display = 'block';
+    extractedEl.innerHTML = [
+      `<div style="padding:10px 12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;font-size:12px;line-height:1.6">`,
+      `<div><b>🌐 Web importada:</b> ${escHtml(w.domain || w.url || '—')}</div>`,
+      `<div><b>HTTPS:</b> ${w.https ? 'Sí ✅' : 'No ❌'} · <b>Viewport móvil:</b> ${w.has_viewport ? 'Sí ✅' : 'No ❌'} · <b>WhatsApp:</b> ${w.has_whatsapp ? 'Sí ✅' : 'No ❌'}</div>`,
+      `<div><b>Title (${escHtml(w.title_length || 0)} chars):</b> ${escHtml(w.title || 'Sin title')}</div>`,
+      `<div><b>Meta desc (${escHtml(w.meta_length || 0)} chars):</b> ${escHtml(w.meta_description || 'Sin meta descripción')}</div>`,
+      `<div><b>H1 (${escHtml(w.h1_count || 0)}):</b> ${escHtml(w.h1 || 'Sin H1')} · <b>H2:</b> ${escHtml(w.h2_count || 0)} · <b>Palabras:</b> ${escHtml(w.word_count || 0)}</div>`,
+      `<div><b>Schema JSON-LD:</b> ${w.has_schema ? escHtml((w.schema_types || []).join(', ') || 'Detectado') : 'No ❌'} · <b>Imágenes sin alt:</b> ${escHtml(w.images_without_alt || 0)}/${escHtml(w.images_total || 0)}</div>`,
+      `</div>`
+    ].join('');
+  }
+
+  if (typeof seoVals !== 'undefined') {
+    const titleOk = w.title_length >= 25 && w.title_length <= 65;
+    seoVals['s_title'] = { pts: titleOk ? 5 : (w.title ? 3 : 0), level: titleOk ? 'ok' : (w.title ? 'mid' : 'bad'), _auto: true };
+    const metaOk = w.meta_length >= 80 && w.meta_length <= 165;
+    seoVals['s_meta'] = { pts: metaOk ? 5 : (w.meta_description ? 3 : 0), level: metaOk ? 'ok' : (w.meta_description ? 'mid' : 'bad'), _auto: true };
+    seoVals['s_h1'] = { pts: w.h1_count === 1 ? 5 : (w.h1 ? 3 : 0), level: w.h1_count === 1 ? 'ok' : (w.h1 ? 'mid' : 'bad'), _auto: true };
+    seoVals['s_https'] = { pts: w.https ? 5 : 0, level: w.https ? 'ok' : 'bad', _auto: true };
+    seoVals['s_schema'] = { pts: w.has_schema ? 5 : 0, level: w.has_schema ? 'ok' : 'bad', _auto: true };
+    seoVals['p_whatsapp'] = { pts: w.has_whatsapp ? 5 : 0, level: w.has_whatsapp ? 'ok' : 'bad', _auto: true };
+  }
+
+  if (typeof calcSEO === 'function') {
+    setTimeout(() => calcSEO(), 150);
+  }
+  mostrarEstadoImport('ok', `✅ Datos de la página web <strong>${escHtml(w.domain || w.url || '')}</strong> aplicados en <strong>SEO On-Page</strong> (sin borrar tu ficha GMB).`);
+  if (typeof switchTab === 'function') switchTab('seo');
+}
+
 function normalizarJSON(g) {
   // Soporte para estructura GMB Prospector PRO 2.1
   const bi  = g.business_identity || {};
