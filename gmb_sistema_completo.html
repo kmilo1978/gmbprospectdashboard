@@ -4374,6 +4374,71 @@ document.addEventListener('DOMContentLoaded', () => {
         <div id="ag-detect-badge" style="font-size:11.5px;color:#0f766e;background:#ecfdf5;border:1px solid #99f6e4;border-radius:8px;padding:7px 12px;margin-bottom:10px;display:none"></div>
         <textarea id="ag-output" style="width:100%;min-height:240px;background:#0f172a;color:#e2e8f0;border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:14px;font-size:12px;line-height:1.6;font-family:ui-monospace,Consolas,monospace;resize:vertical;outline:none" placeholder="Pulsa '✨ Generar' para crear el mensaje, flujo o JSON para Lety.ai..."></textarea>
       </div>
+
+      <!-- KIT PARA LANDING WEB (MAPA EMBED + WA PERSONALIZADO + TRANSICIONES + FAQS + PRODUCTOS/SERVICIOS) -->
+      <div class="card" style="margin-top:18px;width:100%">
+        <div class="card-header" style="flex-wrap:wrap;gap:10px">
+          <div>
+            <div class="card-title" style="font-size:14px">🚀 Kit para Landing Web (Mapa · WhatsApp · Transiciones · FAQs · Productos/Servicios)</div>
+            <p style="font-size:12px;color:var(--text-3);margin-top:3px">Arma el bloque completo para pegar en tu página web, Bolt o Claude.</p>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button class="btn btn-ghost btn-sm" onclick="syncLandingKit()">↺ Sync prospecto</button>
+            <button class="btn btn-primary btn-sm" onclick="copiarKitLandingPrompt()">📋 Copiar Kit / Prompt</button>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px">
+          <div>
+            <div class="field" style="margin-bottom:10px">
+              <label class="label">📍 Dirección o coordenadas para Mapa Embed</label>
+              <input class="input" id="lk-map-query" placeholder="Ej: Cl. 65 Sur #42b-65, Sabaneta o 6.1519,-75.6166" oninput="updateLandingKit()">
+            </div>
+            <div style="display:flex;gap:6px;margin-bottom:8px">
+              <button class="btn btn-ghost btn-sm" onclick="copiarIframeMapa()">📋 Copiar &lt;iframe&gt;</button>
+            </div>
+            <div id="lk-map-preview" style="border:1px solid var(--border);border-radius:10px;overflow:hidden;min-height:170px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--text-3)">
+              Ingresa una dirección o pulsa "Sync prospecto" para previsualizar el mapa
+            </div>
+          </div>
+
+          <div>
+            <div class="field" style="margin-bottom:10px">
+              <label class="label">💬 Mensaje personalizado de WhatsApp</label>
+              <textarea class="input" id="lk-wa-msg" rows="3" placeholder="Hola, vi su página web y quiero información..." oninput="updateLandingKit()"></textarea>
+            </div>
+            <div class="field" style="margin-bottom:8px">
+              <label class="label">Enlace generado</label>
+              <input class="input" id="lk-wa-url" readonly placeholder="https://wa.me/...">
+            </div>
+            <div style="display:flex;gap:6px;margin-bottom:12px">
+              <button class="btn btn-ghost btn-sm" onclick="copiarEnlaceWA()">📋 Copiar link WA</button>
+              <button class="btn btn-primary btn-sm" onclick="probarEnlaceWA()">💬 Probar WA</button>
+            </div>
+
+            <div class="field" style="margin:0">
+              <label class="label">✨ Transiciones y efectos</label>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:12px;color:var(--text-2)">
+                <label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="lk-fx-fade" checked onchange="updateLandingKit()"> Fade-up al scroll</label>
+                <label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="lk-fx-hover" checked onchange="updateLandingKit()"> Hover en tarjetas</label>
+                <label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="lk-fx-faq" checked onchange="updateLandingKit()"> Acordeón FAQs</label>
+                <label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="lk-fx-wa" checked onchange="updateLandingKit()"> Pulso WhatsApp</label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:14px">
+          <div class="field" style="margin:0">
+            <label class="label">❓ Preguntas y Respuestas (FAQs locales)</label>
+            <textarea class="input" id="lk-faqs" rows="5" placeholder="¿Dónde están ubicados?&#10;Estamos en..."></textarea>
+          </div>
+          <div class="field" style="margin:0">
+            <label class="label">🛍 Productos y Servicios <span id="lk-prod-status" style="font-weight:700;color:#d97706"></span></label>
+            <textarea class="input" id="lk-productos" rows="5" placeholder="Lista los productos o servicios principales (uno por línea)..."></textarea>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -7216,6 +7281,10 @@ function aplicarJSONWeb(w) {
   if (typeof calcSEO === 'function') {
     setTimeout(() => calcSEO(), 150);
   }
+  if (typeof window.__updateProdStatus === 'function') {
+    window.__updateProdStatus(!!w.has_products_services, w.items_detected || []);
+  }
+  if (typeof window.syncLandingKit === 'function') window.syncLandingKit();
   mostrarEstadoImport('ok', `✅ Datos de la página web <strong>${escHtml(w.domain || w.url || '')}</strong> aplicados en <strong>SEO On-Page</strong> (sin borrar tu ficha GMB).`);
   if (typeof switchTab === 'function') switchTab('seo');
 }
@@ -13153,6 +13222,110 @@ function switchTabGEO() { masterSwitchTab('geo'); }
     a.download = `agente_lety_${(p.business.nombre || 'negocio').toLowerCase().replace(/[^a-z0-9]+/g, '_')}.json`;
     a.click();
     URL.revokeObjectURL(a.href);
+  };
+
+  // ── KIT LANDING WEB (MAPA EMBED + WA + TRANSICIONES + FAQS + PRODUCTOS/SERVICIOS) ──
+  window.syncLandingKit = function() {
+    const val = (id) => (document.getElementById(id)?.value || '').trim();
+    const nombre = val('mp-nombre') || val('nombre') || 'Tu Negocio';
+    const ciudad = val('mp-ciudad') || val('ciudad') || '';
+    const cat = val('mp-cat') || val('categoria') || 'negocio local';
+    const dir = val('direccion') || '';
+    const query = [dir, ciudad].filter(Boolean).join(', ') || [nombre, ciudad].filter(Boolean).join(' ');
+    const mapEl = document.getElementById('lk-map-query');
+    if (mapEl && query) mapEl.value = query;
+    const waEl = document.getElementById('lk-wa-msg');
+    if (waEl && !waEl.value.trim()) {
+      waEl.value = `Hola ${nombre}, vi su página web y quiero información sobre ${cat}${ciudad ? ' en ' + ciudad : ''}.`;
+    }
+    const faqEl = document.getElementById('lk-faqs');
+    if (faqEl && !faqEl.value.trim()) {
+      faqEl.value = [
+        `¿Dónde queda ${nombre}?`,
+        dir ? `Estamos ubicados en ${dir}${ciudad ? ', ' + ciudad : ''}.` : `Estamos ubicados en ${ciudad || 'la zona'}.`,
+        '',
+        `¿Cómo puedo contactar o pedir ${cat}?`,
+        'Puedes escribirnos directo por WhatsApp o llamarnos desde los botones de esta página.',
+        '',
+        `¿Por qué elegir ${nombre}?`,
+        'Atención cercana, respaldo en Google Maps y respuesta rápida para clientes locales.'
+      ].join('\n');
+    }
+    window.updateLandingKit();
+  };
+
+  window.updateLandingKit = function() {
+    const q = (document.getElementById('lk-map-query')?.value || '').trim();
+    const prev = document.getElementById('lk-map-preview');
+    const embedUrl = q ? `https://www.google.com/maps?q=${encodeURIComponent(q)}&output=embed` : '';
+    window.__lkIframe = embedUrl ? `<iframe src="${embedUrl}" width="100%" height="360" style="border:0;border-radius:12px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa ubicación"></iframe>` : '';
+    if (prev && embedUrl) {
+      prev.innerHTML = `<iframe src="${embedUrl}" width="100%" height="180" style="border:0;display:block" loading="lazy"></iframe>`;
+    }
+
+    const telRaw = (document.getElementById('mp-tel')?.value || document.getElementById('telefono')?.value || '').replace(/[^\d]/g, '');
+    const waPhone = telRaw ? (telRaw.length === 10 && telRaw.startsWith('3') ? '57' + telRaw : telRaw) : '';
+    const msg = (document.getElementById('lk-wa-msg')?.value || '').trim();
+    const waUrl = waPhone ? `https://wa.me/${waPhone}${msg ? '?text=' + encodeURIComponent(msg) : ''}` : '';
+    const waOut = document.getElementById('lk-wa-url');
+    if (waOut) waOut.value = waUrl;
+  };
+
+  window.copiarIframeMapa = async function() {
+    window.updateLandingKit();
+    if (!window.__lkIframe) return alert('Ingresa una dirección o pulsa Sync prospecto primero.');
+    await navigator.clipboard.writeText(window.__lkIframe);
+    if (typeof showToast === 'function') showToast('📍 <iframe> del mapa copiado');
+  };
+
+  window.copiarEnlaceWA = async function() {
+    window.updateLandingKit();
+    const u = document.getElementById('lk-wa-url')?.value || '';
+    if (!u) return alert('Configura un teléfono/WhatsApp primero.');
+    await navigator.clipboard.writeText(u);
+    if (typeof showToast === 'function') showToast('💬 Enlace WhatsApp copiado');
+  };
+
+  window.probarEnlaceWA = function() {
+    window.updateLandingKit();
+    const u = document.getElementById('lk-wa-url')?.value || '';
+    if (!u) return alert('Configura un teléfono/WhatsApp primero.');
+    window.open(u, '_blank');
+  };
+
+  window.copiarKitLandingPrompt = async function() {
+    window.updateLandingKit();
+    const nombre = (document.getElementById('mp-nombre')?.value || document.getElementById('nombre')?.value || 'Negocio Local').trim();
+    const fx = [];
+    if (document.getElementById('lk-fx-fade')?.checked) fx.push('fade-up suave al hacer scroll');
+    if (document.getElementById('lk-fx-hover')?.checked) fx.push('hover elegante en tarjetas y botones');
+    if (document.getElementById('lk-fx-faq')?.checked) fx.push('acordeón animado en Preguntas y Respuestas (FAQs)');
+    if (document.getElementById('lk-fx-wa')?.checked) fx.push('pulso sutil en botón flotante de WhatsApp');
+    const waUrl = document.getElementById('lk-wa-url')?.value || '';
+    const faqs = document.getElementById('lk-faqs')?.value?.trim() || '';
+    const prods = document.getElementById('lk-productos')?.value?.trim() || '';
+    const prompt = [
+      `INTÉGRALO EN LA LANDING PAGE DE ${nombre}:`,
+      `\n1. MAPA EMBED:\n${window.__lkIframe || '(Sin dirección configurada)'}`,
+      `\n2. WHATSAPP PERSONALIZADO:\n${waUrl || '(Sin teléfono configurado)'}`,
+      `\n3. TRANSICIONES Y EFECTOS (respetar prefers-reduced-motion):\n- ${fx.join('\n- ') || 'Ninguno'}`,
+      `\n4. PREGUNTAS Y RESPUESTAS (FAQs):\n${faqs || '(Completar FAQs)'}`,
+      `\n5. PRODUCTOS Y SERVICIOS:\n${prods || '(Revisar y agregar los productos/servicios del negocio)'}`
+    ].join('\n');
+    await navigator.clipboard.writeText(prompt);
+    if (typeof showToast === 'function') showToast('🚀 Kit / Prompt Landing copiado');
+  };
+
+  window.__updateProdStatus = function(hasItems, list) {
+    const badge = document.getElementById('lk-prod-status');
+    const area = document.getElementById('lk-productos');
+    if (badge) {
+      badge.textContent = hasItems ? '✅ Detectados' : '⚠️ No detectados (agrégalos)';
+      badge.style.color = hasItems ? '#059669' : '#d97706';
+    }
+    if (area && Array.isArray(list) && list.length && !area.value.trim()) {
+      area.value = list.join('\n');
+    }
   };
 })();
 </script>
