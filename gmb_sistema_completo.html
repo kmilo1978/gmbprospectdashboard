@@ -7031,9 +7031,9 @@ function procesarJSONExtension(raw) {
     }
   }
 
-  // Validar que tiene la estructura esperada de GMB Prospector
-  if (!gmb.business_identity && !gmb.nombre && !gmb.name) {
-    mostrarEstadoImport('error', '❌ El JSON no parece ser de GMB Prospector. Verifica que copiaste "Copiar JSON completo".');
+  // Validar que tiene la estructura esperada de GMB Prospector (incluye formato GEO / landing)
+  if (!gmb.business_identity && !gmb.business && !gmb.nombre && !gmb.name) {
+    mostrarEstadoImport('error', '❌ El JSON no parece ser de GMB Prospector. Verifica que copiaste "Copiar JSON completo", "Copiar GMB" o "Copiar JSON GEO".');
     return;
   }
 
@@ -7086,6 +7086,9 @@ function procesarJSONExtension(raw) {
 function normalizarJSON(g) {
   // Soporte para estructura GMB Prospector PRO 2.1
   const bi  = g.business_identity || {};
+  const bz  = g.business          || {};
+  const sp  = g.social_proof      || {};
+  const ld  = g.lead              || {};
   const ct  = g.contact           || {};
   const tr  = g.trust             || {};
   const oc  = g.offer_context     || {};
@@ -7095,35 +7098,35 @@ function normalizarJSON(g) {
   const lsl = ls.location         || {};
   const lsc = ls.services         || [];
 
-  // También soporta JSON plano (versiones anteriores de la extensión)
+  // También soporta JSON plano y formato geo_landing_final (extensión GEO Ultimate)
   return {
     // IDENTIDAD
-    nombre:      bi.name        || g.nombre || g.name || '',
-    categoria:   bi.primary_category || g.categoria || g.category || '',
-    descripcion: limpiarDescripcion(bi.description || g.descripcion || g.description || ''),
-    verificado:  bi.verified    || false,
+    nombre:      bi.name             || bz.nombre             || g.nombre || g.name || '',
+    categoria:   bi.primary_category || bz.categoria_principal|| g.categoria_principal || g.categoria || g.category || '',
+    descripcion: limpiarDescripcion(bi.description || bz.descripcion || g.descripcion || g.description || ''),
+    verificado:  bi.verified         || false,
 
     // CONTACTO
-    telefono:    ct.phone       || g.telefono || g.phone || '',
-    web:         ct.website_url || g.web || g.website || '',
-    direccion:   ct.address     || g.direccion || g.address || '',
-    barrio:      ct.neighborhood|| g.barrio || g.neighborhood || '',
-    ciudad:      ct.city        || g.ciudad || g.city || '',
-    lat:         ct.coordinates?.lat || g.lat || null,
-    lng:         ct.coordinates?.lng || g.lng || null,
+    telefono:    ct.phone            || bz.telefono           || g.telefono || g.phone || '',
+    web:         ct.website_url      || bz.web                || g.web || g.website || '',
+    direccion:   ct.address          || bz.direccion          || g.direccion || g.address || '',
+    barrio:      ct.neighborhood     || bz.barrio             || g.barrio || g.neighborhood || '',
+    ciudad:      ct.city             || bz.ciudad             || g.ciudad || g.city || '',
+    lat:         ct.coordinates?.lat || bz.coordinates?.lat   || g.lat || null,
+    lng:         ct.coordinates?.lng || bz.coordinates?.lng   || g.lng || null,
 
     // CALIDAD GMB
-    rating:      tr.rating      || g.rating || 0,
-    resenas:     tr.review_count|| g.resenas || g.review_count || 0,
-    keywords_resenas: tr.review_keywords || [],
-    resenas_destacadas: tr.highlighted_reviews || [],
+    rating:      tr.rating           || sp.rating             || g.total_rating || g.rating || 0,
+    resenas:     tr.review_count     || sp.review_count       || g.resenas || g.review_count || 0,
+    keywords_resenas: tr.review_keywords || sp.review_keywords || g.review_keywords || [],
+    resenas_destacadas: tr.highlighted_reviews || sp.top_reviews || g.top_reviews || [],
 
     // SCORES
-    score_comercial:    oc.commercial_score    || g.score || 0,
-    score_optimizacion: oc.optimization_score  || 0,
-    prioridad:          oc.priority            || g.prioridad || '',
-    elegible:           g.eligible !== false,   // true por defecto
-    oportunidades:      oc.opportunities       || [],
+    score_comercial:    oc.commercial_score    || ld.score              || g.score || 0,
+    score_optimizacion: oc.optimization_score  || ld.optimization_score || g.optimization_score || 0,
+    prioridad:          oc.priority            || ld.prioridad          || g.prioridad || '',
+    elegible:           (ld.eligible !== undefined ? ld.eligible : g.eligible !== false),
+    oportunidades:      oc.opportunities       || g.oportunidades_mejora || [],
 
     // LANDING PRE-ARMADA
     headline:    lsh.headline   || '',
@@ -7133,17 +7136,17 @@ function normalizarJSON(g) {
     review_quotes: lss.quotes  || [],
 
     // WEB
-    tipo_web:    clasificarWebLocal(ct.website_url || g.web || ''),
+    tipo_web:    clasificarWebLocal(ct.website_url || bz.web || g.web || ''),
 
     // EXTRA
-    fotos:       g.fotos || 0,
+    fotos:       g.fotos || g.cantidad_fotos || 0,
     gmb_url:     g.gmb_url || '',
     review_url:  g.review_url || '',
     place_id:    g.place_id || '',
     prompt_ia:   g.prompt_ia || g.ai_prompt || '',
     pitch:       g.pitch || g.commercial_pitch || '',
     demo_type:   g.demo_type || '',
-    lead_type:   g.lead_type || '',
+    lead_type:   ld.lead_type || g.lead_type || '',
   };
 }
 
