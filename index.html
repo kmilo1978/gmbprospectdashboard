@@ -13304,14 +13304,18 @@ function switchTabGEO() { masterSwitchTab('geo'); }
     if (document.getElementById('lk-fx-wa')?.checked) fx.push('pulso sutil en botón flotante de WhatsApp');
     const waUrl = document.getElementById('lk-wa-url')?.value || '';
     const faqs = document.getElementById('lk-faqs')?.value?.trim() || '';
-    const prods = document.getElementById('lk-productos')?.value?.trim() || '';
+    const gmbUrl = (document.getElementById('gmb_url')?.value || '').trim();
+    const prods = (document.getElementById('lk-productos')?.value || '').trim();
+    const prodSection = prods
+      ? prods
+      : `No se detectaron productos/servicios automáticamente. Revisa la ficha de Google Maps${gmbUrl ? ' (' + gmbUrl + ')' : ''} y/o la web del negocio para identificar y agregar sus productos y servicios reales (sin inventar precios).`;
     const prompt = [
       `INTÉGRALO EN LA LANDING PAGE DE ${nombre}:`,
       `\n1. MAPA EMBED:\n${window.__lkIframe || '(Sin dirección configurada)'}`,
       `\n2. WHATSAPP PERSONALIZADO:\n${waUrl || '(Sin teléfono configurado)'}`,
       `\n3. TRANSICIONES Y EFECTOS (respetar prefers-reduced-motion):\n- ${fx.join('\n- ') || 'Ninguno'}`,
       `\n4. PREGUNTAS Y RESPUESTAS (FAQs):\n${faqs || '(Completar FAQs)'}`,
-      `\n5. PRODUCTOS Y SERVICIOS:\n${prods || '(Revisar y agregar los productos/servicios del negocio)'}`
+      `\n5. PRODUCTOS Y SERVICIOS:\n${prodSection}`
     ].join('\n');
     await navigator.clipboard.writeText(prompt);
     if (typeof showToast === 'function') showToast('🚀 Kit / Prompt Landing copiado');
