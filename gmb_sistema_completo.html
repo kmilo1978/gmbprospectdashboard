@@ -4644,13 +4644,21 @@ document.addEventListener('DOMContentLoaded', () => {
           <button class="btn btn-ghost btn-sm bulk-chip" data-feat="wa_ok" onclick="setBulkFeature('wa_ok')">💬 WA Positivo</button>
           <button class="btn btn-ghost btn-sm bulk-chip" data-feat="email_ok" onclick="setBulkFeature('email_ok')">📧 Email Positivo</button>
           <button class="btn btn-ghost btn-sm bulk-chip" data-feat="both_ok" onclick="setBulkFeature('both_ok')">⭐ WA + Email</button>
-          <button class="btn btn-ghost btn-sm bulk-chip" data-feat="no_web" onclick="setBulkFeature('no_web')">🔥 Sin Sitio Web</button>
-          <button class="btn btn-ghost btn-sm bulk-chip" data-feat="has_web" onclick="setBulkFeature('has_web')">🌐 Con Sitio Web</button>
-          <button class="btn btn-ghost btn-sm bulk-chip" data-feat="gmb_ok" onclick="setBulkFeature('gmb_ok')">📍 GMB Verificada</button>
+          <button class="btn btn-ghost btn-sm bulk-chip" data-feat="no_web" onclick="setBulkFeature('no_web')">🔥 Sin Web (Landing)</button>
+          <button class="btn btn-ghost btn-sm bulk-chip" data-feat="weak_web" onclick="setBulkFeature('weak_web')">🩹 Web débil (FB/IG/WA/Wix)</button>
+          <button class="btn btn-ghost btn-sm bulk-chip" data-feat="has_web" onclick="setBulkFeature('has_web')">🌐 Con Web propia</button>
+          <button class="btn btn-ghost btn-sm bulk-chip" data-feat="low_rating" onclick="setBulkFeature('low_rating')">⭐ Baja calificación (&lt;4.0)</button>
+          <button class="btn btn-ghost btn-sm bulk-chip" data-feat="low_reviews" onclick="setBulkFeature('low_reviews')">🗣️ Pocas reseñas (&lt;20)</button>
+          <button class="btn btn-ghost btn-sm bulk-chip" data-feat="gmb_unopt" onclick="setBulkFeature('gmb_unopt')">📍 Ficha GMB por optimizar</button>
+          <button class="btn btn-ghost btn-sm bulk-chip" data-feat="gmb_ok" onclick="setBulkFeature('gmb_ok')">✅ GMB Verificada</button>
+          <button class="btn btn-ghost btn-sm bulk-chip" data-feat="low_photos" onclick="setBulkFeature('low_photos')">📸 Pocas fotos (&lt;10)</button>
+          <button class="btn btn-ghost btn-sm bulk-chip" data-feat="lety_ready" onclick="setBulkFeature('lety_ready')">🤖 Agente IA / Lety.ai</button>
+          <button class="btn btn-ghost btn-sm bulk-chip" data-feat="pack_full" onclick="setBulkFeature('pack_full')">💎 Pack Completo (3+)</button>
           <button class="btn btn-ghost btn-sm bulk-chip" data-feat="dup" onclick="setBulkFeature('dup')">⚠️ Duplicados</button>
           <button class="btn btn-ghost btn-sm bulk-chip" data-feat="recycled" onclick="setBulkFeature('recycled')">♻️ Contacto reciclado</button>
         </div>
 
+        <div id="bulk-monetize-summary" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;font-size:11px"></div>
         <div id="bulk-cat-pills" style="display:flex;gap:6px;flex-wrap:wrap"></div>
       </div>
 
@@ -14021,8 +14029,40 @@ ${useFade ? `<script>(function(){var els=document.querySelectorAll('.lr-fade');i
       r._contactRecycled = !!(cn && (contactCount.get(cn) || 0) >= 4);
       r._waOk = /positivo|valido|válido|activo|si|sí|ok/i.test(r.val_wa) || /^https?:\/\/(wa\.me|api\.whatsapp)/i.test(r.wa_link);
       r._emailOk = /positivo|valido|válido|activo|ok/i.test(r.val_email) || (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(r.email) && !/negativo|invalido|inválido|rebote/i.test(r.val_email));
-      r._hasWeb = !!(r.web && !/^no\b|^sin\b|^n\/a$/i.test(r.web.trim()));
+      const webLow = String(r.web || '').toLowerCase().trim();
+      r._hasWeb = !!(webLow && !/^no\b|^sin\b|^n\/a$|^-$/.test(webLow));
+      r._weakWeb = r._hasWeb && /(facebook\.com|instagram\.com|wa\.me|whatsapp\.com|linktr\.ee|wixsite\.com|blogspot\.|wordpress\.com|sites\.google\.com|tiktok\.com)/.test(webLow);
+      r._ownWeb = r._hasWeb && !r._weakWeb;
       r._gmbOk = /verificad|activa|ok|si|sí/i.test(r.estado_gmb);
+      const diagLow = String(r.diagnostico || '').toLowerCase();
+      // Extraer rating, reseñas y fotos si existen como columna o dentro del diagnóstico
+      const parseNum = (v) => { const m = String(v ?? '').replace(',', '.').match(/\d+(?:\.\d+)?/); return m ? parseFloat(m[0]) : null; };
+      let rating = parseNum(r.rating);
+      if (rating === null) { const m = diagLow.match(/rating[^\d]*(\d(?:[.,]\d)?)/); if (m) rating = parseFloat(m[1].replace(',', '.')); }
+      let resenas = parseNum(r.resenas);
+      if (resenas === null) { const m = diagLow.match(/(\d+)\s*rese[ñn]a/); if (m) resenas = parseInt(m[1], 10); }
+      let fotos = parseNum(r.fotos);
+      if (fotos === null) { const m = diagLow.match(/(\d+)\s*foto/); if (m) fotos = parseInt(m[1], 10); }
+      r._rating = rating;
+      r._resenas = resenas;
+      r._fotos = fotos;
+      r._lowRating = (rating !== null && rating > 0 && rating < 4.0) || /baja calificaci|mala reputaci|rating bajo|rese[ñn]as? negativa/.test(diagLow);
+      r._lowReviews = (resenas !== null && resenas < 20) || /pocas rese[ñn]as|sin rese[ñn]as|estrategia de rese[ñn]as/.test(diagLow);
+      r._lowPhotos = (fotos !== null && fotos < 10) || /pocas fotos|sin fotos|a[ñn]adir fotos/.test(diagLow);
+      r._gmbUnopt = !r._gmbOk || /sin verificar|incompleta|sin descripci|sin horario|sin categor|optimizar ficha|schema|localbusiness/.test(diagLow) || r._lowPhotos;
+      r._letyReady = r._waOk || !!(r.telefono && r.telefono.replace(/\D/g, '').length >= 7);
+      // Lista de formas de monetizar esta ficha GMB
+      const opps = [];
+      if (!r._hasWeb) opps.push('Landing + SEO Local');
+      else if (r._weakWeb) opps.push('Migración a Web Propia');
+      if (r._lowRating) opps.push('Gestión de Reputación');
+      if (r._lowReviews) opps.push('Campaña de Reseñas');
+      if (r._gmbUnopt) opps.push('Optimización GMB');
+      if (r._lowPhotos) opps.push('Pack Fotos/Contenido');
+      if (r._letyReady) opps.push('Agente IA (Lety.ai)');
+      if (r._emailOk && r._ownWeb) opps.push('SEO/Email B2B');
+      r._opps = Array.from(new Set(opps));
+      r._packFull = r._opps.length >= 3;
     });
   }
 
@@ -14049,7 +14089,10 @@ ${useFade ? `<script>(function(){var els=document.querySelectorAll('.lr-fade');i
       email1: findCol(h, ['email 1', 'email1']),
       email2: findCol(h, ['email 2', 'email2']),
       email3: findCol(h, ['email 3', 'email3']),
-      wa_msg: findCol(h, ['mensaje whatsapp', 'whatsapp msg', 'pitch'])
+      wa_msg: findCol(h, ['mensaje whatsapp', 'whatsapp msg', 'pitch']),
+      rating: findCol(h, ['rating', 'calificacion', 'estrellas', 'total_rating', 'puntuacion']),
+      resenas: findCol(h, ['resenas', 'opiniones', 'reviews', 'review_count', 'cantidad_resenas']),
+      fotos: findCol(h, ['fotos', 'cantidad_fotos', 'photos'])
     };
     const get = (r, k) => (col[k] >= 0 ? String(r[col[k]] || '').trim() : '');
     const out = [];
@@ -14087,7 +14130,10 @@ ${useFade ? `<script>(function(){var els=document.querySelectorAll('.lr-fade');i
         email1: get(r, 'email1'),
         email2: get(r, 'email2'),
         email3: get(r, 'email3'),
-        wa_msg
+        wa_msg,
+        rating: get(r, 'rating'),
+        resenas: get(r, 'resenas'),
+        fotos: get(r, 'fotos')
       });
     }
     return out;
@@ -14144,6 +14190,23 @@ ${useFade ? `<script>(function(){var els=document.querySelectorAll('.lr-fade');i
     fillSel('bulk-filter-dept', 'Todos los departamentos', depts);
 
     const pills = document.getElementById('bulk-cat-pills');
+    const monBox = document.getElementById('bulk-monetize-summary');
+    if (monBox && total) {
+      const mItems = [
+        ['🔥 Landing (sin web)', bulkRows.filter((r) => !r._hasWeb).length, '#dc2626', 'no_web'],
+        ['🩹 Web débil', bulkRows.filter((r) => r._weakWeb).length, '#ea580c', 'weak_web'],
+        ['⭐ Reputación (<4.0)', bulkRows.filter((r) => r._lowRating).length, '#b45309', 'low_rating'],
+        ['🗣️ Reseñas (<20)', bulkRows.filter((r) => r._lowReviews).length, '#7c3aed', 'low_reviews'],
+        ['📍 Optimizar GMB', bulkRows.filter((r) => r._gmbUnopt).length, '#0369a1', 'gmb_unopt'],
+        ['🤖 Lety.ai', bulkRows.filter((r) => r._letyReady).length, '#059669', 'lety_ready'],
+        ['💎 Pack Completo (3+)', bulkRows.filter((r) => r._packFull).length, '#0f172a', 'pack_full']
+      ];
+      monBox.innerHTML = '<span style="font-weight:800;color:#475569;align-self:center;margin-right:4px">💰 Monetización GMB:</span>' + mItems.map(([lbl, cnt, color, feat]) =>
+        `<button type="button" onclick="setBulkFeature('${feat}')" style="border:1px solid ${color}33;background:${color}10;color:${color};border-radius:999px;padding:3px 9px;font-size:11px;font-weight:700;cursor:pointer">${lbl}: ${cnt}</button>`
+      ).join('');
+    } else if (monBox) {
+      monBox.innerHTML = '';
+    }
     if (pills) {
       pills.innerHTML = Array.from(catMap.entries()).sort((a, b) => b[1] - a[1]).slice(0, 14).map(([cat, cnt]) =>
         `<button type="button" class="btn btn-ghost btn-sm" style="font-size:11px;padding:3px 9px" onclick="document.getElementById('bulk-filter-cat').value=${JSON.stringify(cat)};renderBulkTabla(1)">${escH(cat)} <b>(${cnt})</b></button>`
@@ -14166,7 +14229,14 @@ ${useFade ? `<script>(function(){var els=document.querySelectorAll('.lr-fade');i
       if (bulkFeature === 'email_ok' && !r._emailOk) return false;
       if (bulkFeature === 'both_ok' && !(r._waOk && r._emailOk)) return false;
       if (bulkFeature === 'no_web' && r._hasWeb) return false;
-      if (bulkFeature === 'has_web' && !r._hasWeb) return false;
+      if (bulkFeature === 'weak_web' && !r._weakWeb) return false;
+      if (bulkFeature === 'has_web' && !r._ownWeb) return false;
+      if (bulkFeature === 'low_rating' && !r._lowRating) return false;
+      if (bulkFeature === 'low_reviews' && !r._lowReviews) return false;
+      if (bulkFeature === 'gmb_unopt' && !r._gmbUnopt) return false;
+      if (bulkFeature === 'low_photos' && !r._lowPhotos) return false;
+      if (bulkFeature === 'lety_ready' && !r._letyReady) return false;
+      if (bulkFeature === 'pack_full' && !r._packFull) return false;
       if (bulkFeature === 'gmb_ok' && !r._gmbOk) return false;
       if (bulkFeature === 'recycled' && !r._contactRecycled) return false;
       if (q) {
@@ -14212,9 +14282,10 @@ ${useFade ? `<script>(function(){var els=document.querySelectorAll('.lr-fade');i
               <div style="font-size:11px;color:#475569;margin-top:2px">${escH(r.contacto || 'Sin contacto')}${recBadge}</div>
               ${r.telefono ? `<div style="font-size:11px;color:#64748b">${escH(r.telefono)}</div>` : ''}
             </td>
-            <td style="padding:10px 10px;vertical-align:top;max-width:240px">
-              <div style="font-size:11px">${gmbTag}</div>
-              <div style="font-size:11px;color:#475569;margin-top:3px;line-height:1.35">${escH((r.diagnostico || '').slice(0, 110))}${(r.diagnostico || '').length > 110 ? '…' : ''}</div>
+            <td style="padding:10px 10px;vertical-align:top;max-width:260px">
+              <div style="font-size:11px">${gmbTag}${r._rating !== null ? ` · <b style="color:${r._rating < 4 ? '#dc2626' : '#059669'}">${r._rating}★</b>` : ''}${r._resenas !== null ? ` <span style="color:#64748b">(${r._resenas})</span>` : ''}</div>
+              <div style="display:flex;gap:3px;flex-wrap:wrap;margin-top:4px">${(r._opps || []).slice(0, 4).map((op) => `<span style="background:#f1f5f9;color:#0f172a;padding:1px 6px;border-radius:6px;font-size:10px;font-weight:700">${escH(op)}</span>`).join('')}</div>
+              <div style="font-size:10.5px;color:#475569;margin-top:3px;line-height:1.3">${escH((r.diagnostico || '').slice(0, 95))}${(r.diagnostico || '').length > 95 ? '…' : ''}</div>
             </td>
             <td style="padding:10px 12px;vertical-align:top">
               <div style="display:flex;gap:4px;flex-wrap:wrap">
@@ -14330,7 +14401,7 @@ ${useFade ? `<script>(function(){var els=document.querySelectorAll('.lr-fade');i
       'Jaramillo Mora Constructora\tConstructoras\tBogotá\tBogotá D.C.\tCarrera 7 # 71-21\t310 555 1234\thttps://jaramillomora.com\tcontacto@jaramillomora.com\tCarlos Restrepo\tPOSITIVO\tPOSITIVO\thttps://wa.me/573105551234\thttps://www.google.com/maps/search/Jaramillo+Mora+Bogota\tVerificada\tConstructora\tSin estrategia de reseñas ni Schema LocalBusiness.\tHola Carlos, revisé su ficha en Google Maps en Bogotá...\t¿Pudiste ver el diagnóstico?\tÚltimo mensaje sobre la demo.\tHola Carlos, vi la ficha de Jaramillo Mora en Google Maps y te preparé una demo rápida.',
       'Jaramillo Mora Constructora\tConstructoras\tMedellín\tAntioquia\tCalle 10 # 43E-15\t310 555 1234\thttps://jaramillomora.com\tcontacto@jaramillomora.com\tCarlos Restrepo\tPOSITIVO\tPOSITIVO\thttps://wa.me/573105551234\thttps://www.google.com/maps/search/Jaramillo+Mora+Medellin\tVerificada\tConstructora\tDuplicada de Bogotá en otra sede.\t\t\t\tHola, ¿tienen sede en Medellín?',
       'Estudio Arquitectura Verde\tArquitectos\tMedellín\tAntioquia\tEl Poblado\t322 444 9876\t\tinfo@arquitecturaverde.co\tAna María López\tPOSITIVO\tPOSITIVO\thttps://wa.me/573224449876\thttps://www.google.com/maps/search/Estudio+Arquitectura+Verde+Medellin\tSin verificar\tEstudio de arquitectura\tNo tiene sitio web propio. Alta oportunidad para Landing + Lety.ai.\tHola Ana María, vi que en Medellín no tienen web propia...\t\t\tHola Ana María, te armé una demo de web + asistente IA para Estudio Arquitectura Verde.',
-      'Ingeniería Estructural Sur\tIngenieros\tCali\tValle del Cauca\tAv. 6N # 25-40\t315 888 2211\thttps://ingestructurasur.com\t\tAndrés Gómez\tNEGATIVO\tPOSITIVO\thttps://wa.me/573158882211\thttps://www.google.com/maps/search/Ingenieria+Estructural+Sur+Cali\tVerificada\tIngeniero civil\tPocas fotos y sin botón de WhatsApp directo en su web.\t\t\t\tHola Andrés, vi la web de Ingeniería Estructural Sur.'
+      'Ingeniería Estructural Sur\tIngenieros\tCali\tValle del Cauca\tAv. 6N # 25-40\t315 888 2211\thttps://instagram.com/ingestructurasur\t\tAndrés Gómez\tNEGATIVO\tPOSITIVO\thttps://wa.me/573158882211\thttps://www.google.com/maps/search/Ingenieria+Estructural+Sur+Cali\tVerificada\tIngeniero civil\tRating 3.6 con 7 reseñas, 4 fotos y solo usa Instagram como web.\t\t\t\tHola Andrés, vi la ficha de Ingeniería Estructural Sur.'
     ].join('\n');
     const box = document.getElementById('bulk-paste');
     if (box) box.value = sample;
@@ -14463,6 +14534,16 @@ ${useFade ? `<script>(function(){var els=document.querySelectorAll('.lr-fade');i
           <div class="kpi"><div class="l">Email Positivo</div><div class="n" style="color:#2563eb">${emOk}</div></div>
           <div class="kpi"><div class="l">Sin Sitio Web</div><div class="n" style="color:#dc2626">${noWeb}</div></div>
         </div>
+        <div class="card"><h3 style="margin-top:0">💰 Formas de monetizar esta base (Oportunidades GMB)</h3>
+        <table>
+          <tr><td>🔥 <b>Landing Page + SEO Local</b> (sin sitio web)</td><td style="text-align:right"><b>${rows.filter((r) => !r._hasWeb).length}</b></td></tr>
+          <tr><td>🩹 <b>Migración a Web Propia</b> (Facebook / Instagram / WA / Wix)</td><td style="text-align:right"><b>${rows.filter((r) => r._weakWeb).length}</b></td></tr>
+          <tr><td>⭐ <b>Gestión de Reputación</b> (baja calificación &lt;4.0★)</td><td style="text-align:right"><b>${rows.filter((r) => r._lowRating).length}</b></td></tr>
+          <tr><td>🗣️ <b>Campaña de Captación de Reseñas</b> (&lt;20 reseñas)</td><td style="text-align:right"><b>${rows.filter((r) => r._lowReviews).length}</b></td></tr>
+          <tr><td>📍 <b>Optimización de Ficha GMB</b> (sin verificar / incompleta / fotos)</td><td style="text-align:right"><b>${rows.filter((r) => r._gmbUnopt).length}</b></td></tr>
+          <tr><td>🤖 <b>Agente IA 24/7 (Lety.ai)</b> (WhatsApp / Teléfono activo)</td><td style="text-align:right"><b>${rows.filter((r) => r._letyReady).length}</b></td></tr>
+          <tr><td>💎 <b>Pack Completo (3+ oportunidades)</b> — Ticket alto</td><td style="text-align:right"><b>${rows.filter((r) => r._packFull).length}</b></td></tr>
+        </table></div>
         <div class="card"><h3 style="margin-top:0">⚠️ Calidad de datos y limpieza</h3><ul>
           <li>Se detectaron <b>${dups}</b> registros duplicados por nombre de empresa o dominio web repetido.</li>
           <li>Se encontraron <b>${rec}</b> filas con nombres de contacto reciclados (repetidos 4 o más veces).</li>
@@ -14495,7 +14576,7 @@ ${useFade ? `<script>(function(){var els=document.querySelectorAll('.lr-fade');i
   window.exportarBulkCSV = function() {
     const rows = getFilteredBulkRows();
     if (!rows.length) { alert('No hay filas para exportar.'); return; }
-    const cols = ['empresa','categoria','ciudad','depto','direccion','telefono','web','email','contacto','val_email','val_wa','wa_link','maps_url','estado_gmb','diagnostico','email1','email2','email3','wa_msg'];
+    const cols = ['empresa','categoria','ciudad','depto','direccion','telefono','web','email','contacto','val_email','val_wa','wa_link','maps_url','estado_gmb','rating','resenas','fotos','diagnostico','email1','email2','email3','wa_msg'];
     const escCsv = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
     const csv = '\uFEFF' + [cols.join(','), ...rows.map((r) => cols.map((c) => escCsv(r[c])).join(','))].join('\n');
     downloadFile(`base_limpia_${rows.length}_empresas.csv`, csv, 'text/csv;charset=utf-8;');
