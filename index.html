@@ -2077,21 +2077,21 @@ input:focus,select:focus,textarea:focus{
       <span class="prov-badge badge-free">Free tier</span>
       <div class="prov-name">Google Gemini</div>
       <div class="prov-desc">Gratis hasta límite diario · Bien para volumen</div>
-      <div class="prov-models">gemini-1.5-flash · gemini-1.5-pro · gemini-2.0-flash</div>
+      <div class="prov-models">gemini-2.5-flash · gemini-2.5-pro · gemini-2.0-flash</div>
     </div>
 
     <div class="ia-provider" id="prov_groq" onclick="selProvider('groq')">
       <span class="prov-badge badge-free">Rápido + gratis</span>
       <div class="prov-name">Groq</div>
       <div class="prov-desc">Velocidad extrema · Ideal para generar en masa</div>
-      <div class="prov-models">llama-3.3-70b · mixtral-8x7b · gemma2-9b</div>
+      <div class="prov-models">llama-3.3-70b · llama-3.1-8b · gemma2-9b</div>
     </div>
 
     <div class="ia-provider" id="prov_openrouter" onclick="selProvider('openrouter')">
-      <span class="prov-badge badge-paid">Multi-modelo</span>
+      <span class="prov-badge badge-free">Multi-modelo + gratis</span>
       <div class="prov-name">OpenRouter</div>
-      <div class="prov-desc">Accede a +200 modelos con una sola API key</div>
-      <div class="prov-models">Claude · GPT · Llama · Mistral · Qwen...</div>
+      <div class="prov-desc">Accede a +300 modelos (incluidos gratis) con una sola API key</div>
+      <div class="prov-models">Claude · GPT · Gemini · DeepSeek · Llama · Personalizado</div>
     </div>
 
     <div class="ia-provider" id="prov_ollama" onclick="selProvider('ollama')">
@@ -2309,7 +2309,7 @@ input:focus,select:focus,textarea:focus{
 
 </div><!-- /wrap -->
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+<script>
 // ─── ESTADO GLOBAL ───
 let planSel='avanzado',ofSel='preview',tplSel='directo';
 const PLANES={
@@ -6325,7 +6325,7 @@ const IA_PROVIDERS = {
     keyPrefix: 'sk-',
     keyHint: 'Obtén tu key en platform.openai.com',
     docsUrl: 'https://platform.openai.com/api-keys',
-    models: ['gpt-4o', 'gpt-4o-mini', 'gpt-4-turbo', 'gpt-3.5-turbo'],
+    models: ['gpt-4.1-mini', 'gpt-4o-mini', 'gpt-4.1', 'gpt-4o'],
     needsEndpoint: false,
   },
   gemini: {
@@ -6334,7 +6334,7 @@ const IA_PROVIDERS = {
     keyPrefix: 'AIza',
     keyHint: 'Obtén tu key en aistudio.google.com',
     docsUrl: 'https://aistudio.google.com/app/apikey',
-    models: ['gemini-2.0-flash', 'gemini-1.5-flash', 'gemini-1.5-pro'],
+    models: ['gemini-2.5-flash', 'gemini-2.5-pro', 'gemini-2.0-flash'],
     needsEndpoint: false,
   },
   groq: {
@@ -6343,16 +6343,25 @@ const IA_PROVIDERS = {
     keyPrefix: 'gsk_',
     keyHint: 'Obtén tu key en console.groq.com — gratis',
     docsUrl: 'https://console.groq.com/keys',
-    models: ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant', 'mixtral-8x7b-32768', 'gemma2-9b-it'],
+    models: ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant', 'gemma2-9b-it'],
     needsEndpoint: false,
   },
   openrouter: {
     name: 'OpenRouter',
     apiUrl: 'https://openrouter.ai/api/v1/chat/completions',
     keyPrefix: 'sk-or-',
-    keyHint: 'Obtén tu key en openrouter.ai — créditos gratis al inicio',
+    keyHint: 'Obtén tu key en openrouter.ai/keys — incluye modelos :free y acceso a Claude, GPT, Gemini y DeepSeek',
     docsUrl: 'https://openrouter.ai/keys',
-    models: ['anthropic/claude-sonnet-4-5', 'openai/gpt-4o', 'google/gemini-flash-1.5', 'meta-llama/llama-3.3-70b-instruct:free', 'mistralai/mistral-7b-instruct:free'],
+    models: [
+      'openai/gpt-4o-mini',
+      'anthropic/claude-sonnet-4.5',
+      'google/gemini-2.5-flash',
+      'google/gemini-2.5-pro',
+      'meta-llama/llama-3.3-70b-instruct:free',
+      'deepseek/deepseek-chat-v3-0324:free',
+      'qwen/qwen-2.5-72b-instruct:free',
+      'mistralai/mistral-small-3.1-24b-instruct:free'
+    ],
     needsEndpoint: false,
   },
   ollama: {
@@ -6609,24 +6618,29 @@ function selProvider(id, save = true) {
 
 function saveProviderConfig() {
   const key = document.getElementById('ia_api_key')?.value || '';
-  const model = document.getElementById('ia_model')?.value || '';
+  const modelSel = document.getElementById('ia_model')?.value || '';
+  const customModel = document.getElementById('ia_model_custom')?.value?.trim() || '';
   const endpoint = document.getElementById('ia_endpoint')?.value || '';
-  localStorage.setItem(`ia_cfg_${currentProvider}`, JSON.stringify({ key, model, endpoint }));
-  updateDot(key ? 'idle' : 'empty');
+  localStorage.setItem(`ia_cfg_${currentProvider}`, JSON.stringify({ key, model: modelSel, customModel, endpoint }));
+  updateDot(key || currentProvider === 'ollama' ? 'idle' : 'empty');
 }
 
 function loadProviderConfig() {
   const saved = JSON.parse(localStorage.getItem(`ia_cfg_${currentProvider}`) || '{}');
   const keyEl = document.getElementById('ia_api_key');
   const modelEl = document.getElementById('ia_model');
+  const customEl = document.getElementById('ia_model_custom');
   const endpointEl = document.getElementById('ia_endpoint');
 
-  if (keyEl && saved.key) keyEl.value = saved.key;
-  if (endpointEl && saved.endpoint) endpointEl.value = saved.endpoint;
+  if (keyEl) keyEl.value = saved.key || '';
+  if (endpointEl) endpointEl.value = saved.endpoint || (currentProvider === 'ollama' ? 'http://localhost:11434' : '');
   if (modelEl && saved.model) {
-    // Try to select saved model
     const opt = Array.from(modelEl.options).find(o => o.value === saved.model);
     if (opt) modelEl.value = saved.model;
+  }
+  if (customEl) {
+    customEl.value = saved.customModel || '';
+    customEl.style.display = (modelEl && modelEl.value === '__custom') ? 'block' : 'none';
   }
   updateDot(saved.key || currentProvider === 'ollama' ? 'idle' : 'empty');
 }
@@ -6670,21 +6684,31 @@ async function callLLM(prompt, maxTokens = null) {
 
   const cfg = JSON.parse(localStorage.getItem(`ia_cfg_${currentProvider}`) || '{}');
   const apiKey = cfg.key || '';
-  const model = cfg.model || prov.models[0];
+  const model = (cfg.model === '__custom' ? (cfg.customModel || '').trim() : cfg.model) || prov.models[0];
   const tokens = maxTokens || parseInt(document.getElementById('ia_tokens')?.value || '2000');
   const temp = parseFloat(document.getElementById('ia_temp')?.value || '0.7');
   const endpoint = cfg.endpoint || prov.apiUrl;
 
   if (!apiKey && currentProvider !== 'ollama') throw new Error('API key no configurada. Agrégala en la configuración.');
 
+  const parseApiError = async (r) => {
+    try { const e = await r.json(); return e.error?.message || e.message || ('Error ' + r.status); }
+    catch { return 'Error HTTP ' + r.status; }
+  };
+
   // ── Claude (Anthropic) ──
   if (currentProvider === 'claude') {
     const r = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' },
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': apiKey,
+        'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-access': 'true'
+      },
       body: JSON.stringify({ model, max_tokens: tokens, temperature: temp, messages: [{ role: 'user', content: prompt }] })
     });
-    if (!r.ok) { const e = await r.json(); throw new Error(e.error?.message || 'Error ' + r.status); }
+    if (!r.ok) throw new Error(await parseApiError(r));
     const d = await r.json();
     return d.content?.[0]?.text || '';
   }
@@ -6692,13 +6716,16 @@ async function callLLM(prompt, maxTokens = null) {
   // ── OpenAI / Groq / OpenRouter (formato OpenAI) ──
   if (['openai', 'groq', 'openrouter'].includes(currentProvider)) {
     const headers = { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey };
-    if (currentProvider === 'openrouter') { headers['HTTP-Referer'] = 'https://gmbprospectorpro.app'; headers['X-Title'] = 'LocalWeb Pro'; }
+    if (currentProvider === 'openrouter') {
+      headers['HTTP-Referer'] = (window.location.origin && window.location.origin.startsWith('http')) ? window.location.origin : 'https://localrank.com.co';
+      headers['X-Title'] = 'GMB Prospector AI Pro';
+    }
     const r = await fetch(prov.apiUrl, {
       method: 'POST',
       headers,
       body: JSON.stringify({ model, max_tokens: tokens, temperature: temp, messages: [{ role: 'user', content: prompt }] })
     });
-    if (!r.ok) { const e = await r.json(); throw new Error(e.error?.message || 'Error ' + r.status); }
+    if (!r.ok) throw new Error(await parseApiError(r));
     const d = await r.json();
     return d.choices?.[0]?.message?.content || '';
   }
@@ -9725,10 +9752,6 @@ const PROXY_LIST = [
       const r = await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(url)}`, { signal: AbortSignal.timeout(8000) });
       const d = await r.json(); return d.contents || '';
   }},
-  { name: 'cors.sh',      fn: async (url) => {
-      const r = await fetch(`https://cors.sh/${url}`, { headers: {'x-cors-api-key':'temp_demo'}, signal: AbortSignal.timeout(8000) });
-      return r.ok ? await r.text() : '';
-  }},
   { name: 'ThingProxy',   fn: async (url) => {
       const r = await fetch(`https://thingproxy.freeboard.io/fetch/${url}`, { signal: AbortSignal.timeout(8000) });
       return r.ok ? await r.text() : '';
@@ -9745,7 +9768,7 @@ async function fetchWithFallback(url, statusEl) {
     const proxy = PROXY_LIST[i];
     try {
       if (statusEl) {
-        statusEl.innerHTML = `<div class="seo-fetch-status seo-fetch-load">⏳ Intentando proxy ${i+1}/${PROXY_LIST.length}: ${proxy.name}...</div>`;
+        statusEl.innerHTML = `<div class="seo-fetch-status seo-fetch-load">⏳ Intentando conexión ${i+1}/${PROXY_LIST.length}: ${proxy.name}...</div>`;
       }
       const content = await proxy.fn(url);
       if (content && content !== '__OPAQUE__' && content.length > 200) {
@@ -9753,7 +9776,9 @@ async function fetchWithFallback(url, statusEl) {
         return content;
       }
       if (content === '__OPAQUE__') {
-        // Sitio accesible pero no-cors — retornar HTML mínimo para inferir HTTPS
+        if (statusEl) {
+          statusEl.innerHTML = `<div class="seo-fetch-status seo-fetch-load">⚠️ El sitio responde en línea, pero bloquea la lectura externa del HTML. Completa los puntos manualmente si hace falta.</div>`;
+        }
         return `<html><head><title></title></head><body></body></html>`;
       }
     } catch(e) {
@@ -10582,31 +10607,10 @@ RESPONDE SOLO con JSON válido, sin backticks ni texto extra:
 ]`;
 
   try {
-    const provEl = document.getElementById('ia_provider');
-    const provider = provEl?.value || 'groq';
-    const keyEl = document.getElementById(`key_${provider}`);
-    const apiKey = keyEl?.value?.trim() || '';
-
-    if (!apiKey && provider !== 'ollama') {
-      alert('⚠️ Configura una API key en el Tab 🤖 IA primero.\nGroq es gratuito y funciona perfectamente para esto.');
-      if (btn) { btn.textContent = '🤖 Generar con IA'; btn.disabled = false; }
-      return;
-    }
-
-    const response = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        model: 'claude-haiku-4-5-20251001',
-        max_tokens: 2000,
-        messages: [{ role: 'user', content: prompt }]
-      })
-    });
-
-    if (!response.ok) throw new Error('API no disponible');
-    const data = await response.json();
-    const text = data.content?.[0]?.text || '';
-    const reviews = JSON.parse(text);
+    if (typeof callLLM !== 'function') throw new Error('Módulo IA no disponible');
+    const raw = await callLLM(prompt, 2000);
+    const cleaned = String(raw || '').replace(/```json\s*/gi, '').replace(/```\s*/g, '').trim();
+    const reviews = JSON.parse(cleaned);
 
     repData.reviewsSimuladas = reviews.map((r, i) => ({
       id: i, ...r,
@@ -10615,7 +10619,8 @@ RESPONDE SOLO con JSON válido, sin backticks ni texto extra:
     }));
     renderReviewList(repData.reviewsSimuladas);
   } catch(e) {
-    // Fallback a simulación local
+    // Fallback a simulación local si no hay API key o falla la red
+    console.warn('Reputación IA (reseñas): usando simulación local ->', e?.message || e);
     generarReseñasSimuladas();
   }
 
@@ -10743,17 +10748,8 @@ Responde SOLO con el texto de la respuesta, sin comillas ni formato extra.`;
   if (btn) { btn.textContent = '⏳ Generando...'; btn.disabled = true; }
 
   try {
-    const resp = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        model: 'claude-haiku-4-5-20251001',
-        max_tokens: 400,
-        messages: [{ role:'user', content: prompt }]
-      })
-    });
-    const data = await resp.json();
-    const text = data.content?.[0]?.text?.trim() || '';
+    if (typeof callLLM !== 'function') throw new Error('Módulo IA no disponible');
+    const text = String(await callLLM(prompt, 400) || '').trim();
     if (text) {
       const out = document.getElementById('rep_respuesta_output');
       const txt = document.getElementById('rep_respuesta_text');
@@ -10761,10 +10757,11 @@ Responde SOLO con el texto de la respuesta, sin comillas ni formato extra.`;
       if (out) out.style.display = 'block';
     } else throw new Error('Sin respuesta');
   } catch(e) {
+    console.warn('Reputación IA (respuesta): usando respuesta rápida ->', e?.message || e);
     generarRespuestaRapida(); // fallback
   }
 
-  if (btn) { btn.textContent = '🤖 Generar respuesta con IA', btn.disabled = false; }
+  if (btn) { btn.textContent = '🤖 Generar respuesta con IA'; btn.disabled = false; }
 }
 
 function copiarRespuesta() {
@@ -10881,23 +10878,27 @@ RESPONDE SOLO con JSON válido:
 }`;
 
   try {
-    const resp = await fetch('https://api.anthropic.com/v1/messages', {
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({ model:'claude-haiku-4-5-20251001', max_tokens:800, messages:[{role:'user',content:prompt}] })
-    });
-    const data = await resp.json();
-    const text = data.content?.[0]?.text || '';
-    const plan = JSON.parse(text);
+    if (typeof callLLM !== 'function') throw new Error('Módulo IA no disponible');
+    const raw = await callLLM(prompt, 800);
+    const cleaned = String(raw || '').replace(/```json\s*/gi, '').replace(/```\s*/g, '').trim();
+    const plan = JSON.parse(cleaned);
 
     const set = (id, items) => {
       const el = document.getElementById(id);
-      if (el && Array.isArray(items)) el.innerHTML = items.map(i => `<div>✅ ${i}</div>`).join('');
+      if (el && Array.isArray(items)) {
+        el.innerHTML = '';
+        items.forEach(item => {
+          const row = document.createElement('div');
+          row.textContent = '✅ ' + String(item);
+          el.appendChild(row);
+        });
+      }
     };
     set('rep_plan_mes1', plan.mes1);
     set('rep_plan_mes2', plan.mes2);
     set('rep_plan_mes3', plan.mes3);
   } catch(e) {
+    console.warn('Reputación IA (plan 90 días): usando plan base ->', e?.message || e);
     generarPlanBase();
   }
 
