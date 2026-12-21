@@ -1607,15 +1607,22 @@ input:focus,select:focus,textarea:focus{
     <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:2px">Importar desde GMB Prospector</div>
     <div style="font-size:11px;color:#afa9ec;line-height:1.4">Copia el JSON desde la extensión → pégalo aquí para auto-llenar todos los campos y generar la estrategia completa</div>
   </div>
-  <div style="display:flex;gap:8px;flex-shrink:0">
-    <button onclick="importarDesdePortapapeles()" style="background:#534ab7;color:#fff;border:none;padding:9px 16px;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;transition:background .15s" onmouseover="this.style.background='#3c3489'" onmouseout="this.style.background='#534ab7'">
+  <div style="display:flex;gap:8px;flex-shrink:0;flex-wrap:wrap">
+    <button onclick="importarDesdePortapapeles()" style="background:#534ab7;color:#fff;border:none;padding:9px 14px;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;transition:background .15s" onmouseover="this.style.background='#3c3489'" onmouseout="this.style.background='#534ab7'">
       📋 Pegar JSON
     </button>
-    <button onclick="abrirModalImport()" style="background:#2c2c5a;color:#afa9ec;border:1.5px solid #534ab7;padding:9px 16px;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit">
-      ✏️ Pegar manualmente
+    <button onclick="abrirModalImport()" style="background:#2c2c5a;color:#afa9ec;border:1.5px solid #534ab7;padding:9px 14px;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit">
+      ✏️ Manual
+    </button>
+    <button onclick="completarDiagnosticoConIA()" style="background:#009b7d;color:#fff;border:none;padding:9px 14px;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit">
+      ✨ Diagnóstico IA
+    </button>
+    <button onclick="exportarPaqueteProspecto()" style="background:#0f172a;color:#e2e8f0;border:1px solid rgba(255,255,255,.25);padding:9px 14px;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit">
+      ⬇ Paquete
     </button>
   </div>
 </div>
+<div id="ai-diag-result" style="display:none;background:#0f172a;color:#f1f5f9;border-radius:12px;padding:16px 18px;margin-bottom:14px;border:1px solid rgba(52,211,153,.35)"></div>
 
 <!-- ESTADO IMPORTACIÓN -->
 <div id="ext_import_status" style="display:none;border-radius:12px;padding:12px 16px;margin-bottom:14px;font-size:12px;font-weight:600"></div>
@@ -4373,6 +4380,30 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
         <div id="ag-detect-badge" style="font-size:11.5px;color:#0f766e;background:#ecfdf5;border:1px solid #99f6e4;border-radius:8px;padding:7px 12px;margin-bottom:10px;display:none"></div>
         <textarea id="ag-output" style="width:100%;min-height:240px;background:#0f172a;color:#e2e8f0;border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:14px;font-size:12px;line-height:1.6;font-family:ui-monospace,Consolas,monospace;resize:vertical;outline:none" placeholder="Pulsa '✨ Generar' para crear el mensaje, flujo o JSON para Lety.ai..."></textarea>
+
+        <!-- SIMULADOR DE CHAT LETY.AI (DEMO EN VIVO) -->
+        <div style="margin-top:14px;background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:14px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px">
+            <div style="font-size:12px;font-weight:800;color:var(--text)">💬 Simulador en vivo · Prueba cómo responde tu Agente Lety.ai</div>
+            <button class="btn btn-ghost btn-sm" onclick="limpiarSimLety()">↺ Limpiar chat</button>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+            <button class="btn btn-ghost btn-sm" onclick="enviarSimLety('¿Dónde están ubicados?')">📍 Ubicación</button>
+            <button class="btn btn-ghost btn-sm" onclick="enviarSimLety('Quiero agendar una cita')">📅 Cita</button>
+            <button class="btn btn-ghost btn-sm" onclick="enviarSimLety('Quiero reservar una mesa')">🍽 Mesa</button>
+            <button class="btn btn-ghost btn-sm" onclick="enviarSimLety('Quiero hacer un pedido a domicilio')">🛒 Pedido</button>
+            <button class="btn btn-ghost btn-sm" onclick="enviarSimLety('¿Cuánto cuesta?')">💲 Precio</button>
+            <button class="btn btn-ghost btn-sm" onclick="enviarSimLety('¿Quién ganó el partido de ayer?')">🧱 Tema ajeno (silo)</button>
+            <button class="btn btn-ghost btn-sm" onclick="enviarSimLety('Tuve un problema con mi pedido')">🚨 Reclamo</button>
+          </div>
+          <div id="lety-sim-log" style="min-height:110px;max-height:220px;overflow-y:auto;background:#fff;border:1px solid var(--border);border-radius:10px;padding:10px;font-size:12px;line-height:1.5;margin-bottom:8px">
+            <div style="color:#64748b">Escribe un mensaje o pulsa un botón rápido para probar el agente en vivo...</div>
+          </div>
+          <div style="display:flex;gap:8px">
+            <input class="input" id="lety-sim-input" placeholder="Escribe como cliente..." onkeydown="if(event.key==='Enter')enviarSimLety()">
+            <button class="btn btn-primary btn-sm" onclick="enviarSimLety()">Enviar</button>
+          </div>
+        </div>
       </div>
 
       <!-- KIT PARA LANDING WEB (MAPA EMBED + WA PERSONALIZADO + TRANSICIONES + FAQS + PRODUCTOS/SERVICIOS) -->
@@ -4383,7 +4414,18 @@ document.addEventListener('DOMContentLoaded', () => {
             <p style="font-size:12px;color:var(--text-3);margin-top:3px">Arma el bloque completo para pegar en tu página web, Bolt o Claude.</p>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <select class="input" id="lk-country-code" onchange="updateLandingKit()" style="width:auto;padding:5px 8px;font-size:11.5px;font-weight:700">
+              <option value="57">CO +57</option>
+              <option value="52">MX +52</option>
+              <option value="34">ES +34</option>
+              <option value="56">CL +56</option>
+              <option value="54">AR +54</option>
+              <option value="51">PE +51</option>
+              <option value="593">EC +593</option>
+              <option value="1">US +1</option>
+            </select>
             <button class="btn btn-ghost btn-sm" onclick="syncLandingKit()">↺ Sync prospecto</button>
+            <button class="btn btn-ghost btn-sm" onclick="abrirVistaPreviaDemo()">👀 Vista previa Demo</button>
             <button class="btn btn-ghost btn-sm" onclick="copiarHTMLUniversalLanding()">💻 Copiar HTML universal</button>
             <button class="btn btn-primary btn-sm" onclick="copiarKitLandingPrompt()">📋 Copiar Kit / Prompt</button>
           </div>
@@ -13287,7 +13329,8 @@ function switchTabGEO() { masterSwitchTab('geo'); }
     }
 
     const telRaw = (document.getElementById('mp-tel')?.value || document.getElementById('telefono')?.value || '').replace(/[^\d]/g, '');
-    const waPhone = telRaw ? (telRaw.length === 10 && telRaw.startsWith('3') ? '57' + telRaw : telRaw) : '';
+    const cc = document.getElementById('lk-country-code')?.value || '57';
+    const waPhone = telRaw ? ((telRaw.startsWith(cc) && telRaw.length > 10) ? telRaw : (telRaw.length >= 7 && telRaw.length <= 10 ? cc + telRaw : telRaw)) : '';
     const msg = (document.getElementById('lk-wa-msg')?.value || '').trim();
     const waUrl = waPhone ? `https://wa.me/${waPhone}${msg ? '?text=' + encodeURIComponent(msg) : ''}` : '';
     const waOut = document.getElementById('lk-wa-url');
@@ -13386,6 +13429,144 @@ ${waUrl ? `<a class="lr-wa-float" href="${escH(waUrl)}" target="_blank" rel="noo
 ${useFade ? `<script>(function(){var els=document.querySelectorAll('.lr-fade');if(!('IntersectionObserver'in window)){els.forEach(function(e){e.classList.add('lr-in')});return;}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('lr-in');io.unobserve(e.target);}})},{threshold:.12});els.forEach(function(e){io.observe(e)});})();<` + `/script>` : ''}`;
     await navigator.clipboard.writeText(snippet);
     if (typeof showToast === 'function') showToast('💻 Código HTML universal copiado');
+  };
+
+  window.limpiarSimLety = function() {
+    const log = document.getElementById('lety-sim-log');
+    if (log) log.innerHTML = '<div style="color:#64748b">Chat reiniciado. Escribe un mensaje o pulsa un botón rápido...</div>';
+  };
+
+  window.enviarSimLety = function(preset) {
+    const input = document.getElementById('lety-sim-input');
+    const msg = (typeof preset === 'string' ? preset : (input?.value || '')).trim();
+    if (!msg) return;
+    if (typeof preset !== 'string' && input) input.value = '';
+    const log = document.getElementById('lety-sim-log');
+    if (!log) return;
+    if (log.children.length === 1 && /Escribe un mensaje|Chat reiniciado/.test(log.textContent)) log.innerHTML = '';
+
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const info = getProspectInfoForAgent();
+    const selIntent = document.getElementById('ag-intent')?.value || 'auto';
+    const mainIntent = selIntent === 'auto' ? detectIntent(info) : selIntent;
+    const low = msg.toLowerCase();
+
+    let reply = '';
+    let tag = 'general';
+    if (/partido|f[uú]tbol|pol[ií]tica|chiste|noticia|clima|receta|c[oó]digo|programa/.test(low)) {
+      tag = 'silo';
+      reply = `Solo puedo ayudarte con temas de ${info.nombre} 😊 ¿Buscas información de nuestros servicios o te ayudo a ${mainIntent === 'reservar_mesa' ? 'reservar una mesa' : mainIntent === 'citas' ? 'agendar una cita' : 'hacer un pedido'}?`;
+    } else if (/problema|reclamo|queja|mal[ao]|nunca lleg|demanda|urgencia/.test(low)) {
+      tag = 'escalamiento';
+      reply = `Lamento mucho el inconveniente 🙏 Te paso de inmediato con un asesor${info.tel ? ` al ${info.tel}` : ''}. ¿Me compartes tu nombre para avisarles con prioridad?`;
+    } else if (/mesa|reservar|comensal|cena|almuerzo/.test(low)) {
+      tag = 'reservar_mesa';
+      reply = `¡Con gusto reservamos tu mesa en ${info.nombre}! ¿Para cuántas personas sería y qué fecha/hora prefieres?`;
+    } else if (/cita|agenda|turno|consulta|inyectolog/.test(low)) {
+      tag = 'citas';
+      reply = `¡Claro! Te ayudo a agendar tu cita en ${info.nombre}. ¿Para qué servicio la necesitas y qué día te conviene mejor?`;
+    } else if (/pedido|domicilio|comprar|env[ií]o|stock|disponible/.test(low)) {
+      tag = 'comprar';
+      reply = `¡Perfecto! ¿Qué producto o servicio necesitas y cuántas unidades? Te confirmo enseguida si es domicilio o retiro.`;
+    } else if (/precio|cuesta|vale|caro|cotiz/.test(low)) {
+      tag = 'objeción_precio';
+      reply = `Para no darte un valor inexacto, te confirmamos el precio real al instante por WhatsApp. ¿Qué necesitas y en qué barrio estás?`;
+    } else if (/d[oó]nde|ubicaci|direcci|llegar|horario/.test(low)) {
+      tag = 'info_basica';
+      reply = `Estamos en ${info.direccion || [info.barrio, info.ciudad].filter(Boolean).join(', ') || 'tu ciudad'}.${info.tel ? ` Tel/WA: ${info.tel}.` : ''} ¿Te ayudo a ${mainIntent === 'reservar_mesa' ? 'reservar mesa' : mainIntent === 'citas' ? 'agendar cita' : 'hacer un pedido'}?`;
+    } else {
+      tag = mainIntent;
+      reply = `¡Hola! Soy el asistente de ${info.nombre} 😊 Puedo darte info rápida o ayudarte a ${mainIntent === 'reservar_mesa' ? 'reservar tu mesa' : mainIntent === 'citas' ? 'agendar tu cita' : 'hacer tu pedido'}. ¿Qué necesitas hoy?`;
+    }
+
+    log.innerHTML += `<div style="text-align:right;margin-bottom:6px"><span style="display:inline-block;background:#e0f2fe;color:#0f172a;padding:6px 10px;border-radius:10px 10px 2px 10px;max-width:85%">${esc(msg)}</span></div>`;
+    log.innerHTML += `<div style="text-align:left;margin-bottom:8px"><span style="display:inline-block;background:#f1f5f9;color:#0f172a;padding:6px 10px;border-radius:10px 10px 10px 2px;max-width:88%"><b>Lety.ai</b> <span style="font-size:10px;color:#059669">[${esc(tag)}]</span><br>${esc(reply)}</span></div>`;
+    log.scrollTop = log.scrollHeight;
+  };
+
+  window.abrirVistaPreviaDemo = function() {
+    window.updateLandingKit();
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const val = (id) => (document.getElementById(id)?.value || '').trim();
+    const nombre = val('mp-nombre') || val('nombre') || 'Tu Negocio Local';
+    const cat = val('mp-cat') || val('categoria') || 'Servicios Locales';
+    const ciudad = val('mp-ciudad') || val('ciudad') || 'tu ciudad';
+    const dir = val('direccion') || '';
+    const tel = val('mp-tel') || val('telefono') || '';
+    const rating = val('rating') || '';
+    const resenas = val('resenas') || '';
+    const waUrl = document.getElementById('lk-wa-url')?.value || '#';
+    const prods = (document.getElementById('lk-productos')?.value || '').split('\n').map((l) => l.trim()).filter(Boolean);
+    const items = prods.length ? prods : [`Atención personalizada de ${cat}`, `Asesoría directa en ${ciudad}`, 'Contacto inmediato por WhatsApp'];
+    const rawFaqs = (document.getElementById('lk-faqs')?.value || '').trim().split(/\n\s*\n/).filter(Boolean);
+    const faqHtml = rawFaqs.map((b) => {
+      const ls = b.split('\n').map((x) => x.trim()).filter(Boolean);
+      return `<details style="background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:12px 14px;margin-bottom:8px"><summary style="cursor:pointer;font-weight:700">${esc(ls[0] || '')}</summary><p style="margin:8px 0 0;color:#475569">${esc(ls.slice(1).join(' '))}</p></details>`;
+    }).join('');
+    const html = `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(nombre)} · ${esc(cat)} en ${esc(ciudad)}</title><style>body{margin:0;font-family:system-ui,Arial,sans-serif;background:#f8fafc;color:#0f172a;line-height:1.5}.hero{background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;padding:56px 20px;text-align:center}.wrap{max-width:960px;margin:0 auto;padding:28px 20px}.cta{display:inline-block;background:#00b896;color:#fff;text-decoration:none;font-weight:700;padding:13px 24px;border-radius:999px;margin:8px 6px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:18px;transition:transform .2s}.card:hover{transform:translateY(-3px)}.wa{position:fixed;right:20px;bottom:20px;background:#16a34a;color:#fff;padding:13px 18px;border-radius:999px;text-decoration:none;font-weight:700;box-shadow:0 8px 24px rgba(22,163,74,.35)}</style></head><body><section class="hero"><div style="display:inline-block;background:rgba(0,184,150,.18);color:#34d399;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:700;margin-bottom:12px">${rating ? esc(rating) + ' ★ · ' + esc(resenas || '0') + ' reseñas en Google' : 'Demo Local · ' + esc(ciudad)}</div><h1 style="margin:0 0 10px;font-size:34px">${esc(nombre)}</h1><p style="margin:0 auto 18px;max-width:600px;color:#cbd5e1">${esc(cat)} en ${esc(ciudad)}. Atención rápida, confiable y contacto directo sin intermediarios.</p><a class="cta" href="${esc(waUrl)}" target="_blank">💬 Escribir por WhatsApp</a>${tel ? `<a class="cta" style="background:rgba(255,255,255,.12)" href="tel:${esc(tel)}">📞 Llamar</a>` : ''}</section><div class="wrap"><h2>Productos y Servicios</h2><div class="grid">${items.map((x) => `<div class="card"><b>${esc(x)}</b></div>`).join('')}</div>${faqHtml ? `<h2 style="margin-top:32px">Preguntas Frecuentes</h2>${faqHtml}` : ''}${window.__lkIframe ? `<h2 style="margin-top:32px">Ubicación</h2>${window.__lkIframe}` : ''}</div><footer style="background:#0f172a;color:#cbd5e1;text-align:center;padding:24px 16px;margin-top:32px;font-size:13px"><b style="color:#fff">${esc(nombre)}</b>${dir ? ' · ' + esc(dir) : ''}${tel ? ' · ' + esc(tel) : ''}</footer><a class="wa" href="${esc(waUrl)}" target="_blank">WhatsApp</a></body></html>`;
+    const w = window.open('', '_blank');
+    if (w) { w.document.open(); w.document.write(html); w.document.close(); }
+    else alert('Permite ventanas emergentes para ver la vista previa Demo.');
+  };
+
+  window.completarDiagnosticoConIA = async function() {
+    const box = document.getElementById('ai-diag-result');
+    const val = (id) => (document.getElementById(id)?.value || '').trim();
+    const nombre = val('nombre') || val('mp-nombre');
+    if (!nombre) {
+      alert('Primero importa un JSON o escribe el nombre del negocio en Calificación.');
+      return;
+    }
+    if (box) {
+      box.style.display = 'block';
+      box.innerHTML = '⏳ Generando diagnóstico ejecutivo con tu IA configurada...';
+    }
+    const prompt = `Actúa como consultor senior de marketing local. Con estos datos reales de un negocio, entrega en español claro (en formato HTML breve con <h4>, <ul>, <p>): 1) Resumen ejecutivo de oportunidad comercial, 2) Top 3 problemas prioritarios, 3) Plan rápido 30/60/90 días, 4) Mensaje corto de WhatsApp para cerrar demo de Landing + Agente IA (Lety.ai). No inventes precios.\nDATOS: Nombre=${nombre}, Categoría=${val('categoria')}, Ciudad=${val('ciudad')}, Dirección=${val('direccion')}, Teléfono=${val('telefono')}, Rating=${val('rating')}, Reseñas=${val('resenas')}, Web=${val('web')}.`;
+    try {
+      if (typeof callLLM !== 'function') throw new Error('Módulo de IA no disponible');
+      const res = await callLLM(prompt, 1200);
+      window.__lastAiDiagnosis = res;
+      if (box) {
+        const clean = String(res || '').replace(/<script[\s\S]*?<\/script>/gi, '');
+        box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b style="color:#34d399">✨ Diagnóstico Ejecutivo IA</b><button onclick="document.getElementById('ai-diag-result').style.display='none'" style="background:transparent;border:0;color:#cbd5e1;cursor:pointer;font-size:14px">✕</button></div><div style="font-size:12.5px;line-height:1.6">${clean}</div>`;
+      }
+    } catch (e) {
+      if (box) {
+        box.innerHTML = `<b style="color:#fbbf24">⚠️ No se pudo ejecutar la IA:</b> ${String(e.message || e)} — <button onclick="if(typeof switchTab==='function')switchTab('ia')" style="background:#009b7d;color:#fff;border:0;padding:4px 10px;border-radius:6px;cursor:pointer;font-size:11px">Ir a configurar IA / OpenRouter</button>`;
+      }
+    }
+  };
+
+  window.exportarPaqueteProspecto = function() {
+    const val = (id) => (document.getElementById(id)?.value || '').trim();
+    const nombre = val('nombre') || val('mp-nombre') || 'prospecto';
+    const pkg = {
+      exported_at: new Date().toISOString(),
+      prospecto: {
+        nombre,
+        categoria: val('categoria') || val('mp-cat'),
+        ciudad: val('ciudad') || val('mp-ciudad'),
+        direccion: val('direccion'),
+        telefono: val('telefono') || val('mp-tel'),
+        rating: val('rating'),
+        resenas: val('resenas'),
+        web: val('web')
+      },
+      landing_kit: {
+        map_iframe: window.__lkIframe || '',
+        whatsapp_url: document.getElementById('lk-wa-url')?.value || '',
+        faqs: document.getElementById('lk-faqs')?.value || '',
+        productos_servicios: document.getElementById('lk-productos')?.value || ''
+      },
+      lety_ai: window.__lastAgentPayload || null,
+      diagnostico_ia: window.__lastAiDiagnosis || null
+    };
+    const blob = new Blob([JSON.stringify(pkg, null, 2)], { type: 'application/json;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `paquete_${nombre.toLowerCase().replace(/[^a-z0-9]+/g, '_')}.json`;
+    a.click();
+    URL.revokeObjectURL(a.href);
   };
 
   window.__updateProdStatus = function(hasItems, list) {
