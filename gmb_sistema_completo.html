@@ -1613,6 +1613,7 @@ iframe,img,svg{max-width:100%}
   <div class="nav-item" id="nav-seguimiento" onclick="goTo('seguimiento')"><span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></span><span>Seguimiento</span></div>
   <div class="nav-item" id="nav-competencia" onclick="goTo('competencia')"><span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span>Competencia</span><span class="nav-badge">5</span></div>
   <div class="nav-item" id="nav-roi" onclick="goTo('roi')"><span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span><span>Calculadora ROI</span></div>
+  <div class="nav-item" id="nav-bulk" onclick="goTo('bulk')"><span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></span><span>Análisis Bulk</span><span class="nav-badge" id="bulk-nav-badge" style="display:none">0</span></div>
   <div class="sidebar-section">Reputación</div>
   <div class="nav-item" id="nav-reputacion" onclick="goTo('reputacion')"><span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><span>Reputación</span></div>
   <div class="nav-item" id="nav-resenas" onclick="goTo('resenas')"><span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h.01"/><path d="M12 10h.01"/><path d="M16 10h.01"/></svg></span><span>Reseñas</span></div>
@@ -4512,6 +4513,40 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
         </div>
 
+        <div style="margin-top:14px;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--surface-2)">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+            <label class="label" style="margin:0">🎨 Colores de marca (del logo) <span id="lk-color-status" style="font-weight:700;color:#64748b;margin-left:6px">Por defecto (puedes editarlos o auto-detectar)</span></label>
+            <button class="btn btn-ghost btn-sm" type="button" onclick="autoDetectarColoresLogo()">🎯 Auto-detectar del logo</button>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end">
+            <div class="field" style="margin:0">
+              <label class="label" style="font-size:11px">URL del logo (opcional)</label>
+              <input class="input" id="lk-logo-url" placeholder="https://.../logo.png" oninput="updateLandingKit()">
+            </div>
+            <div class="field" style="margin:0">
+              <label class="label" style="font-size:11px">Primario</label>
+              <div style="display:flex;gap:6px;align-items:center">
+                <input type="color" id="lk-color-primary" value="#0f172a" onchange="syncColorHex('primary')" style="width:36px;height:34px;border:1px solid var(--border);border-radius:6px;padding:2px;background:#fff;cursor:pointer">
+                <input class="input" id="lk-color-primary-hex" value="#0f172a" oninput="syncColorPicker('primary')" style="font-family:monospace;font-size:12px">
+              </div>
+            </div>
+            <div class="field" style="margin:0">
+              <label class="label" style="font-size:11px">Secundario</label>
+              <div style="display:flex;gap:6px;align-items:center">
+                <input type="color" id="lk-color-secondary" value="#00b896" onchange="syncColorHex('secondary')" style="width:36px;height:34px;border:1px solid var(--border);border-radius:6px;padding:2px;background:#fff;cursor:pointer">
+                <input class="input" id="lk-color-secondary-hex" value="#00b896" oninput="syncColorPicker('secondary')" style="font-family:monospace;font-size:12px">
+              </div>
+            </div>
+            <div class="field" style="margin:0">
+              <label class="label" style="font-size:11px">Acento / Botón CTA</label>
+              <div style="display:flex;gap:6px;align-items:center">
+                <input type="color" id="lk-color-accent" value="#16a34a" onchange="syncColorHex('accent')" style="width:36px;height:34px;border:1px solid var(--border);border-radius:6px;padding:2px;background:#fff;cursor:pointer">
+                <input class="input" id="lk-color-accent-hex" value="#16a34a" oninput="syncColorPicker('accent')" style="font-family:monospace;font-size:12px">
+              </div>
+            </div>
+          </div>
+        </div>
+
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:14px">
           <div class="field" style="margin:0">
             <label class="label">❓ Preguntas y Respuestas (FAQs locales)</label>
@@ -4521,6 +4556,125 @@ document.addEventListener('DOMContentLoaded', () => {
             <label class="label">🛍 Productos y Servicios <span id="lk-prod-status" style="font-weight:700;color:#d97706"></span></label>
             <textarea class="input" id="lk-productos" rows="5" placeholder="Lista los productos o servicios principales (uno por línea)..."></textarea>
           </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ANÁLISIS BULK (EXCEL / CSV / GOOGLE SHEETS) -->
+  <div id="sec-bulk" class="sv">
+    <div style="background:linear-gradient(135deg,#0f172a,#1e293b);padding:20px 24px;border-bottom:1px solid rgba(255,255,255,.08)">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;max-width:1280px;margin:0 auto">
+        <div>
+          <h1 style="font-size:18px;font-weight:800;color:#fff;margin:0">📂 Análisis Bulk de Bases de Datos</h1>
+          <p style="font-size:12px;color:#cbd5e1;margin:4px 0 0">Importa tu Excel/CSV (ej. 500 empresas), limpia duplicados, separa por categorías y características, genera páginas demo, agentes Lety.ai e informes ejecutivos.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-ghost btn-sm" type="button" onclick="descargarPlantillaBulkCSV()" style="color:#fff;border-color:rgba(255,255,255,.25)">⬇ Plantilla CSV</button>
+          <button class="btn btn-ghost btn-sm" type="button" onclick="exportarBulkCSV()" style="color:#fff;border-color:rgba(255,255,255,.25)">⬇ CSV limpio</button>
+          <button class="btn btn-ghost btn-sm" type="button" onclick="exportarBulkJSON()" style="color:#fff;border-color:rgba(255,255,255,.25)">⬇ JSON</button>
+          <button class="btn btn-primary btn-sm" type="button" onclick="generarInformeBulk()" style="background:#00b896;border-color:#00b896">📄 Informe Ejecutivo Bulk</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="dash-pad" style="max-width:1280px;margin:0 auto;padding:18px 20px">
+      <!-- IMPORTAR -->
+      <div class="card" style="margin-bottom:14px">
+        <div class="card-header" style="flex-wrap:wrap;gap:10px">
+          <div>
+            <div class="card-title" style="font-size:14px">1. Importar base de datos (CSV, TSV o pegar desde Excel / Google Sheets)</div>
+            <p style="font-size:12px;color:var(--text-3);margin:3px 0 0">Detecta automáticamente columnas como Empresa, Categoría, Ciudad, Departamento, Dirección, Teléfono, Sitio Web, Email, Validación WA/Email, Maps, Diagnóstico, Email 1/2/3 y Mensaje WhatsApp.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <select class="input" id="bulk-country-code" style="width:auto;padding:5px 8px;font-size:11.5px;font-weight:700">
+              <option value="57">CO +57</option>
+              <option value="52">MX +52</option>
+              <option value="34">ES +34</option>
+              <option value="56">CL +56</option>
+              <option value="54">AR +54</option>
+              <option value="51">PE +51</option>
+              <option value="593">EC +593</option>
+              <option value="1">US +1</option>
+            </select>
+            <label class="btn btn-ghost btn-sm" style="cursor:pointer;margin:0">
+              📤 Subir CSV / TSV
+              <input type="file" id="bulk-file-input" accept=".csv,.tsv,.txt" style="display:none" onchange="cargarArchivoBulk(event)">
+            </label>
+            <button class="btn btn-ghost btn-sm" type="button" onclick="cargarDemoBulk()">🧪 Cargar ejemplo</button>
+            <button class="btn btn-primary btn-sm" type="button" onclick="procesarTextoBulk()">⚡ Procesar base</button>
+            <button class="btn btn-ghost btn-sm" type="button" onclick="limpiarBaseBulk()" title="Vaciar tabla">🗑</button>
+          </div>
+        </div>
+        <textarea class="input" id="bulk-paste" rows="4" placeholder="Copia las filas desde Excel o Google Sheets (con encabezados) y pégalas aquí... o sube un archivo .csv"></textarea>
+        <div id="bulk-status" style="display:none;margin-top:10px;padding:10px 12px;border-radius:10px;font-size:12px;background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0"></div>
+      </div>
+
+      <!-- KPIs -->
+      <div id="bulk-kpis" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:14px">
+        <div class="card" style="padding:12px 14px"><div style="font-size:11px;color:var(--text-3);font-weight:700">TOTAL FILAS</div><div id="bk-total" style="font-size:22px;font-weight:800;color:#0f172a">0</div><div id="bk-total-sub" style="font-size:11px;color:#64748b">Únicos: 0</div></div>
+        <div class="card" style="padding:12px 14px"><div style="font-size:11px;color:var(--text-3);font-weight:700">DUPLICADOS</div><div id="bk-dups" style="font-size:22px;font-weight:800;color:#d97706">0</div><div id="bk-dups-sub" style="font-size:11px;color:#64748b">Por nombre / dominio</div></div>
+        <div class="card" style="padding:12px 14px"><div style="font-size:11px;color:var(--text-3);font-weight:700">WA POSITIVO</div><div id="bk-wa" style="font-size:22px;font-weight:800;color:#059669">0</div><div id="bk-wa-sub" style="font-size:11px;color:#64748b">Listos para WhatsApp</div></div>
+        <div class="card" style="padding:12px 14px"><div style="font-size:11px;color:var(--text-3);font-weight:700">EMAIL POSITIVO</div><div id="bk-email" style="font-size:22px;font-weight:800;color:#2563eb">0</div><div id="bk-email-sub" style="font-size:11px;color:#64748b">Listos para secuencia</div></div>
+        <div class="card" style="padding:12px 14px"><div style="font-size:11px;color:var(--text-3);font-weight:700">SIN WEB (OPORT.)</div><div id="bk-noweb" style="font-size:22px;font-weight:800;color:#dc2626">0</div><div id="bk-noweb-sub" style="font-size:11px;color:#64748b">Alta prioridad landing</div></div>
+        <div class="card" style="padding:12px 14px"><div style="font-size:11px;color:var(--text-3);font-weight:700">ALERTAS CALIDAD</div><div id="bk-recycled" style="font-size:22px;font-weight:800;color:#7c3aed">0</div><div style="font-size:11px;color:#64748b">Contactos reciclados</div></div>
+      </div>
+
+      <!-- LIMPIEZA, CATEGORÍAS Y FILTROS -->
+      <div class="card" style="margin-bottom:14px">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+          <div style="font-size:13px;font-weight:800;color:#0f172a">2. Limpieza, categorías y características</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button class="btn btn-primary btn-sm" type="button" onclick="quitarDuplicadosBulk()">🧹 Quitar duplicados</button>
+            <button class="btn btn-ghost btn-sm" type="button" onclick="resetFiltrosBulk()">↺ Reset filtros</button>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:10px">
+          <input class="input" id="bulk-search" placeholder="🔍 Buscar empresa, ciudad, email, contacto..." oninput="renderBulkTabla(1)">
+          <select class="input" id="bulk-filter-cat" onchange="renderBulkTabla(1)"><option value="">Todas las categorías</option></select>
+          <select class="input" id="bulk-filter-city" onchange="renderBulkTabla(1)"><option value="">Todas las ciudades</option></select>
+          <select class="input" id="bulk-filter-dept" onchange="renderBulkTabla(1)"><option value="">Todos los departamentos</option></select>
+        </div>
+
+        <div id="bulk-feature-chips" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+          <button class="btn btn-ghost btn-sm bulk-chip active" data-feat="all" onclick="setBulkFeature('all')">Todos</button>
+          <button class="btn btn-ghost btn-sm bulk-chip" data-feat="unique" onclick="setBulkFeature('unique')">✅ Solo únicos</button>
+          <button class="btn btn-ghost btn-sm bulk-chip" data-feat="wa_ok" onclick="setBulkFeature('wa_ok')">💬 WA Positivo</button>
+          <button class="btn btn-ghost btn-sm bulk-chip" data-feat="email_ok" onclick="setBulkFeature('email_ok')">📧 Email Positivo</button>
+          <button class="btn btn-ghost btn-sm bulk-chip" data-feat="both_ok" onclick="setBulkFeature('both_ok')">⭐ WA + Email</button>
+          <button class="btn btn-ghost btn-sm bulk-chip" data-feat="no_web" onclick="setBulkFeature('no_web')">🔥 Sin Sitio Web</button>
+          <button class="btn btn-ghost btn-sm bulk-chip" data-feat="has_web" onclick="setBulkFeature('has_web')">🌐 Con Sitio Web</button>
+          <button class="btn btn-ghost btn-sm bulk-chip" data-feat="gmb_ok" onclick="setBulkFeature('gmb_ok')">📍 GMB Verificada</button>
+          <button class="btn btn-ghost btn-sm bulk-chip" data-feat="dup" onclick="setBulkFeature('dup')">⚠️ Duplicados</button>
+          <button class="btn btn-ghost btn-sm bulk-chip" data-feat="recycled" onclick="setBulkFeature('recycled')">♻️ Contacto reciclado</button>
+        </div>
+
+        <div id="bulk-cat-pills" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+      </div>
+
+      <!-- TABLA -->
+      <div class="card" style="padding:0;overflow:hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:8px">
+          <div style="font-size:13px;font-weight:800;color:#0f172a">3. Prospectos listos (<span id="bulk-showing-count">0</span>)</div>
+          <div id="bulk-pagination" style="display:flex;gap:6px;align-items:center;font-size:12px"></div>
+        </div>
+        <div style="overflow-x:auto">
+          <table style="width:100%;border-collapse:collapse;font-size:12px;min-width:960px">
+            <thead>
+              <tr style="background:#f8fafc;color:#475569;text-align:left;border-bottom:1px solid var(--border)">
+                <th style="padding:10px 12px">Empresa / Categoría</th>
+                <th style="padding:10px 10px">Ciudad / Dpto</th>
+                <th style="padding:10px 10px">Contacto / Validación</th>
+                <th style="padding:10px 10px">Estado GMB / Oportunidad</th>
+                <th style="padding:10px 12px">Acciones conectadas</th>
+              </tr>
+            </thead>
+            <tbody id="bulk-tbody">
+              <tr><td colspan="5" style="padding:36px 20px;text-align:center;color:#64748b">Sube un archivo CSV/TSV, pega tus filas de Excel arriba o pulsa <b>🧪 Cargar ejemplo</b> para empezar.</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </div>
@@ -5174,6 +5328,7 @@ ${mid.length > 0 ? `
   GMB Prospector PRO<br>
   Este informe es confidencial y fue generado específicamente para ${nombre}
 </div>
+
 </body></html>`;
 
   const blob = new Blob([html], {type:'text/html;charset=utf-8'});
@@ -7294,6 +7449,7 @@ function procesarJSONExtension(raw) {
 
   // Guardar en historial de importaciones
   guardarHistorialImport(data);
+  if (typeof window.__applyBrandColors === 'function') { window.__applyBrandColors(gmb.branding?.colors || gmb.brand_colors, gmb.branding?.logo || gmb.logo || ''); }
 
   // Ir al tab de calificación para ver el resultado
   if (typeof switchTab === 'function') switchTab('prospecto');
@@ -7367,6 +7523,9 @@ function aplicarJSONWeb(w) {
   }
   if (typeof window.__updateProdStatus === 'function') {
     window.__updateProdStatus(!!w.has_products_services, w.items_detected || []);
+  }
+  if (typeof window.__applyBrandColors === 'function') {
+    window.__applyBrandColors(w.brand_colors || w.branding?.colors, w.logo || w.branding?.logo || '');
   }
   if (typeof window.syncLandingKit === 'function') window.syncLandingKit();
   mostrarEstadoImport('ok', `✅ Datos de la página web <strong>${escHtml(w.domain || w.url || '')}</strong> aplicados en <strong>SEO On-Page</strong> (sin borrar tu ficha GMB).`);
@@ -12439,6 +12598,7 @@ window.goTo = function(id) {
   if (id==='seguimiento' && typeof renderSeguimiento==='function') setTimeout(renderSeguimiento,50);
   if (id==='competencia' && typeof renderCompetencia==='function') setTimeout(renderCompetencia,50);
   if (id==='roi' && typeof actualizarROI==='function') setTimeout(actualizarROI,50);
+  if (id==='bulk' && typeof initBulkModule==='function') setTimeout(initBulkModule,30);
   if (id==='mensajes') syncGMB();
   if (id==='agencia' && typeof cargarAgencia==='function') { cargarAgencia(); typeof agencyLivePreview==='function' && agencyLivePreview(); }
   if (id==='mcp' && typeof initMcpModule==='function') initMcpModule();
@@ -13421,7 +13581,8 @@ function switchTabGEO() { masterSwitchTab('geo'); }
       `\n2. WHATSAPP PERSONALIZADO:\n${waUrl || '(Sin teléfono configurado)'}`,
       `\n3. TRANSICIONES Y EFECTOS (respetar prefers-reduced-motion):\n- ${fx.join('\n- ') || 'Ninguno'}`,
       `\n4. PREGUNTAS Y RESPUESTAS (FAQs):\n${faqs || '(Completar FAQs)'}`,
-      `\n5. PRODUCTOS Y SERVICIOS:\n${prodSection}`
+      `\n5. PRODUCTOS Y SERVICIOS:\n${prodSection}`,
+      `\n6. COLORES DE MARCA (DEL LOGO):\n${(typeof window.__getLandingColors === 'function') ? (() => { const col = window.__getLandingColors(); return `Primario: ${col.primary} · Secundario: ${col.secondary} · Acento/CTA: ${col.accent}${col.logo ? `\nLogo: ${col.logo}` : ''}\nSigue estrictamente esta línea visual (header, hero, botones, badges y footer) con alto contraste legible (WCAG AA).`; })() : 'Identificar los colores reales del logo del negocio.'}`
     ].join('\n');
     await navigator.clipboard.writeText(prompt);
     if (typeof showToast === 'function') showToast('🚀 Kit / Prompt Landing copiado');
@@ -13450,7 +13611,8 @@ function switchTabGEO() { masterSwitchTab('geo'); }
       : '';
     const snippet = `<!-- KIT UNIVERSAL PARA CUALQUIER WEB (HTML / WordPress / Elementor / GEO / Landing) -->
 <style>
-  .lr-block{max-width:960px;margin:32px auto;padding:0 16px;font-family:system-ui,Arial,sans-serif;color:#0f172a}
+  :root{--lr-primary:${(window.__getLandingColors?.().primary) || '#0f172a'};--lr-secondary:${(window.__getLandingColors?.().secondary) || '#00b896'};--lr-accent:${(window.__getLandingColors?.().accent) || '#16a34a'}}
+  .lr-block{max-width:960px;margin:32px auto;padding:0 16px;font-family:system-ui,Arial,sans-serif;color:var(--lr-primary)}
   .lr-grid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
   .lr-card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:14px;${useHover ? 'transition:transform .2s ease,box-shadow .2s ease;' : ''}}
   ${useHover ? '.lr-card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(15,23,42,.08)}' : ''}
@@ -13458,7 +13620,7 @@ function switchTabGEO() { masterSwitchTab('geo'); }
   .lr-faq-item summary{cursor:pointer;font-weight:700;list-style:none}
   .lr-faq-item p{margin:8px 0 0;color:#334155;line-height:1.5}
   ${useFade ? '.lr-fade{opacity:0;transform:translateY(16px);transition:opacity .45s ease,transform .45s ease}.lr-fade.lr-in{opacity:1;transform:none}' : ''}
-  .lr-wa-float{position:fixed;right:20px;bottom:20px;background:#16a34a;color:#fff;text-decoration:none;font-weight:700;padding:13px 18px;border-radius:999px;box-shadow:0 8px 24px rgba(22,163,74,.35);z-index:9999;${useHover ? 'transition:transform .2s ease;' : ''}${useWaPulse ? 'animation:lrPulse 2.2s infinite;' : ''}}
+  .lr-wa-float{position:fixed;right:20px;bottom:20px;background:var(--lr-accent,#16a34a);color:#fff;text-decoration:none;font-weight:700;padding:13px 18px;border-radius:999px;box-shadow:0 8px 24px rgba(22,163,74,.35);z-index:9999;${useHover ? 'transition:transform .2s ease;' : ''}${useWaPulse ? 'animation:lrPulse 2.2s infinite;' : ''}}
   .lr-wa-float:hover{transform:scale(1.05)}
   ${useWaPulse ? '@keyframes lrPulse{0%,100%{box-shadow:0 0 0 0 rgba(22,163,74,.45)}70%{box-shadow:0 0 0 14px rgba(22,163,74,0)}}' : ''}
   @media(prefers-reduced-motion:reduce){.lr-fade,.lr-card,.lr-wa-float{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}}
@@ -13544,7 +13706,9 @@ ${useFade ? `<script>(function(){var els=document.querySelectorAll('.lr-fade');i
       const ls = b.split('\n').map((x) => x.trim()).filter(Boolean);
       return `<details style="background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:12px 14px;margin-bottom:8px"><summary style="cursor:pointer;font-weight:700">${esc(ls[0] || '')}</summary><p style="margin:8px 0 0;color:#475569">${esc(ls.slice(1).join(' '))}</p></details>`;
     }).join('');
-    const html = `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(nombre)} · ${esc(cat)} en ${esc(ciudad)}</title><style>body{margin:0;font-family:system-ui,Arial,sans-serif;background:#f8fafc;color:#0f172a;line-height:1.5}.hero{background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;padding:56px 20px;text-align:center}.wrap{max-width:960px;margin:0 auto;padding:28px 20px}.cta{display:inline-block;background:#00b896;color:#fff;text-decoration:none;font-weight:700;padding:13px 24px;border-radius:999px;margin:8px 6px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:18px;transition:transform .2s}.card:hover{transform:translateY(-3px)}.wa{position:fixed;right:20px;bottom:20px;background:#16a34a;color:#fff;padding:13px 18px;border-radius:999px;text-decoration:none;font-weight:700;box-shadow:0 8px 24px rgba(22,163,74,.35)}</style></head><body><section class="hero"><div style="display:inline-block;background:rgba(0,184,150,.18);color:#34d399;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:700;margin-bottom:12px">${rating ? esc(rating) + ' ★ · ' + esc(resenas || '0') + ' reseñas en Google' : 'Demo Local · ' + esc(ciudad)}</div><h1 style="margin:0 0 10px;font-size:34px">${esc(nombre)}</h1><p style="margin:0 auto 18px;max-width:600px;color:#cbd5e1">${esc(cat)} en ${esc(ciudad)}. Atención rápida, confiable y contacto directo sin intermediarios.</p><a class="cta" href="${esc(waUrl)}" target="_blank">💬 Escribir por WhatsApp</a>${tel ? `<a class="cta" style="background:rgba(255,255,255,.12)" href="tel:${esc(tel)}">📞 Llamar</a>` : ''}</section><div class="wrap"><h2>Productos y Servicios</h2><div class="grid">${items.map((x) => `<div class="card"><b>${esc(x)}</b></div>`).join('')}</div>${faqHtml ? `<h2 style="margin-top:32px">Preguntas Frecuentes</h2>${faqHtml}` : ''}${window.__lkIframe ? `<h2 style="margin-top:32px">Ubicación</h2>${window.__lkIframe}` : ''}</div><footer style="background:#0f172a;color:#cbd5e1;text-align:center;padding:24px 16px;margin-top:32px;font-size:13px"><b style="color:#fff">${esc(nombre)}</b>${dir ? ' · ' + esc(dir) : ''}${tel ? ' · ' + esc(tel) : ''}</footer><a class="wa" href="${esc(waUrl)}" target="_blank">WhatsApp</a></body></html>`;
+    const col = (typeof window.__getLandingColors === 'function') ? window.__getLandingColors() : { primary: '#0f172a', secondary: '#00b896', accent: '#16a34a', logo: '' };
+    const logoTag = col.logo ? `<img src="${esc(col.logo)}" alt="Logo ${esc(nombre)}" style="max-height:64px;max-width:180px;object-fit:contain;margin:0 auto 14px;display:block;border-radius:10px;background:rgba(255,255,255,.92);padding:6px 10px">` : '';
+    const html = `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(nombre)} · ${esc(cat)} en ${esc(ciudad)}</title><style>body{margin:0;font-family:system-ui,Arial,sans-serif;background:#f8fafc;color:#0f172a;line-height:1.5}.hero{background:linear-gradient(135deg,${col.primary},${col.secondary});color:#fff;padding:56px 20px;text-align:center}.wrap{max-width:960px;margin:0 auto;padding:28px 20px}.cta{display:inline-block;background:${col.accent};color:#fff;text-decoration:none;font-weight:700;padding:13px 24px;border-radius:999px;margin:8px 6px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:18px;transition:transform .2s}.card:hover{transform:translateY(-3px)}.wa{position:fixed;right:20px;bottom:20px;background:#16a34a;color:#fff;padding:13px 18px;border-radius:999px;text-decoration:none;font-weight:700;box-shadow:0 8px 24px rgba(22,163,74,.35)}</style></head><body><section class="hero">${logoTag}<div style="display:inline-block;background:rgba(0,184,150,.18);color:#34d399;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:700;margin-bottom:12px">${rating ? esc(rating) + ' ★ · ' + esc(resenas || '0') + ' reseñas en Google' : 'Demo Local · ' + esc(ciudad)}</div><h1 style="margin:0 0 10px;font-size:34px">${esc(nombre)}</h1><p style="margin:0 auto 18px;max-width:600px;color:#cbd5e1">${esc(cat)} en ${esc(ciudad)}. Atención rápida, confiable y contacto directo sin intermediarios.</p><a class="cta" href="${esc(waUrl)}" target="_blank">💬 Escribir por WhatsApp</a>${tel ? `<a class="cta" style="background:rgba(255,255,255,.12)" href="tel:${esc(tel)}">📞 Llamar</a>` : ''}</section><div class="wrap"><h2>Productos y Servicios</h2><div class="grid">${items.map((x) => `<div class="card"><b>${esc(x)}</b></div>`).join('')}</div>${faqHtml ? `<h2 style="margin-top:32px">Preguntas Frecuentes</h2>${faqHtml}` : ''}${window.__lkIframe ? `<h2 style="margin-top:32px">Ubicación</h2>${window.__lkIframe}` : ''}</div><footer style="background:${col.primary};color:#cbd5e1;text-align:center;padding:24px 16px;margin-top:32px;font-size:13px"><b style="color:#fff">${esc(nombre)}</b>${dir ? ' · ' + esc(dir) : ''}${tel ? ' · ' + esc(tel) : ''}</footer><a class="wa" href="${esc(waUrl)}" target="_blank">WhatsApp</a></body></html>`;
     const w = window.open('', '_blank');
     if (w) { w.document.open(); w.document.write(html); w.document.close(); }
     else alert('Permite ventanas emergentes para ver la vista previa Demo.');
@@ -13641,5 +13805,721 @@ ${useFade ? `<script>(function(){var els=document.querySelectorAll('.lr-fade');i
   });
 })();
 </script>
+<script>
+/* ══ COLORES DE MARCA (LOGO) + MÓDULO ANÁLISIS BULK ══ */
+(function() {
+  const escH = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const normKey = (s) => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  const isHex = (v) => /^#[0-9a-fA-F]{6}$/.test(String(v || '').trim());
+
+  // ── Logo Brand Color Helpers ──
+  window.syncColorHex = function(kind) {
+    const picker = document.getElementById('lk-color-' + kind);
+    const hex = document.getElementById('lk-color-' + kind + '-hex');
+    if (picker && hex) hex.value = picker.value;
+    if (typeof window.updateLandingKit === 'function') window.updateLandingKit();
+  };
+  window.syncColorPicker = function(kind) {
+    const picker = document.getElementById('lk-color-' + kind);
+    const hex = document.getElementById('lk-color-' + kind + '-hex');
+    if (picker && hex && isHex(hex.value)) picker.value = hex.value;
+  };
+  window.__getLandingColors = function() {
+    const getC = (kind, fallback) => {
+      const hx = (document.getElementById('lk-color-' + kind + '-hex')?.value || document.getElementById('lk-color-' + kind)?.value || fallback).trim();
+      return isHex(hx) ? hx : fallback;
+    };
+    return {
+      primary: getC('primary', '#0f172a'),
+      secondary: getC('secondary', '#00b896'),
+      accent: getC('accent', '#16a34a'),
+      logo: (document.getElementById('lk-logo-url')?.value || '').trim()
+    };
+  };
+  window.__applyBrandColors = function(colors, logoUrl) {
+    const logoInput = document.getElementById('lk-logo-url');
+    if (logoInput && logoUrl && /^https?:\/\//i.test(logoUrl)) logoInput.value = logoUrl;
+    const status = document.getElementById('lk-color-status');
+    const setPair = (kind, val) => {
+      if (!isHex(val)) return false;
+      const p = document.getElementById('lk-color-' + kind);
+      const h = document.getElementById('lk-color-' + kind + '-hex');
+      if (p) p.value = val;
+      if (h) h.value = val;
+      return true;
+    };
+    if (colors && (colors.primary || (Array.isArray(colors.palette) && colors.palette.length))) {
+      const pal = Array.isArray(colors.palette) ? colors.palette : [];
+      setPair('primary', colors.primary || pal[0]);
+      setPair('secondary', colors.secondary || pal[1] || colors.primary || pal[0]);
+      setPair('accent', colors.accent || pal[2] || colors.secondary || pal[1]);
+      if (status) {
+        status.textContent = `✅ Detectados del logo (${colors.source || 'auto'})`;
+        status.style.color = '#059669';
+      }
+    } else if (status) {
+      status.textContent = '⚠️ No detectados automáticamente (edítalos o pulsa Auto-detectar)';
+      status.style.color = '#d97706';
+    }
+  };
+  window.autoDetectarColoresLogo = function() {
+    const url = (document.getElementById('lk-logo-url')?.value || '').trim();
+    const status = document.getElementById('lk-color-status');
+    if (!url || !/^https?:\/\//i.test(url)) {
+      alert('Pega primero la URL real del logo (https://.../logo.png) para intentar extraer sus colores.');
+      return;
+    }
+    if (status) { status.textContent = '⏳ Analizando logo...'; status.style.color = '#64748b'; }
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = function() {
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = 48; canvas.height = 48;
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        ctx.drawImage(img, 0, 0, 48, 48);
+        const data = ctx.getImageData(0, 0, 48, 48).data;
+        const buckets = new Map();
+        const toHex = (r, g, b) => '#' + [r, g, b].map((v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
+        for (let i = 0; i < data.length; i += 4) {
+          if (data[i + 3] < 140) continue;
+          const r = data[i], g = data[i + 1], b = data[i + 2];
+          const max = Math.max(r, g, b), min = Math.min(r, g, b);
+          const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+          const sat = max === 0 ? 0 : (max - min) / max;
+          if (lum > 240 || lum < 18 || (sat < 0.18 && (lum > 205 || lum < 45))) continue;
+          const key = toHex(Math.round(r / 24) * 24, Math.round(g / 24) * 24, Math.round(b / 24) * 24);
+          buckets.set(key, (buckets.get(key) || 0) + (1 + sat));
+        }
+        const pal = Array.from(buckets.entries()).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([hx]) => hx);
+        if (pal.length) {
+          window.__applyBrandColors({ primary: pal[0], secondary: pal[1] || pal[0], accent: pal[2] || pal[1] || pal[0], palette: pal, source: 'logo_url' }, url);
+          if (typeof showToast === 'function') showToast('🎨 Colores del logo detectados');
+        } else {
+          if (status) { status.textContent = '⚠️ El logo parece neutro/blanco y negro; ajústalos manualmente.'; status.style.color = '#d97706'; }
+        }
+      } catch (_) {
+        if (status) { status.textContent = '⚠️ El servidor del logo bloquea la lectura (CORS). El prompt pedirá a la IA inspeccionarlo.'; status.style.color = '#d97706'; }
+      }
+    };
+    img.onerror = function() {
+      if (status) { status.textContent = '⚠️ No se pudo leer el logo (CORS o enlace inválido). Puedes elegir los colores manualmente.'; status.style.color = '#d97706'; }
+    };
+    img.src = url;
+  };
+
+  // ── Bulk Analysis State ──
+  const BULK_KEY = 'gmb_bulk_rows_v1';
+  let bulkRows = [];
+  let bulkFeature = 'all';
+  let bulkPage = 1;
+  const BULK_PER_PAGE = 25;
+
+  function saveBulkLocal() {
+    try { localStorage.setItem(BULK_KEY, JSON.stringify(bulkRows.slice(0, 1500))); } catch (_) {}
+  }
+  function loadBulkLocal() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(BULK_KEY) || '[]');
+      if (Array.isArray(saved) && saved.length) bulkRows = saved;
+    } catch (_) {}
+  }
+
+  function detectDelimiter(text) {
+    const first = (text.split(/\r?\n/)[0] || '');
+    const tabs = (first.match(/\t/g) || []).length;
+    const semis = (first.match(/;/g) || []).length;
+    const commas = (first.match(/,/g) || []).length;
+    if (tabs >= semis && tabs >= commas && tabs > 0) return '\t';
+    if (semis >= commas && semis > 0) return ';';
+    return ',';
+  }
+
+  function parseDelimited(text, delim) {
+    const rows = [];
+    let row = [];
+    let field = '';
+    let inQuotes = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      const next = text[i + 1];
+      if (inQuotes) {
+        if (ch === '"' && next === '"') { field += '"'; i++; }
+        else if (ch === '"') inQuotes = false;
+        else field += ch;
+      } else {
+        if (ch === '"') inQuotes = true;
+        else if (ch === delim) { row.push(field.trim()); field = ''; }
+        else if (ch === '\n' || (ch === '\r' && next === '\n')) {
+          if (ch === '\r') i++;
+          row.push(field.trim());
+          if (row.some((c) => c !== '')) rows.push(row);
+          row = []; field = '';
+        } else if (ch === '\r') {
+          row.push(field.trim());
+          if (row.some((c) => c !== '')) rows.push(row);
+          row = []; field = '';
+        } else field += ch;
+      }
+    }
+    row.push(field.trim());
+    if (row.some((c) => c !== '')) rows.push(row);
+    return rows;
+  }
+
+  function findCol(headers, candidates) {
+    const normH = headers.map((h) => normKey(h));
+    for (const c of candidates) {
+      const idx = normH.indexOf(normKey(c));
+      if (idx !== -1) return idx;
+    }
+    for (const c of candidates) {
+      const nc = normKey(c);
+      const idx = normH.findIndex((h) => h.includes(nc));
+      if (idx !== -1) return idx;
+    }
+    return -1;
+  }
+
+  function cleanDomain(u) {
+    if (!u) return '';
+    try {
+      const withProto = /^https?:\/\//i.test(u) ? u : 'https://' + u;
+      return new URL(withProto).hostname.replace(/^www\./i, '').toLowerCase();
+    } catch (_) {
+      return String(u).toLowerCase().replace(/^https?:\/\/(www\.)?/i, '').split('/')[0];
+    }
+  }
+
+  function normalizePhone(raw) {
+    const cc = (document.getElementById('bulk-country-code')?.value || '57').replace(/\D/g, '');
+    const digits = String(raw || '').replace(/\D/g, '');
+    if (!digits) return '';
+    if (digits.startsWith(cc) && digits.length >= cc.length + 7) return digits;
+    if (digits.length === 10 || (cc !== '1' && digits.length >= 7 && digits.length <= 10)) return cc + digits;
+    return digits;
+  }
+
+  function analyzeBulkQuality() {
+    const nameSeen = new Map();
+    const domainSeen = new Map();
+    const contactCount = new Map();
+    bulkRows.forEach((r) => {
+      const cn = normKey(r.contacto);
+      if (cn && cn.length > 3) contactCount.set(cn, (contactCount.get(cn) || 0) + 1);
+    });
+    bulkRows.forEach((r, idx) => {
+      const nk = normKey(r.empresa);
+      const dk = cleanDomain(r.web);
+      const isNameDup = nk && nameSeen.has(nk);
+      const isDomDup = dk && !/(facebook|instagram|wa\.me|whatsapp|google\.com|linktr)/.test(dk) && domainSeen.has(dk);
+      r._dup = !!(isNameDup || isDomDup);
+      r._dupReason = isNameDup ? 'Nombre repetido' : isDomDup ? 'Dominio repetido' : '';
+      if (nk && !nameSeen.has(nk)) nameSeen.set(nk, idx);
+      if (dk && !domainSeen.has(dk)) domainSeen.set(dk, idx);
+      const cn = normKey(r.contacto);
+      r._contactRecycled = !!(cn && (contactCount.get(cn) || 0) >= 4);
+      r._waOk = /positivo|valido|válido|activo|si|sí|ok/i.test(r.val_wa) || /^https?:\/\/(wa\.me|api\.whatsapp)/i.test(r.wa_link);
+      r._emailOk = /positivo|valido|válido|activo|ok/i.test(r.val_email) || (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(r.email) && !/negativo|invalido|inválido|rebote/i.test(r.val_email));
+      r._hasWeb = !!(r.web && !/^no\b|^sin\b|^n\/a$/i.test(r.web.trim()));
+      r._gmbOk = /verificad|activa|ok|si|sí/i.test(r.estado_gmb);
+    });
+  }
+
+  function mapRawTableToBulk(matrix) {
+    if (!matrix || matrix.length < 2) return [];
+    const h = matrix[0];
+    const col = {
+      empresa: findCol(h, ['empresa', 'nombre', 'negocio', 'company', 'business', 'razon social']),
+      categoria: findCol(h, ['categoria', 'category', 'nicho', 'sector', 'rubro']),
+      ciudad: findCol(h, ['ciudad', 'city', 'municipio']),
+      depto: findCol(h, ['departamento', 'estado', 'region', 'provincia', 'state']),
+      direccion: findCol(h, ['direccion', 'address', 'ubicacion']),
+      telefono: findCol(h, ['telefono', 'celular', 'whatsapp', 'phone', 'tel']),
+      web: findCol(h, ['sitio web', 'website', 'web', 'url', 'pagina web']),
+      email: findCol(h, ['email corporativo', 'correo', 'email', 'mail']),
+      contacto: findCol(h, ['persona de contacto', 'contacto', 'contact', 'gerente', 'representante']),
+      val_email: findCol(h, ['validacion de email', 'estado email', 'email status']),
+      val_wa: findCol(h, ['validacion de whatsapp', 'estado whatsapp', 'wa status']),
+      wa_link: findCol(h, ['whatsapp enlace directo', 'enlace whatsapp', 'wa link', 'wa_url']),
+      maps_url: findCol(h, ['ficha google maps', 'google maps', 'maps url', 'gmb_url']),
+      estado_gmb: findCol(h, ['estado ficha google maps', 'estado gmb', 'gmb status']),
+      cat_gmb: findCol(h, ['categoria en google maps', 'categoria gmb']),
+      diagnostico: findCol(h, ['diagnostico localrank', 'diagnostico', 'oportunidad', 'notas']),
+      email1: findCol(h, ['email 1', 'email1']),
+      email2: findCol(h, ['email 2', 'email2']),
+      email3: findCol(h, ['email 3', 'email3']),
+      wa_msg: findCol(h, ['mensaje whatsapp', 'whatsapp msg', 'pitch'])
+    };
+    const get = (r, k) => (col[k] >= 0 ? String(r[col[k]] || '').trim() : '');
+    const out = [];
+    for (let i = 1; i < matrix.length; i++) {
+      const r = matrix[i];
+      const empresa = get(r, 'empresa') || String(r[0] || '').trim();
+      if (!empresa) continue;
+      const tel = get(r, 'telefono');
+      const waRaw = get(r, 'wa_link');
+      const phoneNorm = normalizePhone(tel);
+      const wa_msg = get(r, 'wa_msg');
+      const wa_link = waRaw && /^https?:\/\//i.test(waRaw) ? waRaw : (phoneNorm ? `https://wa.me/${phoneNorm}${wa_msg ? '?text=' + encodeURIComponent(wa_msg) : ''}` : '');
+      const ciudad = get(r, 'ciudad');
+      const mapsRaw = get(r, 'maps_url');
+      const maps_url = mapsRaw && /^https?:\/\//i.test(mapsRaw) ? mapsRaw : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(empresa + ' ' + ciudad)}`;
+      out.push({
+        id: 'b_' + Date.now() + '_' + i,
+        empresa,
+        categoria: get(r, 'categoria') || get(r, 'cat_gmb') || 'Sin categoría',
+        ciudad,
+        depto: get(r, 'depto'),
+        direccion: get(r, 'direccion'),
+        telefono: tel,
+        phone_norm: phoneNorm,
+        web: get(r, 'web'),
+        email: get(r, 'email'),
+        contacto: get(r, 'contacto'),
+        val_email: get(r, 'val_email'),
+        val_wa: get(r, 'val_wa'),
+        wa_link,
+        maps_url,
+        estado_gmb: get(r, 'estado_gmb'),
+        cat_gmb: get(r, 'cat_gmb'),
+        diagnostico: get(r, 'diagnostico'),
+        email1: get(r, 'email1'),
+        email2: get(r, 'email2'),
+        email3: get(r, 'email3'),
+        wa_msg
+      });
+    }
+    return out;
+  }
+
+  function showBulkStatus(msg, isErr) {
+    const el = document.getElementById('bulk-status');
+    if (!el) return;
+    el.style.display = 'block';
+    el.style.background = isErr ? '#fef2f2' : '#ecfdf5';
+    el.style.color = isErr ? '#991b1b' : '#065f46';
+    el.style.borderColor = isErr ? '#fecaca' : '#a7f3d0';
+    el.innerHTML = msg;
+  }
+
+  function updateBulkFiltersAndKPIs() {
+    analyzeBulkQuality();
+    const total = bulkRows.length;
+    const dups = bulkRows.filter((r) => r._dup).length;
+    const waOk = bulkRows.filter((r) => r._waOk).length;
+    const emOk = bulkRows.filter((r) => r._emailOk).length;
+    const noWeb = bulkRows.filter((r) => !r._hasWeb).length;
+    const recycled = bulkRows.filter((r) => r._contactRecycled).length;
+    const setT = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+    setT('bk-total', total);
+    setT('bk-total-sub', `Únicos: ${total - dups}`);
+    setT('bk-dups', dups);
+    setT('bk-wa', waOk);
+    setT('bk-email', emOk);
+    setT('bk-noweb', noWeb);
+    setT('bk-recycled', recycled);
+    const badge = document.getElementById('bulk-nav-badge');
+    if (badge) { badge.style.display = total ? 'inline-block' : 'none'; badge.textContent = total; }
+
+    // Categories, Cities, Departments
+    const fillSel = (id, label, values) => {
+      const sel = document.getElementById(id);
+      if (!sel) return;
+      const cur = sel.value;
+      const sorted = Array.from(values).filter(Boolean).sort((a, b) => a.localeCompare(b));
+      sel.innerHTML = `<option value="">${label} (${sorted.length})</option>` + sorted.map((v) => `<option value="${escH(v)}">${escH(v)}</option>`).join('');
+      if (sorted.includes(cur)) sel.value = cur;
+    };
+    const catMap = new Map();
+    const cities = new Set();
+    const depts = new Set();
+    bulkRows.forEach((r) => {
+      catMap.set(r.categoria || 'Sin categoría', (catMap.get(r.categoria || 'Sin categoría') || 0) + 1);
+      if (r.ciudad) cities.add(r.ciudad);
+      if (r.depto) depts.add(r.depto);
+    });
+    fillSel('bulk-filter-cat', 'Todas las categorías', new Set(catMap.keys()));
+    fillSel('bulk-filter-city', 'Todas las ciudades', cities);
+    fillSel('bulk-filter-dept', 'Todos los departamentos', depts);
+
+    const pills = document.getElementById('bulk-cat-pills');
+    if (pills) {
+      pills.innerHTML = Array.from(catMap.entries()).sort((a, b) => b[1] - a[1]).slice(0, 14).map(([cat, cnt]) =>
+        `<button type="button" class="btn btn-ghost btn-sm" style="font-size:11px;padding:3px 9px" onclick="document.getElementById('bulk-filter-cat').value=${JSON.stringify(cat)};renderBulkTabla(1)">${escH(cat)} <b>(${cnt})</b></button>`
+      ).join('');
+    }
+  }
+
+  function getFilteredBulkRows() {
+    const q = normKey(document.getElementById('bulk-search')?.value || '');
+    const cat = document.getElementById('bulk-filter-cat')?.value || '';
+    const city = document.getElementById('bulk-filter-city')?.value || '';
+    const dept = document.getElementById('bulk-filter-dept')?.value || '';
+    return bulkRows.filter((r) => {
+      if (cat && r.categoria !== cat) return false;
+      if (city && r.ciudad !== city) return false;
+      if (dept && r.depto !== dept) return false;
+      if (bulkFeature === 'unique' && r._dup) return false;
+      if (bulkFeature === 'dup' && !r._dup) return false;
+      if (bulkFeature === 'wa_ok' && !r._waOk) return false;
+      if (bulkFeature === 'email_ok' && !r._emailOk) return false;
+      if (bulkFeature === 'both_ok' && !(r._waOk && r._emailOk)) return false;
+      if (bulkFeature === 'no_web' && r._hasWeb) return false;
+      if (bulkFeature === 'has_web' && !r._hasWeb) return false;
+      if (bulkFeature === 'gmb_ok' && !r._gmbOk) return false;
+      if (bulkFeature === 'recycled' && !r._contactRecycled) return false;
+      if (q) {
+        const hay = normKey(`${r.empresa} ${r.categoria} ${r.ciudad} ${r.depto} ${r.email} ${r.contacto} ${r.web} ${r.diagnostico}`);
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }
+
+  window.renderBulkTabla = function(page) {
+    if (typeof page === 'number') bulkPage = page;
+    const rows = getFilteredBulkRows();
+    const showing = document.getElementById('bulk-showing-count');
+    if (showing) showing.textContent = rows.length;
+    const totalPages = Math.max(1, Math.ceil(rows.length / BULK_PER_PAGE));
+    if (bulkPage > totalPages) bulkPage = totalPages;
+    if (bulkPage < 1) bulkPage = 1;
+    const slice = rows.slice((bulkPage - 1) * BULK_PER_PAGE, bulkPage * BULK_PER_PAGE);
+    const tbody = document.getElementById('bulk-tbody');
+    if (tbody) {
+      if (!slice.length) {
+        tbody.innerHTML = '<tr><td colspan="5" style="padding:32px;text-align:center;color:#64748b">No hay filas que coincidan con los filtros actuales.</td></tr>';
+      } else {
+        tbody.innerHTML = slice.map((r) => {
+          const dupBadge = r._dup ? `<span style="background:#fef3c7;color:#92400e;padding:2px 6px;border-radius:6px;font-size:10px;font-weight:700;margin-left:4px">DUP: ${escH(r._dupReason)}</span>` : '';
+          const recBadge = r._contactRecycled ? `<span title="Este nombre de contacto se repite 4+ veces en la base" style="background:#f3e8ff;color:#6b21a8;padding:2px 6px;border-radius:6px;font-size:10px;font-weight:700;margin-left:4px">♻️ Reciclado</span>` : '';
+          const waTag = r._waOk ? '<span style="color:#059669;font-weight:700">WA ✅</span>' : '<span style="color:#94a3b8">WA —</span>';
+          const emTag = r._emailOk ? '<span style="color:#2563eb;font-weight:700">Email ✅</span>' : '<span style="color:#94a3b8">Email —</span>';
+          const webTag = r._hasWeb ? `<a href="${escH(/^https?:\/\//i.test(r.web) ? r.web : 'https://' + r.web)}" target="_blank" style="color:#0f172a;text-decoration:underline">Web</a>` : '<span style="color:#dc2626;font-weight:700">Sin web</span>';
+          const gmbTag = r._gmbOk ? '<span style="color:#059669;font-weight:700">GMB Verificada</span>' : `<span style="color:#d97706;font-weight:600">${escH(r.estado_gmb || 'Sin verificar')}</span>`;
+          return `<tr style="border-bottom:1px solid #f1f5f9;background:${r._dup ? '#fffbeb' : '#fff'}">
+            <td style="padding:10px 12px;vertical-align:top">
+              <div style="font-weight:700;color:#0f172a">${escH(r.empresa)}${dupBadge}</div>
+              <div style="font-size:11px;color:#64748b;margin-top:2px">${escH(r.categoria)} ${r.web ? '· ' + webTag : '· ' + webTag}</div>
+            </td>
+            <td style="padding:10px 10px;vertical-align:top">
+              <div style="color:#0f172a;font-weight:600">${escH(r.ciudad || '—')}</div>
+              <div style="font-size:11px;color:#64748b">${escH(r.depto || '')}</div>
+            </td>
+            <td style="padding:10px 10px;vertical-align:top">
+              <div>${waTag} · ${emTag}</div>
+              <div style="font-size:11px;color:#475569;margin-top:2px">${escH(r.contacto || 'Sin contacto')}${recBadge}</div>
+              ${r.telefono ? `<div style="font-size:11px;color:#64748b">${escH(r.telefono)}</div>` : ''}
+            </td>
+            <td style="padding:10px 10px;vertical-align:top;max-width:240px">
+              <div style="font-size:11px">${gmbTag}</div>
+              <div style="font-size:11px;color:#475569;margin-top:3px;line-height:1.35">${escH((r.diagnostico || '').slice(0, 110))}${(r.diagnostico || '').length > 110 ? '…' : ''}</div>
+            </td>
+            <td style="padding:10px 12px;vertical-align:top">
+              <div style="display:flex;gap:4px;flex-wrap:wrap">
+                <button class="btn btn-primary btn-sm" style="padding:4px 7px;font-size:10.5px" onclick="cargarBulkEnApp('${r.id}','app')" title="Cargar en Calificación, Auditoría y Mensajes Pro">⚡ App</button>
+                <button class="btn btn-ghost btn-sm" style="padding:4px 7px;font-size:10.5px" onclick="cargarBulkEnApp('${r.id}','demo')" title="Abrir vista previa de Página Demo">🌐 Página</button>
+                <button class="btn btn-ghost btn-sm" style="padding:4px 7px;font-size:10.5px" onclick="cargarBulkEnApp('${r.id}','lety')" title="Generar Agente Lety.ai">🤖 Lety.ai</button>
+                <button class="btn btn-ghost btn-sm" style="padding:4px 7px;font-size:10.5px" onclick="generarInformeIndividualBulk('${r.id}')" title="Crear informe imprimible de este prospecto">📄 Informe</button>
+                ${r.wa_link ? `<a class="btn btn-ghost btn-sm" style="padding:4px 7px;font-size:10.5px;text-decoration:none" href="${escH(r.wa_link)}" target="_blank" title="Abrir WhatsApp">💬 WA</a>` : ''}
+                ${r.maps_url ? `<a class="btn btn-ghost btn-sm" style="padding:4px 7px;font-size:10.5px;text-decoration:none" href="${escH(r.maps_url)}" target="_blank" title="Abrir en Google Maps">📍</a>` : ''}
+                ${r.email1 || r.email ? `<button class="btn btn-ghost btn-sm" style="padding:4px 7px;font-size:10.5px" onclick="copiarEmailBulk('${r.id}')" title="Copiar secuencia de email">📧</button>` : ''}
+              </div>
+            </td>
+          </tr>`;
+        }).join('');
+      }
+    }
+    const pag = document.getElementById('bulk-pagination');
+    if (pag) {
+      pag.innerHTML = `<button class="btn btn-ghost btn-sm" ${bulkPage <= 1 ? 'disabled' : ''} onclick="renderBulkTabla(${bulkPage - 1})">←</button>
+        <span style="color:#475569">Pág. <b>${bulkPage}</b> / ${totalPages}</span>
+        <button class="btn btn-ghost btn-sm" ${bulkPage >= totalPages ? 'disabled' : ''} onclick="renderBulkTabla(${bulkPage + 1})">→</button>`;
+    }
+  };
+
+  window.setBulkFeature = function(feat) {
+    bulkFeature = feat;
+    document.querySelectorAll('.bulk-chip').forEach((b) => {
+      const active = b.getAttribute('data-feat') === feat;
+      b.style.background = active ? '#0f172a' : '';
+      b.style.color = active ? '#fff' : '';
+      b.classList.toggle('active', active);
+    });
+    renderBulkTabla(1);
+  };
+
+  window.resetFiltrosBulk = function() {
+    ['bulk-search', 'bulk-filter-cat', 'bulk-filter-city', 'bulk-filter-dept'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.value = '';
+    });
+    setBulkFeature('all');
+  };
+
+  window.procesarTextoBulk = function() {
+    const raw = (document.getElementById('bulk-paste')?.value || '').trim();
+    if (!raw) { alert('Pega tus filas de Excel/Google Sheets o sube un archivo CSV primero.'); return; }
+    const delim = detectDelimiter(raw);
+    const matrix = parseDelimited(raw, delim);
+    const parsed = mapRawTableToBulk(matrix);
+    if (!parsed.length) {
+      showBulkStatus('❌ No se pudieron leer filas válidas. Asegúrate de incluir la fila de encabezados.', true);
+      return;
+    }
+    bulkRows = parsed;
+    saveBulkLocal();
+    updateBulkFiltersAndKPIs();
+    renderBulkTabla(1);
+    const dups = bulkRows.filter((r) => r._dup).length;
+    showBulkStatus(`✅ Se importaron <b>${bulkRows.length}</b> registros · <b>${bulkRows.length - dups}</b> únicos · <b>${dups}</b> duplicados detectados. Usa <b>🧹 Quitar duplicados</b> o filtra por categoría/características.`, false);
+  };
+
+  window.cargarArchivoBulk = function(ev) {
+    const file = ev.target.files && ev.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const text = String(e.target.result || '').replace(/^\uFEFF/, '');
+      const box = document.getElementById('bulk-paste');
+      if (box) box.value = text.slice(0, 120000);
+      const delim = detectDelimiter(text);
+      const matrix = parseDelimited(text, delim);
+      const parsed = mapRawTableToBulk(matrix);
+      if (!parsed.length) {
+        showBulkStatus('❌ El archivo no tiene filas válidas o encabezados reconocibles.', true);
+        return;
+      }
+      bulkRows = parsed;
+      saveBulkLocal();
+      updateBulkFiltersAndKPIs();
+      renderBulkTabla(1);
+      const dups = bulkRows.filter((r) => r._dup).length;
+      showBulkStatus(`✅ Archivo <b>${escH(file.name)}</b> cargado: <b>${bulkRows.length}</b> filas · <b>${bulkRows.length - dups}</b> únicos · <b>${dups}</b> duplicados.`, false);
+    };
+    reader.readAsText(file, 'utf-8');
+    ev.target.value = '';
+  };
+
+  window.quitarDuplicadosBulk = function() {
+    analyzeBulkQuality();
+    const before = bulkRows.length;
+    bulkRows = bulkRows.filter((r) => !r._dup);
+    saveBulkLocal();
+    updateBulkFiltersAndKPIs();
+    renderBulkTabla(1);
+    const removed = before - bulkRows.length;
+    showBulkStatus(`🧹 Limpieza lista: se eliminaron <b>${removed}</b> duplicados. Quedan <b>${bulkRows.length}</b> empresas únicas.`, false);
+  };
+
+  window.limpiarBaseBulk = function() {
+    if (!bulkRows.length || !confirm('¿Vaciar toda la base Bulk cargada?')) return;
+    bulkRows = [];
+    saveBulkLocal();
+    const box = document.getElementById('bulk-paste');
+    if (box) box.value = '';
+    updateBulkFiltersAndKPIs();
+    renderBulkTabla(1);
+    showBulkStatus('Base Bulk vaciada.', false);
+  };
+
+  window.cargarDemoBulk = function() {
+    const sample = [
+      'Empresa\tCategoría\tCiudad\tDepartamento\tDirección\tTeléfono\tSitio Web\tEmail Corporativo\tPersona de Contacto\tValidación de Email\tValidación de WhatsApp\tWhatsApp Enlace Directo\tFicha Google Maps (Enlace Directo)\tEstado Ficha Google Maps\tCategoría en Google Maps\tDiagnóstico LocalRank (Oportunidad GMB)\tEmail 1 (Apertura)\tEmail 2 (Seguimiento)\tEmail 3 (Cierre)\tMensaje WhatsApp',
+      'Jaramillo Mora Constructora\tConstructoras\tBogotá\tBogotá D.C.\tCarrera 7 # 71-21\t310 555 1234\thttps://jaramillomora.com\tcontacto@jaramillomora.com\tCarlos Restrepo\tPOSITIVO\tPOSITIVO\thttps://wa.me/573105551234\thttps://www.google.com/maps/search/Jaramillo+Mora+Bogota\tVerificada\tConstructora\tSin estrategia de reseñas ni Schema LocalBusiness.\tHola Carlos, revisé su ficha en Google Maps en Bogotá...\t¿Pudiste ver el diagnóstico?\tÚltimo mensaje sobre la demo.\tHola Carlos, vi la ficha de Jaramillo Mora en Google Maps y te preparé una demo rápida.',
+      'Jaramillo Mora Constructora\tConstructoras\tMedellín\tAntioquia\tCalle 10 # 43E-15\t310 555 1234\thttps://jaramillomora.com\tcontacto@jaramillomora.com\tCarlos Restrepo\tPOSITIVO\tPOSITIVO\thttps://wa.me/573105551234\thttps://www.google.com/maps/search/Jaramillo+Mora+Medellin\tVerificada\tConstructora\tDuplicada de Bogotá en otra sede.\t\t\t\tHola, ¿tienen sede en Medellín?',
+      'Estudio Arquitectura Verde\tArquitectos\tMedellín\tAntioquia\tEl Poblado\t322 444 9876\t\tinfo@arquitecturaverde.co\tAna María López\tPOSITIVO\tPOSITIVO\thttps://wa.me/573224449876\thttps://www.google.com/maps/search/Estudio+Arquitectura+Verde+Medellin\tSin verificar\tEstudio de arquitectura\tNo tiene sitio web propio. Alta oportunidad para Landing + Lety.ai.\tHola Ana María, vi que en Medellín no tienen web propia...\t\t\tHola Ana María, te armé una demo de web + asistente IA para Estudio Arquitectura Verde.',
+      'Ingeniería Estructural Sur\tIngenieros\tCali\tValle del Cauca\tAv. 6N # 25-40\t315 888 2211\thttps://ingestructurasur.com\t\tAndrés Gómez\tNEGATIVO\tPOSITIVO\thttps://wa.me/573158882211\thttps://www.google.com/maps/search/Ingenieria+Estructural+Sur+Cali\tVerificada\tIngeniero civil\tPocas fotos y sin botón de WhatsApp directo en su web.\t\t\t\tHola Andrés, vi la web de Ingeniería Estructural Sur.'
+    ].join('\n');
+    const box = document.getElementById('bulk-paste');
+    if (box) box.value = sample;
+    window.procesarTextoBulk();
+  };
+
+  window.cargarBulkEnApp = function(id, target) {
+    const r = bulkRows.find((x) => x.id === id);
+    if (!r) return;
+    const setV = (elId, val) => { const el = document.getElementById(elId); if (el && val !== undefined) el.value = val; };
+    setV('nombre', r.empresa);
+    setV('categoria', r.categoria);
+    setV('ciudad', r.ciudad);
+    setV('direccion', r.direccion);
+    setV('telefono', r.telefono);
+    setV('web', r._hasWeb ? r.web : '');
+    setV('gmb_url', r.maps_url);
+    setV('mp-nombre', r.empresa);
+    setV('mp-cat', r.categoria);
+    setV('mp-ciudad', r.ciudad);
+    setV('mp-tel', r.telefono);
+    setV('lk-map-query', [r.direccion, r.ciudad].filter(Boolean).join(', ') || r.empresa);
+    setV('lk-wa-msg', r.wa_msg || `Hola ${r.empresa}, vi su información en ${r.ciudad || 'su ciudad'} y quiero cotizar sus servicios.`);
+    if (typeof window.syncLandingKit === 'function') window.syncLandingKit();
+    if (typeof window.updateLandingKit === 'function') window.updateLandingKit();
+    if (typeof window.generarAgenteIA === 'function') window.generarAgenteIA();
+    if (typeof recalc === 'function') try { recalc(); } catch (_) {}
+
+    if (target === 'demo') {
+      if (typeof window.abrirVistaPreviaDemo === 'function') window.abrirVistaPreviaDemo();
+      return;
+    }
+    if (target === 'lety') {
+      if (typeof goTo === 'function') goTo('mensajes');
+      setTimeout(() => {
+        document.getElementById('ag-output')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 150);
+      if (typeof showToast === 'function') showToast(`🤖 ${r.empresa} cargado en Lety.ai`);
+      return;
+    }
+    if (typeof goTo === 'function') goTo('app');
+    if (typeof switchTab === 'function') switchTab('prospecto');
+    if (typeof showToast === 'function') showToast(`⚡ ${r.empresa} cargado en la App`);
+  };
+
+  window.copiarEmailBulk = async function(id) {
+    const r = bulkRows.find((x) => x.id === id);
+    if (!r) return;
+    const parts = [];
+    if (r.email) parts.push(`Para: ${r.email}`);
+    if (r.email1) parts.push(`--- EMAIL 1 ---\n${r.email1}`);
+    if (r.email2) parts.push(`--- EMAIL 2 ---\n${r.email2}`);
+    if (r.email3) parts.push(`--- EMAIL 3 ---\n${r.email3}`);
+    await navigator.clipboard.writeText(parts.join('\n\n') || r.email);
+    if (typeof showToast === 'function') showToast('📧 Email copiado al portapapeles');
+  };
+
+  window.generarInformeIndividualBulk = function(id) {
+    const r = bulkRows.find((x) => x.id === id);
+    if (!r) return;
+    const col = (typeof window.__getLandingColors === 'function') ? window.__getLandingColors() : { primary: '#0f172a', secondary: '#00b896' };
+    const html = `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>Informe · ${escH(r.empresa)}</title>
+      <style>body{font-family:system-ui,Arial,sans-serif;margin:0;background:#f8fafc;color:#0f172a;line-height:1.55}
+      .hdr{background:linear-gradient(135deg,${col.primary},${col.secondary});color:#fff;padding:34px 28px}
+      .wrap{max-width:820px;margin:24px auto;padding:0 20px}.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:18px;margin-bottom:16px}
+      .btn{display:inline-block;background:${col.primary};color:#fff;padding:9px 16px;border-radius:8px;text-decoration:none;font-weight:700;font-size:13px;border:0;cursor:pointer;margin-right:8px}
+      @media print{.no-print{display:none}}</style></head><body>
+      <div class="hdr"><div style="font-size:12px;opacity:.85;text-transform:uppercase;letter-spacing:.6px">Informe Comercial · GMB Prospector AI</div>
+      <h1 style="margin:6px 0 4px">${escH(r.empresa)}</h1><div>${escH(r.categoria)} · ${escH([r.ciudad, r.depto].filter(Boolean).join(', '))}</div></div>
+      <div class="wrap">
+        <div class="no-print" style="margin-bottom:14px"><button class="btn" onclick="window.print()">🖨 Imprimir / Guardar PDF</button>
+        ${r.wa_link ? `<a class="btn" style="background:#16a34a" href="${escH(r.wa_link)}" target="_blank">💬 Abrir WhatsApp</a>` : ''}
+        ${r.maps_url ? `<a class="btn" style="background:#2563eb" href="${escH(r.maps_url)}" target="_blank">📍 Ver en Google Maps</a>` : ''}</div>
+        <div class="card"><h3 style="margin-top:0">Datos y Validación</h3>
+        <p><b>Dirección:</b> ${escH(r.direccion || '—')} · <b>Teléfono:</b> ${escH(r.telefono || '—')}<br>
+        <b>Sitio Web:</b> ${escH(r.web || 'Sin sitio web (alta oportunidad)')} · <b>Email:</b> ${escH(r.email || '—')} (${escH(r.val_email || 'Sin validar')})<br>
+        <b>Contacto:</b> ${escH(r.contacto || '—')} ${r._contactRecycled ? '(⚠️ Nombre repetido en base)' : ''} · <b>WhatsApp:</b> ${escH(r.val_wa || (r._waOk ? 'Activo' : '—'))}<br>
+        <b>Estado Ficha GMB:</b> ${escH(r.estado_gmb || 'Sin verificar')}</p></div>
+        <div class="card"><h3 style="margin-top:0">Diagnóstico de Oportunidad</h3><p>${escH(r.diagnostico || 'Revisar ficha en Google Maps para completar oportunidades de SEO Local, Landing Page y Agente IA (Lety.ai).')}</p></div>
+        ${r.wa_msg ? `<div class="card"><h3 style="margin-top:0">Mensaje WhatsApp sugerido</h3><p style="white-space:pre-wrap">${escH(r.wa_msg)}</p></div>` : ''}
+        ${(r.email1 || r.email2 || r.email3) ? `<div class="card"><h3 style="margin-top:0">Secuencia de Emails</h3>
+          ${r.email1 ? `<p><b>Email 1:</b><br>${escH(r.email1)}</p>` : ''}
+          ${r.email2 ? `<p><b>Email 2:</b><br>${escH(r.email2)}</p>` : ''}
+          ${r.email3 ? `<p><b>Email 3:</b><br>${escH(r.email3)}</p>` : ''}</div>` : ''}
+      </div></body></html>`;
+    const w = window.open('', '_blank');
+    if (w) { w.document.open(); w.document.write(html); w.document.close(); }
+    else alert('Permite ventanas emergentes para ver el informe.');
+  };
+
+  window.generarInformeBulk = function() {
+    const rows = getFilteredBulkRows();
+    if (!rows.length) { alert('Importa una base de datos primero.'); return; }
+    const total = rows.length;
+    const dups = rows.filter((r) => r._dup).length;
+    const waOk = rows.filter((r) => r._waOk).length;
+    const emOk = rows.filter((r) => r._emailOk).length;
+    const noWeb = rows.filter((r) => !r._hasWeb).length;
+    const rec = rows.filter((r) => r._contactRecycled).length;
+    const countBy = (fn) => {
+      const m = new Map();
+      rows.forEach((r) => { const k = fn(r) || 'Sin dato'; m.set(k, (m.get(k) || 0) + 1); });
+      return Array.from(m.entries()).sort((a, b) => b[1] - a[1]);
+    };
+    const cats = countBy((r) => r.categoria);
+    const cities = countBy((r) => r.ciudad).slice(0, 12);
+    const topOpps = rows.filter((r) => !r._dup && (r._waOk || r._emailOk)).sort((a, b) => (a._hasWeb ? 1 : 0) - (b._hasWeb ? 1 : 0)).slice(0, 30);
+
+    const html = `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>Informe Ejecutivo Bulk · ${total} empresas</title>
+      <style>body{font-family:system-ui,Arial,sans-serif;margin:0;background:#f8fafc;color:#0f172a;line-height:1.5}
+      .hdr{background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;padding:34px 28px}
+      .wrap{max-width:1000px;margin:24px auto;padding:0 20px}
+      .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-bottom:20px}
+      .kpi{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px}.kpi .n{font-size:26px;font-weight:800}.kpi .l{font-size:11px;color:#64748b;font-weight:700;text-transform:uppercase}
+      .card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:18px;margin-bottom:16px}
+      table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:8px 10px;border-bottom:1px solid #f1f5f9;text-align:left}th{background:#f8fafc}
+      .bar{height:10px;background:#00b896;border-radius:999px}
+      .btn{background:#00b896;color:#fff;border:0;padding:10px 18px;border-radius:8px;font-weight:700;cursor:pointer;margin-bottom:16px}
+      @media print{.no-print{display:none}}</style></head><body>
+      <div class="hdr"><div style="font-size:12px;opacity:.8">GMB PROSPECTOR AI · ANÁLISIS EN VOLUMEN</div>
+      <h1 style="margin:6px 0 4px">Informe Ejecutivo de Base (${total} empresas)</h1>
+      <div style="font-size:13px;opacity:.85">Generado el ${new Date().toLocaleString('es-CO')}</div></div>
+      <div class="wrap">
+        <button class="btn no-print" onclick="window.print()">🖨 Imprimir / Guardar como PDF</button>
+        <div class="kpis">
+          <div class="kpi"><div class="l">Total analizadas</div><div class="n">${total}</div></div>
+          <div class="kpi"><div class="l">Empresas únicas</div><div class="n" style="color:#059669">${total - dups}</div></div>
+          <div class="kpi"><div class="l">Duplicados</div><div class="n" style="color:#d97706">${dups}</div></div>
+          <div class="kpi"><div class="l">WA Positivo</div><div class="n" style="color:#059669">${waOk}</div></div>
+          <div class="kpi"><div class="l">Email Positivo</div><div class="n" style="color:#2563eb">${emOk}</div></div>
+          <div class="kpi"><div class="l">Sin Sitio Web</div><div class="n" style="color:#dc2626">${noWeb}</div></div>
+        </div>
+        <div class="card"><h3 style="margin-top:0">⚠️ Calidad de datos y limpieza</h3><ul>
+          <li>Se detectaron <b>${dups}</b> registros duplicados por nombre de empresa o dominio web repetido.</li>
+          <li>Se encontraron <b>${rec}</b> filas con nombres de contacto reciclados (repetidos 4 o más veces).</li>
+          <li><b>${noWeb}</b> empresas no tienen sitio web propio (prioridad #1 para vender Landing Page + Agente IA).</li>
+        </ul></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+          <div class="card"><h3 style="margin-top:0">Distribución por Categoría</h3>
+          <table>${cats.map(([k, v]) => `<tr><td>${escH(k)}</td><td style="width:90px"><div class="bar" style="width:${Math.round(v * 100 / total)}%"></div></td><td style="text-align:right"><b>${v}</b></td></tr>`).join('')}</table></div>
+          <div class="card"><h3 style="margin-top:0">Principales Ciudades</h3>
+          <table>${cities.map(([k, v]) => `<tr><td>${escH(k)}</td><td style="text-align:right"><b>${v}</b> (${Math.round(v * 100 / total)}%)</td></tr>`).join('')}</table></div>
+        </div>
+        <div class="card"><h3 style="margin-top:0">🎯 Top ${topOpps.length} Prospectos Prioritarios (únicos y contactables)</h3>
+        <table><thead><tr><th>Empresa</th><th>Categoría</th><th>Ciudad</th><th>Web</th><th>WA</th><th>Email</th></tr></thead>
+        <tbody>${topOpps.map((r) => `<tr><td><b>${escH(r.empresa)}</b></td><td>${escH(r.categoria)}</td><td>${escH(r.ciudad)}</td><td>${r._hasWeb ? 'Sí' : '<b style="color:#dc2626">No</b>'}</td><td>${r._waOk ? '✅' : '—'}</td><td>${r._emailOk ? '✅' : '—'}</td></tr>`).join('')}</tbody></table></div>
+      </div></body></html>`;
+    const w = window.open('', '_blank');
+    if (w) { w.document.open(); w.document.write(html); w.document.close(); }
+    else alert('Permite ventanas emergentes para ver el informe.');
+  };
+
+  function downloadFile(name, content, type) {
+    const blob = new Blob([content], { type });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }
+
+  window.exportarBulkCSV = function() {
+    const rows = getFilteredBulkRows();
+    if (!rows.length) { alert('No hay filas para exportar.'); return; }
+    const cols = ['empresa','categoria','ciudad','depto','direccion','telefono','web','email','contacto','val_email','val_wa','wa_link','maps_url','estado_gmb','diagnostico','email1','email2','email3','wa_msg'];
+    const escCsv = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+    const csv = '\uFEFF' + [cols.join(','), ...rows.map((r) => cols.map((c) => escCsv(r[c])).join(','))].join('\n');
+    downloadFile(`base_limpia_${rows.length}_empresas.csv`, csv, 'text/csv;charset=utf-8;');
+  };
+
+  window.exportarBulkJSON = function() {
+    const rows = getFilteredBulkRows();
+    if (!rows.length) { alert('No hay filas para exportar.'); return; }
+    downloadFile(`base_limpia_${rows.length}_empresas.json`, JSON.stringify(rows, null, 2), 'application/json;charset=utf-8');
+  };
+
+  window.descargarPlantillaBulkCSV = function() {
+    const hdr = 'Empresa,Categoría,Ciudad,Departamento,Dirección,Teléfono,Sitio Web,Email Corporativo,Persona de Contacto,Validación de Email,Validación de WhatsApp,WhatsApp Enlace Directo,Ficha Google Maps (Enlace Directo),Estado Ficha Google Maps,Categoría en Google Maps,Diagnóstico LocalRank (Oportunidad GMB),Email 1 (Apertura),Email 2 (Seguimiento),Email 3 (Cierre),Mensaje WhatsApp';
+    const row = '"Ejemplo Empresa SAS","Constructoras","Bogotá","Bogotá D.C.","Cra 7 # 71-21","310 555 1234","","contacto@ejemplo.com","Nombre Contacto","POSITIVO","POSITIVO","https://wa.me/573105551234","","Sin verificar","Constructora","No tiene web propia.","Asunto y cuerpo 1","Seguimiento 2","Cierre 3","Hola, te comparto una demo rápida."';
+    downloadFile('plantilla_bulk_localrank.csv', '\uFEFF' + hdr + '\n' + row + '\n', 'text/csv;charset=utf-8;');
+  };
+
+  window.initBulkModule = function() {
+    if (!bulkRows.length) loadBulkLocal();
+    updateBulkFiltersAndKPIs();
+    renderBulkTabla(bulkPage);
+  };
+})();
+</script>
+
 </body>
 </html>
