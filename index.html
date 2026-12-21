@@ -4327,6 +4327,53 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
         </div>
       </div>
+
+      <!-- GENERADOR DE MENSAJES / PROMPTS PARA AGENTES IA (LETY.AI) -->
+      <div class="card" style="margin-top:18px;width:100%">
+        <div class="card-header" style="flex-wrap:wrap;gap:10px">
+          <div>
+            <div class="card-title" style="font-size:14px">🤖 Generador de Mensajes para Agentes IA (Lety.ai)</div>
+            <p style="font-size:12px;color:var(--text-3);margin-top:3px">Se adapta a cualquier nicho y diferencia automáticamente entre <strong>citas</strong>, <strong>reservar mesa</strong> y <strong>comprar</strong>.</p>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button class="btn btn-ghost btn-sm" onclick="syncAgentFromProspect()">↺ Sync prospecto</button>
+            <button class="btn btn-primary btn-sm" onclick="generarMensajeAgenteIA()">✨ Generar</button>
+            <button class="btn btn-ghost btn-sm" onclick="copiarMensajeAgenteIA()">📋 Copiar</button>
+            <button class="btn btn-ghost btn-sm" onclick="descargarJSONAgenteIA()">⬇ JSON Lety.ai</button>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:12px">
+          <div class="field" style="margin:0">
+            <label class="label">Intención principal</label>
+            <select class="input" id="ag-intent" onchange="generarMensajeAgenteIA()">
+              <option value="auto">Auto-detectar según el nicho</option>
+              <option value="citas">Agendar citas</option>
+              <option value="reservar_mesa">Reservar mesa</option>
+              <option value="comprar">Comprar / Domicilios</option>
+            </select>
+          </div>
+          <div class="field" style="margin:0">
+            <label class="label">Qué quieres generar</label>
+            <select class="input" id="ag-output-type" onchange="generarMensajeAgenteIA()">
+              <option value="prompt_lety">Prompt / Instrucciones Lety.ai</option>
+              <option value="json_lety">JSON completo Lety.ai</option>
+              <option value="bienvenida">Mensaje de bienvenida</option>
+              <option value="flujo">Flujo paso a paso (citas/mesa/compra)</option>
+              <option value="faqs">FAQs / Base de conocimiento</option>
+            </select>
+          </div>
+          <div class="field" style="margin:0">
+            <label class="label">Tono del agente</label>
+            <select class="input" id="ag-tono" onchange="generarMensajeAgenteIA()">
+              <option value="cercano y amable">Cercano y amable</option>
+              <option value="profesional y directo">Profesional y directo</option>
+              <option value="comercial persuasivo">Comercial persuasivo</option>
+            </select>
+          </div>
+        </div>
+        <div id="ag-detect-badge" style="font-size:11.5px;color:#0f766e;background:#ecfdf5;border:1px solid #99f6e4;border-radius:8px;padding:7px 12px;margin-bottom:10px;display:none"></div>
+        <textarea id="ag-output" style="width:100%;min-height:240px;background:#0f172a;color:#e2e8f0;border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:14px;font-size:12px;line-height:1.6;font-family:ui-monospace,Consolas,monospace;resize:vertical;outline:none" placeholder="Pulsa '✨ Generar' para crear el mensaje, flujo o JSON para Lety.ai..."></textarea>
+      </div>
     </div>
   </div>
 
@@ -12914,7 +12961,163 @@ function imprimirMensajesPDF() {
 function switchTab(t) { masterSwitchTab(t); }
 function switchTabV3(t) { masterSwitchTab(t || 'seo'); }
 function switchTabGEO() { masterSwitchTab('geo'); }
+</script>
 
+<!-- GENERADOR DE MENSAJES / PROMPTS PARA AGENTES IA (LETY.AI) -->
+<script>
+(function(){
+  function getProspectInfoForAgent() {
+    const val = (id) => (document.getElementById(id)?.value || '').trim();
+    const nombre = val('mp-nombre') || val('nombre') || 'Tu Negocio';
+    const ciudad = val('mp-ciudad') || val('ciudad') || 'tu ciudad';
+    const categoria = val('mp-cat') || val('categoria') || 'negocio local';
+    const tel = val('mp-tel') || val('telefono') || '';
+    const direccion = val('direccion') || '';
+    const barrio = val('barrio') || '';
+    const rating = parseFloat(val('rating') || '0') || 0;
+    const resenas = parseInt(val('resenas') || '0', 10) || 0;
+    const cleanPhone = tel.replace(/[^\d]/g, '');
+    const whatsapp = cleanPhone ? (cleanPhone.length === 10 ? `https://wa.me/57${cleanPhone}` : `https://wa.me/${cleanPhone}`) : '';
+    return { nombre, ciudad, barrio, categoria, tel, whatsapp, direccion, rating, resenas };
+  }
+
+  function detectIntent(info) {
+    const txt = `${info.categoria} ${info.nombre}`.toLowerCase();
+    if (/restaurante|caf[eé]|cafeter|bar\b|pizz|hamburg|asador|parrilla|panader|bistro|brunch|sushi|taquer|comida|gastron/.test(txt)) return 'reservar_mesa';
+    if (/cl[ií]nica|odont|dent|veterin|m[eé]dic|doctor|abogad|psicol|fisioter|est[eé]tic|spa\b|barber|peluquer|sal[oó]n|uñas|taller|mec[aá]nic|consultor|contador|óptica|optica|laborator|hospital|inyectolog/.test(txt)) return 'citas';
+    return 'comprar';
+  }
+
+  function buildAgentPayload(info, intent, tono) {
+    const loc = [info.barrio, info.ciudad].filter(Boolean).join(', ') || 'la zona';
+    const flows = {
+      citas: {
+        intent: 'citas',
+        label: 'Agendar cita',
+        triggers: ['cita', 'agenda', 'turno', 'consulta', 'disponibilidad', 'hora'],
+        required_fields: ['nombre_cliente', 'servicio', 'fecha_preferida', 'hora_preferida', 'telefono_whatsapp']
+      },
+      reservar_mesa: {
+        intent: 'reservar_mesa',
+        label: 'Reservar mesa',
+        triggers: ['mesa', 'reserva', 'reservar', 'personas', 'comensales', 'cena', 'almuerzo'],
+        required_fields: ['nombre_cliente', 'cantidad_personas', 'fecha', 'hora', 'notas', 'telefono_whatsapp']
+      },
+      comprar: {
+        intent: 'comprar',
+        label: 'Comprar / Pedir a domicilio',
+        triggers: ['precio', 'comprar', 'pedido', 'domicilio', 'envío', 'stock', 'disponible', 'cotizar'],
+        required_fields: ['nombre_cliente', 'producto_o_servicio', 'cantidad', 'direccion_o_retiro', 'metodo_pago', 'telefono_whatsapp']
+      }
+    };
+    const welcome = `¡Hola! Soy el asistente virtual de ${info.nombre} 👋 ¿Cómo te puedo ayudar hoy? (Información, ${intent === 'reservar_mesa' ? 'reservar una mesa' : intent === 'citas' ? 'agendar una cita' : 'hacer una compra o pedido'}).`;
+    const faqs = [
+      { q: '¿Dónde están ubicados?', a: info.direccion ? `Estamos en ${info.direccion} (${loc}).` : `Estamos ubicados en ${loc}.` },
+      { q: '¿Cómo puedo contactar directamente?', a: info.tel ? `Escríbenos o llámanos al ${info.tel}.` : 'Déjame tu WhatsApp y un asesor te contacta enseguida.' },
+      { q: '¿Qué ofrecen?', a: `Ofrecemos servicios de ${info.categoria} en ${loc}.` },
+      { q: '¿Cuál es su horario?', a: 'Indícame qué día deseas visitarnos o pedir y un asesor te confirma el horario exacto.' },
+      { q: '¿Por qué los recomiendan?', a: info.rating ? `Tenemos ${info.rating}★ con ${info.resenas || 0} reseñas en Google Maps.` : `Ofrecemos atención cercana y directa en ${loc}.` }
+    ];
+    return {
+      type: 'ai_agent_config',
+      platform: 'lety.ai',
+      agent_name: `Asistente Virtual de ${info.nombre}`,
+      business: {
+        nombre: info.nombre,
+        nicho: info.categoria,
+        ciudad: info.ciudad,
+        barrio: info.barrio,
+        direccion: info.direccion,
+        telefono: info.tel,
+        whatsapp: info.whatsapp,
+        rating: info.rating,
+        review_count: info.resenas
+      },
+      tone: tono,
+      primary_intent: intent,
+      enabled_intents: ['citas', 'reservar_mesa', 'comprar'],
+      intent_detection: {
+        rule: 'Clasifica cada mensaje del usuario en: pregunta_basica, citas, reservar_mesa, comprar o soporte_humano.',
+        flows
+      },
+      basic_faqs: faqs,
+      welcome_message: welcome,
+      handoff: {
+        channel: info.whatsapp ? 'whatsapp' : 'telefono',
+        target: info.whatsapp || info.tel || '',
+        fallback_message: 'Un asesor de nuestro equipo te confirmará en breve.'
+      },
+      system_prompt: `Eres el Asistente Virtual de ${info.nombre} (${info.categoria} en ${loc}). Tono: ${tono}.\n\nREGLAS:\n1. Responde siempre en español natural, breve y claro.\n2. NO inventes precios, horarios, disponibilidad ni políticas.\n3. Diferencia la intención del cliente:\n   - citas: pide nombre, servicio, fecha, hora y WhatsApp.\n   - reservar_mesa: pide nombre, cantidad de personas, fecha, hora y notas.\n   - comprar: pide producto/servicio, cantidad, dirección o retiro, método de pago y WhatsApp.\n4. Resume la solicitud y deriva al contacto oficial (${info.whatsapp || info.tel || 'del negocio'}).\n5. Para reclamos, urgencias o dudas médicas/legales, escala a un humano.`
+    };
+  }
+
+  window.syncAgentFromProspect = function() {
+    if (typeof syncGMB === 'function') syncGMB();
+    window.generarMensajeAgenteIA();
+  };
+
+  window.generarMensajeAgenteIA = function() {
+    const info = getProspectInfoForAgent();
+    const selIntent = document.getElementById('ag-intent')?.value || 'auto';
+    const intent = selIntent === 'auto' ? detectIntent(info) : selIntent;
+    const outputType = document.getElementById('ag-output-type')?.value || 'prompt_lety';
+    const tono = document.getElementById('ag-tono')?.value || 'cercano y amable';
+    const payload = buildAgentPayload(info, intent, tono);
+
+    const badge = document.getElementById('ag-detect-badge');
+    const labels = { citas: 'Agendar citas', reservar_mesa: 'Reservar mesa', comprar: 'Comprar / Domicilios' };
+    if (badge) {
+      badge.style.display = 'block';
+      badge.innerHTML = `✅ Negocio: <strong>${info.nombre}</strong> · Intención principal: <strong>${labels[intent]} (${intent})</strong> · Ramas activas: citas, reservar_mesa y comprar.`;
+    }
+
+    let text = '';
+    if (outputType === 'json_lety') {
+      text = JSON.stringify(payload, null, 2);
+    } else if (outputType === 'bienvenida') {
+      text = payload.welcome_message;
+    } else if (outputType === 'faqs') {
+      text = payload.basic_faqs.map((f, i) => `${i + 1}. ${f.q}\n   ${f.a}`).join('\n\n');
+    } else if (outputType === 'flujo') {
+      text = [
+        `FLUJOS DEL AGENTE — ${info.nombre} (Lety.ai)`,
+        `\n[1] CITAS (citas):\n- Pide: nombre, servicio, fecha, hora y WhatsApp.\n- Cierra: resume y deriva a ${payload.handoff.target || 'un asesor'}.`,
+        `\n[2] RESERVAR MESA (reservar_mesa):\n- Pide: nombre, # personas, fecha, hora y notas especiales.\n- Cierra: resume y deriva a ${payload.handoff.target || 'un asesor'}.`,
+        `\n[3] COMPRAR / DOMICILIO (comprar):\n- Pide: producto/servicio, cantidad, dirección o retiro, método de pago y WhatsApp.\n- Cierra: resume pedido y deriva a ${payload.handoff.target || 'un asesor'}.`
+      ].join('\n');
+    } else {
+      text = `Configura un Agente de IA en Lety.ai para ${info.nombre} (${info.categoria} en ${info.ciudad}).\n\nTono: ${tono}\nIntención principal: ${intent} (manteniendo activas: citas, reservar_mesa y comprar).\n\n${payload.system_prompt}\n\nBASE DE CONOCIMIENTO (FAQs):\n${payload.basic_faqs.map((f) => `- ${f.q} -> ${f.a}`).join('\n')}\n\nJSON COMPLETO PARA LETY.AI:\n${JSON.stringify(payload, null, 2)}`;
+    }
+
+    const out = document.getElementById('ag-output');
+    if (out) out.value = text;
+    window.__lastAgentPayload = payload;
+  };
+
+  window.copiarMensajeAgenteIA = async function() {
+    const out = document.getElementById('ag-output');
+    if (!out || !out.value.trim()) { window.generarMensajeAgenteIA(); }
+    try {
+      await navigator.clipboard.writeText(document.getElementById('ag-output').value);
+      if (typeof showToast === 'function') showToast('📋 Copiado para Lety.ai');
+      else alert('Copiado al portapapeles ✓');
+    } catch(e) {
+      document.getElementById('ag-output').select();
+      document.execCommand('copy');
+    }
+  };
+
+  window.descargarJSONAgenteIA = function() {
+    if (!window.__lastAgentPayload) window.generarMensajeAgenteIA();
+    const p = window.__lastAgentPayload;
+    const blob = new Blob([JSON.stringify(p, null, 2)], { type: 'application/json;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `agente_lety_${(p.business.nombre || 'negocio').toLowerCase().replace(/[^a-z0-9]+/g, '_')}.json`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  };
+})();
 </script>
 </body>
 </html>
