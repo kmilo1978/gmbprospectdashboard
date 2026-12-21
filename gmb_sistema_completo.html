@@ -7087,15 +7087,30 @@ function procesarJSONExtension(raw) {
     }
   }
 
-  // Detectar si es un JSON independiente de Página Web (SEO/GEO)
-  if (gmb.type === 'pagina_web_seo' || gmb.fuente === 'pagina_web') {
+  // 1. Oportunidad completa (ficha + web + agente IA en un solo JSON)
+  if (gmb.final_geo_json || gmb.ai_agent_json) {
+    if (gmb.final_geo_json) procesarJSON(JSON.stringify(gmb.final_geo_json));
+    if (gmb.final_geo_json?.web_audit) aplicarJSONWeb(gmb.final_geo_json.web_audit);
+    if (gmb.ai_agent_json) aplicarJSONAgenteIA(gmb.ai_agent_json);
+    mostrarEstadoImport('ok', `✅ Oportunidad completa detectada y distribuida: <strong>Ficha</strong>${gmb.final_geo_json?.web_audit ? ' + <strong>SEO Web</strong>' : ''}${gmb.ai_agent_json ? ' + <strong>Agente Lety.ai</strong>' : ''}.`);
+    return;
+  }
+
+  // 2. JSON de Agente IA (Lety.ai)
+  if (gmb.type === 'ai_agent_config' || gmb.platform === 'lety.ai' || (gmb.system_prompt && gmb.intent_detection)) {
+    aplicarJSONAgenteIA(gmb);
+    return;
+  }
+
+  // 3. JSON independiente de Página Web (SEO/GEO)
+  if (gmb.type === 'pagina_web_seo' || gmb.fuente === 'pagina_web' || (!gmb.nombre && !gmb.name && !gmb.business && !gmb.business_identity && gmb.url && (gmb.h1 !== undefined || gmb.meta_description !== undefined))) {
     aplicarJSONWeb(gmb);
     return;
   }
 
-  // Validar que tiene la estructura esperada de GMB Prospector (incluye formato GEO / landing)
+  // 4. Validar que tiene la estructura esperada de ficha GMB / Maps / GEO
   if (!gmb.business_identity && !gmb.business && !gmb.nombre && !gmb.name) {
-    mostrarEstadoImport('error', '❌ El JSON no parece ser de GMB Prospector. Verifica que copiaste "JSON Ficha", "JSON Web" o "JSON GEO".');
+    mostrarEstadoImport('error', '❌ No se reconoció el tipo de JSON. Puedes pegar: JSON Ficha (Maps/GMB), JSON Web (SEO), JSON GEO, JSON Lety.ai u Oportunidad completa.');
     return;
   }
 
@@ -7145,6 +7160,28 @@ function procesarJSONExtension(raw) {
 // NORMALIZADOR — convierte cualquier versión
 // del JSON de la extensión a estructura interna
 // ═══════════════════════════════════════
+function aplicarJSONAgenteIA(agent) {
+  const escHtml = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const b = agent.business || {};
+  const setVal = (id, v) => { const el = document.getElementById(id); if (el && v) el.value = v; };
+  setVal('mp-nombre', b.nombre || agent.nombre || '');
+  setVal('mp-ciudad', b.ciudad || '');
+  setVal('mp-cat', b.nicho || b.categoria || '');
+  setVal('mp-tel', b.telefono || '');
+  setVal('ag-intent', agent.primary_intent || 'auto');
+  setVal('ag-output-type', 'json_lety');
+  const out = document.getElementById('ag-output');
+  if (out) out.value = JSON.stringify(agent, null, 2);
+  window.__lastAgentPayload = agent;
+  const badge = document.getElementById('ag-detect-badge');
+  if (badge) {
+    badge.style.display = 'block';
+    badge.innerHTML = `✅ Detectado como <strong>Agente IA (Lety.ai)</strong> para <strong>${escHtml(b.nombre || 'tu negocio')}</strong> · Intención principal: <strong>${escHtml(agent.primary_intent || 'auto')}</strong>.`;
+  }
+  mostrarEstadoImport('ok', `🤖 JSON de <strong>Agente IA (Lety.ai)</strong> detectado y cargado en <strong>Mensajes Pro</strong>.`);
+  if (typeof goTo === 'function') goTo('mensajes');
+}
+
 function aplicarJSONWeb(w) {
   const escHtml = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const seoUrlEl = document.getElementById('seo_url');
